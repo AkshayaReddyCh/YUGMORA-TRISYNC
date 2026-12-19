@@ -48,6 +48,8 @@ import 'package:yugmora_server/src/generated/moderation_decision_result.dart'
 import 'package:yugmora_server/src/generated/moderation_record.dart'
     as _i2olv5gs;
 import 'package:yugmora_server/src/generated/place.dart' as _i9bea7tu;
+import 'package:yugmora_server/src/generated/place_explanation_response.dart'
+    as _ic54kxoy;
 import 'package:yugmora_server/src/generated/place_page.dart' as _ighkn7oh;
 import 'package:yugmora_server/src/generated/saved_story.dart' as _ik0cr5qg;
 import 'package:yugmora_server/src/generated/saved_story_page.dart'
@@ -58,6 +60,10 @@ import 'package:yugmora_server/src/generated/story_detail.dart' as _i9ifwrnw;
 import 'package:yugmora_server/src/generated/story_narration_response.dart'
     as _ih6ntu7i;
 import 'package:yugmora_server/src/generated/story_page.dart' as _is7iwz8n;
+import 'package:yugmora_server/src/generated/story_summary_response.dart'
+    as _izjw3mi8;
+import 'package:yugmora_server/src/generated/story_translation_response.dart'
+    as _iuqtl34b;
 import 'package:yugmora_server/src/generated/stt_output_mode.dart' as _i29r1p6s;
 import 'package:yugmora_server/src/generated/user_profile_response.dart'
     as _iesmgztd;
@@ -198,6 +204,8 @@ void withServerpod(
 }
 
 class TestEndpoints {
+  late final _AiEndpoint ai;
+
   late final _EmailIdpEndpoint emailIdp;
 
   late final _JwtRefreshEndpoint jwtRefresh;
@@ -232,6 +240,10 @@ class _InternalTestEndpoints extends TestEndpoints
     _is.SerializationManager serializationManager,
     _is.EndpointDispatch endpoints,
   ) {
+    ai = _AiEndpoint(
+      endpoints,
+      serializationManager,
+    );
     emailIdp = _EmailIdpEndpoint(
       endpoints,
       serializationManager,
@@ -284,6 +296,126 @@ class _InternalTestEndpoints extends TestEndpoints
       endpoints,
       serializationManager,
     );
+  }
+}
+
+class _AiEndpoint {
+  _AiEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_izjw3mi8.StorySummaryResponse> summarizeStory(
+    _ist.TestSessionBuilder sessionBuilder,
+    int storyId, {
+    String? languageCode,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'ai',
+            method: 'summarizeStory',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'ai',
+          methodName: 'summarizeStory',
+          parameters: _ist.testObjectToJson({
+            'storyId': storyId,
+            'languageCode': languageCode,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_izjw3mi8.StorySummaryResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iuqtl34b.StoryTranslationResponse> translateStory(
+    _ist.TestSessionBuilder sessionBuilder,
+    int storyId, {
+    required String targetLanguage,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'ai',
+            method: 'translateStory',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'ai',
+          methodName: 'translateStory',
+          parameters: _ist.testObjectToJson({
+            'storyId': storyId,
+            'targetLanguage': targetLanguage,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iuqtl34b.StoryTranslationResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ic54kxoy.PlaceExplanationResponse> explainPlace(
+    _ist.TestSessionBuilder sessionBuilder,
+    int placeId, {
+    String? languageCode,
+    String? wikimediaTitle,
+    String? wikimediaLanguageCode,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'ai',
+            method: 'explainPlace',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'ai',
+          methodName: 'explainPlace',
+          parameters: _ist.testObjectToJson({
+            'placeId': placeId,
+            'languageCode': languageCode,
+            'wikimediaTitle': wikimediaTitle,
+            'wikimediaLanguageCode': wikimediaLanguageCode,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ic54kxoy.PlaceExplanationResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
   }
 }
 

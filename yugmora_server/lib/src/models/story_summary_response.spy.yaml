@@ -1,0 +1,11 @@
+### AI-assisted summary of an approved, published story with preserved provenance.
+class: StorySummaryResponse
+fields:
+  storyId: int
+  languageCode: String
+  credibilityLabel: CredibilityLabel
+  category: StoryCategory
+  summary: String
+  sources: List<StorySource>
+  model: String
+  isAiAssisted: bool

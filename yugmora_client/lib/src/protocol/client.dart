@@ -46,6 +46,8 @@ import 'package:yugmora_client/src/protocol/moderation_decision_result.dart'
 import 'package:yugmora_client/src/protocol/moderation_record.dart'
     as _ijqkn9dq;
 import 'package:yugmora_client/src/protocol/place.dart' as _i2ayk276;
+import 'package:yugmora_client/src/protocol/place_explanation_response.dart'
+    as _ih1m50ev;
 import 'package:yugmora_client/src/protocol/place_page.dart' as _iqrt3elo;
 import 'package:yugmora_client/src/protocol/saved_story.dart' as _iu34g4h5;
 import 'package:yugmora_client/src/protocol/saved_story_page.dart' as _ih5zgtd7;
@@ -55,6 +57,10 @@ import 'package:yugmora_client/src/protocol/story_detail.dart' as _izlgtu84;
 import 'package:yugmora_client/src/protocol/story_narration_response.dart'
     as _i7lobmc5;
 import 'package:yugmora_client/src/protocol/story_page.dart' as _iai85r44;
+import 'package:yugmora_client/src/protocol/story_summary_response.dart'
+    as _i2s8no9b;
+import 'package:yugmora_client/src/protocol/story_translation_response.dart'
+    as _iwg41wqn;
 import 'package:yugmora_client/src/protocol/stt_output_mode.dart' as _iydmw8s5;
 import 'package:yugmora_client/src/protocol/user_profile_response.dart'
     as _iivb31wm;
@@ -63,6 +69,68 @@ import 'package:yugmora_client/src/protocol/wikimedia_article_summary.dart'
 import 'package:yugmora_client/src/protocol/wikimedia_search_hit.dart'
     as _inm1dnoo;
 import 'protocol.dart' as _il2as5qe;
+
+/// Authenticated endpoint providing AI-assisted story summarization,
+/// translation, and source-grounded place explanations via Gnani Evon LLM.
+///
+/// Strictly enforces:
+/// - Only approved, published stories are accessible.
+/// - Original story text, credibility labels, and provenance sources remain
+///   unchanged.
+/// - No autonomous tool calling or backend state mutations from model output.
+/// {@category Endpoint}
+class EndpointAi extends _isc.EndpointRef {
+  EndpointAi(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'ai';
+
+  /// Generates an AI-assisted summary of an approved, published [Story],
+  /// preserving its epistemic label, meaning, and provenance sources.
+  _ida.Future<_i2s8no9b.StorySummaryResponse> summarizeStory(
+    int storyId, {
+    String? languageCode,
+  }) => caller.callServerEndpoint<_i2s8no9b.StorySummaryResponse>(
+    'ai',
+    'summarizeStory',
+    {
+      'storyId': storyId,
+      'languageCode': languageCode,
+    },
+  );
+
+  /// Translates an approved, published [Story] into [targetLanguage] without
+  /// modifying the original stored [Story] record.
+  _ida.Future<_iwg41wqn.StoryTranslationResponse> translateStory(
+    int storyId, {
+    required String targetLanguage,
+  }) => caller.callServerEndpoint<_iwg41wqn.StoryTranslationResponse>(
+    'ai',
+    'translateStory',
+    {
+      'storyId': storyId,
+      'targetLanguage': targetLanguage,
+    },
+  );
+
+  /// Explains a Jagathi [Place] using only approved Jagathi stories and
+  /// optional Wikimedia reference context.
+  _ida.Future<_ih1m50ev.PlaceExplanationResponse> explainPlace(
+    int placeId, {
+    String? languageCode,
+    String? wikimediaTitle,
+    String? wikimediaLanguageCode,
+  }) => caller.callServerEndpoint<_ih1m50ev.PlaceExplanationResponse>(
+    'ai',
+    'explainPlace',
+    {
+      'placeId': placeId,
+      'languageCode': languageCode,
+      'wikimediaTitle': wikimediaTitle,
+      'wikimediaLanguageCode': wikimediaLanguageCode,
+    },
+  );
+}
 
 /// By extending [EmailOtpIdpBaseEndpoint], the email identity provider
 /// endpoints, including the passwordless sign-in with one-time passwords, are
@@ -1137,6 +1205,8 @@ class Client extends _isc.ServerpodClientShared {
          httpClientOverride: httpClientOverride,
        );
 
+  late final EndpointAi ai = EndpointAi(this);
+
   late final EndpointEmailIdp emailIdp = EndpointEmailIdp(this);
 
   late final EndpointJwtRefresh jwtRefresh = EndpointJwtRefresh(this);
@@ -1168,6 +1238,7 @@ class Client extends _isc.ServerpodClientShared {
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
+    'ai': ai,
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'contribution': contribution,
