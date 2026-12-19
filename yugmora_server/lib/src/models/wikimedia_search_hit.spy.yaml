@@ -1,0 +1,10 @@
+### Wikimedia REST search hit (external reference only).
+class: WikimediaSearchHit
+fields:
+  title: String
+  pageKey: String
+  languageCode: String
+  description: String?
+  excerpt: String?
+  sourceUrl: String
+  thumbnailUrl: String?

@@ -33,6 +33,8 @@ import 'package:yugmora_client/src/protocol/credibility_label.dart'
     as _istnpgud;
 import 'package:yugmora_client/src/protocol/evidence_source_type.dart'
     as _igfw42cv;
+import 'package:yugmora_client/src/protocol/external_google_place.dart'
+    as _io1bpor2;
 import 'package:yugmora_client/src/protocol/greetings/greeting.dart'
     as _isqusrkk;
 import 'package:yugmora_client/src/protocol/media_asset.dart' as _ien99dhv;
@@ -53,6 +55,10 @@ import 'package:yugmora_client/src/protocol/story_detail.dart' as _izlgtu84;
 import 'package:yugmora_client/src/protocol/story_page.dart' as _iai85r44;
 import 'package:yugmora_client/src/protocol/user_profile_response.dart'
     as _iivb31wm;
+import 'package:yugmora_client/src/protocol/wikimedia_article_summary.dart'
+    as _ibuhn0ay;
+import 'package:yugmora_client/src/protocol/wikimedia_search_hit.dart'
+    as _inm1dnoo;
 import 'protocol.dart' as _il2as5qe;
 
 /// By extending [EmailOtpIdpBaseEndpoint], the email identity provider
@@ -544,6 +550,108 @@ class EndpointContributionEvidence extends _isc.EndpointRef {
       );
 }
 
+/// Authenticated endpoint for external Google Places API (New) and Wikimedia
+/// reference discovery, plus explicit Jagathi Place association.
+/// {@category Endpoint}
+class EndpointDiscovery extends _isc.EndpointRef {
+  EndpointDiscovery(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'discovery';
+
+  /// Searches nearby external places via Google Places API (New).
+  /// Never creates permanent Jagathi [Place] rows.
+  _ida.Future<List<_io1bpor2.ExternalGooglePlace>> searchNearbyGooglePlaces(
+    double latitude,
+    double longitude, {
+    required double radiusMeters,
+    List<String>? includedTypes,
+    required int maxResultCount,
+  }) => caller.callServerEndpoint<List<_io1bpor2.ExternalGooglePlace>>(
+    'discovery',
+    'searchNearbyGooglePlaces',
+    {
+      'latitude': latitude,
+      'longitude': longitude,
+      'radiusMeters': radiusMeters,
+      'includedTypes': includedTypes,
+      'maxResultCount': maxResultCount,
+    },
+  );
+
+  /// Searches external places by text query via Google Places API (New).
+  /// Never creates permanent Jagathi [Place] rows.
+  _ida.Future<List<_io1bpor2.ExternalGooglePlace>> searchGooglePlacesByText(
+    String query, {
+    double? latitude,
+    double? longitude,
+    double? radiusMeters,
+    required int maxResultCount,
+  }) => caller.callServerEndpoint<List<_io1bpor2.ExternalGooglePlace>>(
+    'discovery',
+    'searchGooglePlacesByText',
+    {
+      'query': query,
+      'latitude': latitude,
+      'longitude': longitude,
+      'radiusMeters': radiusMeters,
+      'maxResultCount': maxResultCount,
+    },
+  );
+
+  /// Retrieves details for a Google Place ID via Google Places API (New).
+  _ida.Future<_io1bpor2.ExternalGooglePlace> getGooglePlaceDetails(
+    String googlePlaceId,
+  ) => caller.callServerEndpoint<_io1bpor2.ExternalGooglePlace>(
+    'discovery',
+    'getGooglePlaceDetails',
+    {'googlePlaceId': googlePlaceId},
+  );
+
+  /// Searches Wikimedia articles in one of the five supported languages.
+  _ida.Future<List<_inm1dnoo.WikimediaSearchHit>> searchWikimediaArticles(
+    String query, {
+    required String languageCode,
+    required int limit,
+  }) => caller.callServerEndpoint<List<_inm1dnoo.WikimediaSearchHit>>(
+    'discovery',
+    'searchWikimediaArticles',
+    {
+      'query': query,
+      'languageCode': languageCode,
+      'limit': limit,
+    },
+  );
+
+  /// Retrieves a Wikimedia article summary with source URL and license
+  /// attribution metadata. External reference only.
+  _ida.Future<_ibuhn0ay.WikimediaArticleSummary> getWikimediaArticleSummary(
+    String title, {
+    required String languageCode,
+  }) => caller.callServerEndpoint<_ibuhn0ay.WikimediaArticleSummary>(
+    'discovery',
+    'getWikimediaArticleSummary',
+    {
+      'title': title,
+      'languageCode': languageCode,
+    },
+  );
+
+  /// Explicitly associates an existing Jagathi [Place] with a stable Google
+  /// Place ID. Restricted to `moderator` and `admin` roles.
+  _ida.Future<_i2ayk276.Place> associateGooglePlaceWithJagathi(
+    int placeId,
+    String googlePlaceId,
+  ) => caller.callServerEndpoint<_i2ayk276.Place>(
+    'discovery',
+    'associateGooglePlaceWithJagathi',
+    {
+      'placeId': placeId,
+      'googlePlaceId': googlePlaceId,
+    },
+  );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -1016,6 +1124,8 @@ class Client extends _isc.ServerpodClientShared {
   late final EndpointContributionEvidence contributionEvidence =
       EndpointContributionEvidence(this);
 
+  late final EndpointDiscovery discovery = EndpointDiscovery(this);
+
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
   late final EndpointMedia media = EndpointMedia(this);
@@ -1040,6 +1150,7 @@ class Client extends _isc.ServerpodClientShared {
     'jwtRefresh': jwtRefresh,
     'contribution': contribution,
     'contributionEvidence': contributionEvidence,
+    'discovery': discovery,
     'greeting': greeting,
     'media': media,
     'moderation': moderation,

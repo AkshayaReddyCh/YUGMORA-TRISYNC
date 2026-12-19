@@ -1,0 +1,13 @@
+### Wikimedia article summary with attribution and license metadata (external reference only).
+class: WikimediaArticleSummary
+fields:
+  title: String
+  languageCode: String
+  description: String?
+  extract: String
+  sourceUrl: String
+  thumbnailUrl: String?
+  attribution: String
+  licenseName: String
+  licenseUrl: String
+  isExternalReferenceOnly: bool

@@ -18,8 +18,12 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import 'package:yugmora_server/src/generated/app_role.dart' as _ir47k9u1;
+import 'package:yugmora_server/src/generated/external_google_place.dart'
+    as _i2psgau6;
 import 'package:yugmora_server/src/generated/moderation_record.dart'
     as _i2olv5gs;
+import 'package:yugmora_server/src/generated/wikimedia_search_hit.dart'
+    as _iu1euj78;
 import 'api_exception.dart' as _iozummgq;
 import 'app_role.dart' as _iiuiw5y4;
 import 'contribution.dart' as _i8kiw42q;
@@ -30,6 +34,7 @@ import 'contribution_status.dart' as _isk14qc9;
 import 'contribution_transcript.dart' as _ihbt09s3;
 import 'credibility_label.dart' as _ikmt34nj;
 import 'evidence_source_type.dart' as _ih7exmaf;
+import 'external_google_place.dart' as _im25aej4;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'media_asset.dart' as _ivzdqkik;
 import 'media_type.dart' as _irb89da8;
@@ -51,6 +56,8 @@ import 'transcript_status.dart' as _iymakspx;
 import 'upload_status.dart' as _i39bxglh;
 import 'user_profile_response.dart' as _id08z5nt;
 import 'user_role.dart' as _ir0y0iu6;
+import 'wikimedia_article_summary.dart' as _ig196cwg;
+import 'wikimedia_search_hit.dart' as _i4gawl3v;
 import 'yugmora_user_profile.dart' as _ifleogx1;
 export 'api_exception.dart';
 export 'app_role.dart';
@@ -62,6 +69,7 @@ export 'contribution_status.dart';
 export 'contribution_transcript.dart';
 export 'credibility_label.dart';
 export 'evidence_source_type.dart';
+export 'external_google_place.dart';
 export 'greetings/greeting.dart';
 export 'media_asset.dart';
 export 'media_type.dart';
@@ -83,6 +91,8 @@ export 'transcript_status.dart';
 export 'upload_status.dart';
 export 'user_profile_response.dart';
 export 'user_role.dart';
+export 'wikimedia_article_summary.dart';
+export 'wikimedia_search_hit.dart';
 export 'yugmora_user_profile.dart';
 
 class Protocol extends _is.DatabaseSerializationManager
@@ -108,6 +118,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ihbt09s3.ContributionTranscript>,
           _is.getType<_ikmt34nj.CredibilityLabel>,
           _is.getType<_ih7exmaf.EvidenceSourceType>,
+          _is.getType<_im25aej4.ExternalGooglePlace>,
           _is.getType<_izw8z7ou.Greeting>,
           _is.getType<_ivzdqkik.MediaAsset>,
           _is.getType<_irb89da8.MediaType>,
@@ -129,6 +140,8 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i39bxglh.UploadStatus>,
           _is.getType<_id08z5nt.UserProfileResponse>,
           _is.getType<_ir0y0iu6.UserRole>,
+          _is.getType<_ig196cwg.WikimediaArticleSummary>,
+          _is.getType<_i4gawl3v.WikimediaSearchHit>,
           _is.getType<_ifleogx1.YugmoraUserProfile>,
           _is.getType<_iozummgq.ApiException?>,
           _is.getType<_iiuiw5y4.AppRole?>,
@@ -140,6 +153,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ihbt09s3.ContributionTranscript?>,
           _is.getType<_ikmt34nj.CredibilityLabel?>,
           _is.getType<_ih7exmaf.EvidenceSourceType?>,
+          _is.getType<_im25aej4.ExternalGooglePlace?>,
           _is.getType<_izw8z7ou.Greeting?>,
           _is.getType<_ivzdqkik.MediaAsset?>,
           _is.getType<_irb89da8.MediaType?>,
@@ -161,16 +175,23 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i39bxglh.UploadStatus?>,
           _is.getType<_id08z5nt.UserProfileResponse?>,
           _is.getType<_ir0y0iu6.UserRole?>,
+          _is.getType<_ig196cwg.WikimediaArticleSummary?>,
+          _is.getType<_i4gawl3v.WikimediaSearchHit?>,
           _is.getType<_ifleogx1.YugmoraUserProfile?>,
           _is.getType<List<_ist7m0j5.ContributionEvidence>>,
           _is.getType<List<_ivzdqkik.MediaAsset>>,
           _is.getType<List<_ihbt09s3.ContributionTranscript>>,
           _is.getType<List<_i8kiw42q.Contribution>>,
+          _is.getType<List<String>>,
           _is.getType<List<_isaqapjx.Place>>,
           _is.getType<List<_i1uldhjk.SavedStoryItem>>,
           _is.getType<List<_iicv6qf0.StorySource>>,
           _is.getType<List<_ixuwv6na.Story>>,
           _is.getType<List<_iiuiw5y4.AppRole>>,
+          _is.getType<List<_i2psgau6.ExternalGooglePlace>>,
+          _is.getType<List<String>>,
+          _is.getType<List<String>?>,
+          _is.getType<List<_iu1euj78.WikimediaSearchHit>>,
           _is.getType<List<_i2olv5gs.ModerationRecord>>,
           _is.getType<List<_ir47k9u1.AppRole>>,
         ],
@@ -190,6 +211,7 @@ class Protocol extends _is.DatabaseSerializationManager
           'ContributionTranscript',
           'CredibilityLabel',
           'EvidenceSourceType',
+          'ExternalGooglePlace',
           'Greeting',
           'MediaAsset',
           'MediaType',
@@ -211,6 +233,8 @@ class Protocol extends _is.DatabaseSerializationManager
           'UploadStatus',
           'UserProfileResponse',
           'UserRole',
+          'WikimediaArticleSummary',
+          'WikimediaSearchHit',
           'YugmoraUserProfile',
         ],
       );
@@ -1058,6 +1082,12 @@ class Protocol extends _is.DatabaseSerializationManager
           dartType: 'String',
         ),
         _isp.ColumnDefinition(
+          name: 'externalGooglePlaceId',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
           name: 'createdAt',
           columnType: _isp.ColumnType.timestampWithoutTimeZone,
           isNullable: false,
@@ -1113,6 +1143,19 @@ class Protocol extends _is.DatabaseSerializationManager
           ],
           type: 'btree',
           isUnique: false,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'places_google_place_id_unique_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'externalGooglePlaceId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
           isPrimary: false,
         ),
       ],
@@ -1691,6 +1734,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _ih7exmaf.EvidenceSourceType) {
       return _ih7exmaf.EvidenceSourceType.fromJson(data) as T;
     }
+    if (t == _im25aej4.ExternalGooglePlace) {
+      return _im25aej4.ExternalGooglePlace.fromJson(data) as T;
+    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
@@ -1754,6 +1800,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _ir0y0iu6.UserRole) {
       return _ir0y0iu6.UserRole.fromJson(data) as T;
     }
+    if (t == _ig196cwg.WikimediaArticleSummary) {
+      return _ig196cwg.WikimediaArticleSummary.fromJson(data) as T;
+    }
+    if (t == _i4gawl3v.WikimediaSearchHit) {
+      return _i4gawl3v.WikimediaSearchHit.fromJson(data) as T;
+    }
     if (t == _ifleogx1.YugmoraUserProfile) {
       return _ifleogx1.YugmoraUserProfile.fromJson(data) as T;
     }
@@ -1796,6 +1848,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_ih7exmaf.EvidenceSourceType?>()) {
       return (data != null ? _ih7exmaf.EvidenceSourceType.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_im25aej4.ExternalGooglePlace?>()) {
+      return (data != null
+              ? _im25aej4.ExternalGooglePlace.fromJson(data)
+              : null)
           as T;
     }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
@@ -1874,6 +1932,16 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _is.getType<_ir0y0iu6.UserRole?>()) {
       return (data != null ? _ir0y0iu6.UserRole.fromJson(data) : null) as T;
     }
+    if (t == _is.getType<_ig196cwg.WikimediaArticleSummary?>()) {
+      return (data != null
+              ? _ig196cwg.WikimediaArticleSummary.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_i4gawl3v.WikimediaSearchHit?>()) {
+      return (data != null ? _i4gawl3v.WikimediaSearchHit.fromJson(data) : null)
+          as T;
+    }
     if (t == _is.getType<_ifleogx1.YugmoraUserProfile?>()) {
       return (data != null ? _ifleogx1.YugmoraUserProfile.fromJson(data) : null)
           as T;
@@ -1902,6 +1970,9 @@ class Protocol extends _is.DatabaseSerializationManager
               .toList()
           as T;
     }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
     if (t == List<_isaqapjx.Place>) {
       return (data as List).map((e) => deserialize<_isaqapjx.Place>(e)).toList()
           as T;
@@ -1925,6 +1996,27 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == List<_iiuiw5y4.AppRole>) {
       return (data as List)
               .map((e) => deserialize<_iiuiw5y4.AppRole>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i2psgau6.ExternalGooglePlace>) {
+      return (data as List)
+              .map((e) => deserialize<_i2psgau6.ExternalGooglePlace>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == _is.getType<List<String>?>()) {
+      return (data != null
+              ? (data as List).map((e) => deserialize<String>(e)).toList()
+              : null)
+          as T;
+    }
+    if (t == List<_iu1euj78.WikimediaSearchHit>) {
+      return (data as List)
+              .map((e) => deserialize<_iu1euj78.WikimediaSearchHit>(e))
               .toList()
           as T;
     }
@@ -1965,6 +2057,7 @@ class Protocol extends _is.DatabaseSerializationManager
       _ihbt09s3.ContributionTranscript => 'ContributionTranscript',
       _ikmt34nj.CredibilityLabel => 'CredibilityLabel',
       _ih7exmaf.EvidenceSourceType => 'EvidenceSourceType',
+      _im25aej4.ExternalGooglePlace => 'ExternalGooglePlace',
       _izw8z7ou.Greeting => 'Greeting',
       _ivzdqkik.MediaAsset => 'MediaAsset',
       _irb89da8.MediaType => 'MediaType',
@@ -1986,6 +2079,8 @@ class Protocol extends _is.DatabaseSerializationManager
       _i39bxglh.UploadStatus => 'UploadStatus',
       _id08z5nt.UserProfileResponse => 'UserProfileResponse',
       _ir0y0iu6.UserRole => 'UserRole',
+      _ig196cwg.WikimediaArticleSummary => 'WikimediaArticleSummary',
+      _i4gawl3v.WikimediaSearchHit => 'WikimediaSearchHit',
       _ifleogx1.YugmoraUserProfile => 'YugmoraUserProfile',
       _ => null,
     };
@@ -2021,6 +2116,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'CredibilityLabel';
       case _ih7exmaf.EvidenceSourceType():
         return 'EvidenceSourceType';
+      case _im25aej4.ExternalGooglePlace():
+        return 'ExternalGooglePlace';
       case _izw8z7ou.Greeting():
         return 'Greeting';
       case _ivzdqkik.MediaAsset():
@@ -2063,6 +2160,10 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'UserProfileResponse';
       case _ir0y0iu6.UserRole():
         return 'UserRole';
+      case _ig196cwg.WikimediaArticleSummary():
+        return 'WikimediaArticleSummary';
+      case _i4gawl3v.WikimediaSearchHit():
+        return 'WikimediaSearchHit';
       case _ifleogx1.YugmoraUserProfile():
         return 'YugmoraUserProfile';
     }
@@ -2120,6 +2221,9 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'EvidenceSourceType') {
       return deserialize<_ih7exmaf.EvidenceSourceType>(data['data']);
+    }
+    if (dataClassName == 'ExternalGooglePlace') {
+      return deserialize<_im25aej4.ExternalGooglePlace>(data['data']);
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
@@ -2183,6 +2287,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'UserRole') {
       return deserialize<_ir0y0iu6.UserRole>(data['data']);
+    }
+    if (dataClassName == 'WikimediaArticleSummary') {
+      return deserialize<_ig196cwg.WikimediaArticleSummary>(data['data']);
+    }
+    if (dataClassName == 'WikimediaSearchHit') {
+      return deserialize<_i4gawl3v.WikimediaSearchHit>(data['data']);
     }
     if (dataClassName == 'YugmoraUserProfile') {
       return deserialize<_ifleogx1.YugmoraUserProfile>(data['data']);

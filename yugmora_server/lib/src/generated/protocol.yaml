@@ -22,6 +22,13 @@ contribution:
 contributionEvidence:
   - addEvidence:
   - removeEvidence:
+discovery:
+  - searchNearbyGooglePlaces:
+  - searchGooglePlacesByText:
+  - getGooglePlaceDetails:
+  - searchWikimediaArticles:
+  - getWikimediaArticleSummary:
+  - associateGooglePlaceWithJagathi:
 greeting:
   - hello:
 media:

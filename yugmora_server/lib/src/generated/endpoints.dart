@@ -27,6 +27,7 @@ import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../contributions/contribution_endpoint.dart' as _inewxmul;
 import '../contributions/contribution_evidence_endpoint.dart' as _iu6zs8lj;
+import '../discovery/discovery_endpoint.dart' as _i3lausix;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 import '../media/media_endpoint.dart' as _i9ppd1x8;
 import '../moderation/moderation_endpoint.dart' as _icwcy5wq;
@@ -71,6 +72,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'contributionEvidence',
+          null,
+        ),
+      'discovery': _i3lausix.DiscoveryEndpoint()
+        ..initialize(
+          server,
+          'discovery',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -735,6 +742,198 @@ class Endpoints extends _is.EndpointDispatch {
                         session,
                         params['evidenceId'],
                       ),
+        ),
+      },
+    );
+    connectors['discovery'] = _is.EndpointConnector(
+      name: 'discovery',
+      endpoint: endpoints['discovery']!,
+      methodConnectors: {
+        'searchNearbyGooglePlaces': _is.MethodConnector(
+          name: 'searchNearbyGooglePlaces',
+          params: {
+            'latitude': _is.ParameterDescription(
+              name: 'latitude',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'longitude': _is.ParameterDescription(
+              name: 'longitude',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'radiusMeters': _is.ParameterDescription(
+              name: 'radiusMeters',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'includedTypes': _is.ParameterDescription(
+              name: 'includedTypes',
+              type: _is.getType<List<String>?>(),
+              nullable: true,
+            ),
+            'maxResultCount': _is.ParameterDescription(
+              name: 'maxResultCount',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['discovery'] as _i3lausix.DiscoveryEndpoint)
+                  .searchNearbyGooglePlaces(
+                    session,
+                    params['latitude'],
+                    params['longitude'],
+                    radiusMeters: params['radiusMeters'],
+                    includedTypes: params['includedTypes'],
+                    maxResultCount: params['maxResultCount'],
+                  ),
+        ),
+        'searchGooglePlacesByText': _is.MethodConnector(
+          name: 'searchGooglePlacesByText',
+          params: {
+            'query': _is.ParameterDescription(
+              name: 'query',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'latitude': _is.ParameterDescription(
+              name: 'latitude',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+            'longitude': _is.ParameterDescription(
+              name: 'longitude',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+            'radiusMeters': _is.ParameterDescription(
+              name: 'radiusMeters',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+            'maxResultCount': _is.ParameterDescription(
+              name: 'maxResultCount',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['discovery'] as _i3lausix.DiscoveryEndpoint)
+                  .searchGooglePlacesByText(
+                    session,
+                    params['query'],
+                    latitude: params['latitude'],
+                    longitude: params['longitude'],
+                    radiusMeters: params['radiusMeters'],
+                    maxResultCount: params['maxResultCount'],
+                  ),
+        ),
+        'getGooglePlaceDetails': _is.MethodConnector(
+          name: 'getGooglePlaceDetails',
+          params: {
+            'googlePlaceId': _is.ParameterDescription(
+              name: 'googlePlaceId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['discovery'] as _i3lausix.DiscoveryEndpoint)
+                  .getGooglePlaceDetails(
+                    session,
+                    params['googlePlaceId'],
+                  ),
+        ),
+        'searchWikimediaArticles': _is.MethodConnector(
+          name: 'searchWikimediaArticles',
+          params: {
+            'query': _is.ParameterDescription(
+              name: 'query',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'languageCode': _is.ParameterDescription(
+              name: 'languageCode',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['discovery'] as _i3lausix.DiscoveryEndpoint)
+                  .searchWikimediaArticles(
+                    session,
+                    params['query'],
+                    languageCode: params['languageCode'],
+                    limit: params['limit'],
+                  ),
+        ),
+        'getWikimediaArticleSummary': _is.MethodConnector(
+          name: 'getWikimediaArticleSummary',
+          params: {
+            'title': _is.ParameterDescription(
+              name: 'title',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'languageCode': _is.ParameterDescription(
+              name: 'languageCode',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['discovery'] as _i3lausix.DiscoveryEndpoint)
+                  .getWikimediaArticleSummary(
+                    session,
+                    params['title'],
+                    languageCode: params['languageCode'],
+                  ),
+        ),
+        'associateGooglePlaceWithJagathi': _is.MethodConnector(
+          name: 'associateGooglePlaceWithJagathi',
+          params: {
+            'placeId': _is.ParameterDescription(
+              name: 'placeId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'googlePlaceId': _is.ParameterDescription(
+              name: 'googlePlaceId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['discovery'] as _i3lausix.DiscoveryEndpoint)
+                  .associateGooglePlaceWithJagathi(
+                    session,
+                    params['placeId'],
+                    params['googlePlaceId'],
+                  ),
         ),
       },
     );

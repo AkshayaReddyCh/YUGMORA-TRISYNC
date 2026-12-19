@@ -23,6 +23,7 @@ abstract class Place
     required this.longitude,
     required this.address,
     required this.category,
+    this.externalGooglePlaceId,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -35,6 +36,7 @@ abstract class Place
     required double longitude,
     required String address,
     required String category,
+    String? externalGooglePlaceId,
     required DateTime createdAt,
     required DateTime updatedAt,
   }) = _PlaceImpl;
@@ -48,6 +50,8 @@ abstract class Place
       longitude: (jsonSerialization['longitude'] as num).toDouble(),
       address: jsonSerialization['address'] as String,
       category: jsonSerialization['category'] as String,
+      externalGooglePlaceId:
+          jsonSerialization['externalGooglePlaceId'] as String?,
       createdAt: _isc.DateTimeJsonExtension.fromJson(
         jsonSerialization['createdAt'],
       ),
@@ -74,6 +78,8 @@ abstract class Place
 
   String category;
 
+  String? externalGooglePlaceId;
+
   DateTime createdAt;
 
   DateTime updatedAt;
@@ -89,6 +95,7 @@ abstract class Place
     double? longitude,
     String? address,
     String? category,
+    String? externalGooglePlaceId,
     DateTime? createdAt,
     DateTime? updatedAt,
   });
@@ -103,6 +110,8 @@ abstract class Place
       'longitude': longitude,
       'address': address,
       'category': category,
+      if (externalGooglePlaceId != null)
+        'externalGooglePlaceId': externalGooglePlaceId,
       'createdAt': createdAt.toJson(),
       'updatedAt': updatedAt.toJson(),
     };
@@ -119,6 +128,8 @@ abstract class Place
       'longitude': longitude,
       'address': address,
       'category': category,
+      if (externalGooglePlaceId != null)
+        'externalGooglePlaceId': externalGooglePlaceId,
       'createdAt': createdAt.toJson(),
       'updatedAt': updatedAt.toJson(),
     };
@@ -141,6 +152,7 @@ class _PlaceImpl extends Place {
     required double longitude,
     required String address,
     required String category,
+    String? externalGooglePlaceId,
     required DateTime createdAt,
     required DateTime updatedAt,
   }) : super._(
@@ -151,6 +163,7 @@ class _PlaceImpl extends Place {
          longitude: longitude,
          address: address,
          category: category,
+         externalGooglePlaceId: externalGooglePlaceId,
          createdAt: createdAt,
          updatedAt: updatedAt,
        );
@@ -167,6 +180,7 @@ class _PlaceImpl extends Place {
     double? longitude,
     String? address,
     String? category,
+    Object? externalGooglePlaceId = _Undefined,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -178,6 +192,9 @@ class _PlaceImpl extends Place {
       longitude: longitude ?? this.longitude,
       address: address ?? this.address,
       category: category ?? this.category,
+      externalGooglePlaceId: externalGooglePlaceId is String?
+          ? externalGooglePlaceId
+          : this.externalGooglePlaceId,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );

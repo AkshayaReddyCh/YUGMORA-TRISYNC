@@ -1,0 +1,14 @@
+### External Google Places API (New) result paired with Jagathi association status.
+class: ExternalGooglePlace
+fields:
+  googlePlaceId: String
+  displayName: String
+  formattedAddress: String?
+  latitude: double
+  longitude: double
+  primaryType: String?
+  types: List<String>
+  websiteUri: String?
+  attributionText: String
+  isAssociatedWithJagathi: bool
+  linkedJagathiPlace: Place?

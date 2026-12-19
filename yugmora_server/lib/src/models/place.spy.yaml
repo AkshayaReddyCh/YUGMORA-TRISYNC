@@ -8,6 +8,7 @@ fields:
   longitude: double
   address: String
   category: String
+  externalGooglePlaceId: String?
   createdAt: DateTime
   updatedAt: DateTime
 indexes:
@@ -17,3 +18,6 @@ indexes:
     fields: category
   places_name_idx:
     fields: name
+  places_google_place_id_unique_idx:
+    fields: externalGooglePlaceId
+    unique: true
