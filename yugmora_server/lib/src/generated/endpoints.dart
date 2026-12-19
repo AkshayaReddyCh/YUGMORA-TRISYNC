@@ -24,6 +24,7 @@ import 'package:yugmora_server/src/generated/evidence_source_type.dart'
 import 'package:yugmora_server/src/generated/media_type.dart' as _i6bo2ctd;
 import 'package:yugmora_server/src/generated/story_category.dart' as _ipr9vq5v;
 import 'package:yugmora_server/src/generated/stt_output_mode.dart' as _i29r1p6s;
+import '../ai/ai_endpoint.dart' as _i4qeki52;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../contributions/contribution_endpoint.dart' as _inewxmul;
@@ -51,6 +52,12 @@ class Endpoints extends _is.EndpointDispatch {
   @override
   void initializeOwnEndpoints(_is.Server server) {
     var endpoints = <String, _is.Endpoint>{
+      'ai': _i4qeki52.AiEndpoint()
+        ..initialize(
+          server,
+          'ai',
+          null,
+        ),
       'emailIdp': _iuc1hd5t.EmailIdpEndpoint()
         ..initialize(
           server,
@@ -130,6 +137,98 @@ class Endpoints extends _is.EndpointDispatch {
           null,
         ),
     };
+    connectors['ai'] = _is.EndpointConnector(
+      name: 'ai',
+      endpoint: endpoints['ai']!,
+      methodConnectors: {
+        'summarizeStory': _is.MethodConnector(
+          name: 'summarizeStory',
+          params: {
+            'storyId': _is.ParameterDescription(
+              name: 'storyId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'languageCode': _is.ParameterDescription(
+              name: 'languageCode',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['ai'] as _i4qeki52.AiEndpoint).summarizeStory(
+                    session,
+                    params['storyId'],
+                    languageCode: params['languageCode'],
+                  ),
+        ),
+        'translateStory': _is.MethodConnector(
+          name: 'translateStory',
+          params: {
+            'storyId': _is.ParameterDescription(
+              name: 'storyId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'targetLanguage': _is.ParameterDescription(
+              name: 'targetLanguage',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['ai'] as _i4qeki52.AiEndpoint).translateStory(
+                    session,
+                    params['storyId'],
+                    targetLanguage: params['targetLanguage'],
+                  ),
+        ),
+        'explainPlace': _is.MethodConnector(
+          name: 'explainPlace',
+          params: {
+            'placeId': _is.ParameterDescription(
+              name: 'placeId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'languageCode': _is.ParameterDescription(
+              name: 'languageCode',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'wikimediaTitle': _is.ParameterDescription(
+              name: 'wikimediaTitle',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'wikimediaLanguageCode': _is.ParameterDescription(
+              name: 'wikimediaLanguageCode',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['ai'] as _i4qeki52.AiEndpoint).explainPlace(
+                session,
+                params['placeId'],
+                languageCode: params['languageCode'],
+                wikimediaTitle: params['wikimediaTitle'],
+                wikimediaLanguageCode: params['wikimediaLanguageCode'],
+              ),
+        ),
+      },
+    );
     connectors['emailIdp'] = _is.EndpointConnector(
       name: 'emailIdp',
       endpoint: endpoints['emailIdp']!,

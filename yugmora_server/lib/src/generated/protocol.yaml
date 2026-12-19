@@ -1,3 +1,7 @@
+ai:
+  - summarizeStory:
+  - translateStory:
+  - explainPlace:
 emailIdp:
   - startOtpLogin:
   - verifyOtpLoginCode:

@@ -1,0 +1,10 @@
+### AI-assisted, source-grounded explanation of a Jagathi Place.
+class: PlaceExplanationResponse
+fields:
+  placeId: int
+  languageCode: String
+  explanation: String
+  usedStoryIds: List<int>
+  usedWikimediaTitles: List<String>
+  model: String
+  isAiAssisted: bool
