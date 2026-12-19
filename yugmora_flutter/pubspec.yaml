@@ -29,7 +29,10 @@ dependencies:
   cupertino_icons: ^1.0.5
   flutter:
     sdk: flutter
+  geolocator: ^14.0.2
   google_fonts: ^8.1.0
+  google_maps_flutter: ^2.16.0
+  http: ^1.7.0
   yugmora_client:
     path: ../yugmora_client
   serverpod_flutter: 4.2.0
@@ -69,6 +72,7 @@ flutter:
   # https://flutter.dev/assets-and-images/#from-packages
   assets:
     - assets/config.json
+    - assets/demo/
 
   # To add custom fonts to your application, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a

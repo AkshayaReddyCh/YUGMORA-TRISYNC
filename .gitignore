@@ -17,3 +17,6 @@ pubspec_overrides.yaml
 
 # Serverpod Cloud CLI
 .scloud/
+
+# Local pre-recovery backup
+yugmora_flutter_backup_before_antigravity/
