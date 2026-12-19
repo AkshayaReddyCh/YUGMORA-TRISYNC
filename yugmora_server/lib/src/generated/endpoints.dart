@@ -21,6 +21,7 @@ import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 import '../places/place_endpoint.dart' as _iyw3o9dp;
 import '../stories/story_endpoint.dart' as _inz1i3sj;
+import '../users/user_profile_endpoint.dart' as _if34b3nc;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -63,6 +64,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'story',
+          null,
+        ),
+      'userProfile': _if34b3nc.UserProfileEndpoint()
+        ..initialize(
+          server,
+          'userProfile',
           null,
         ),
     };
@@ -518,6 +525,60 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['storyId'],
                   ),
+        ),
+      },
+    );
+    connectors['userProfile'] = _is.EndpointConnector(
+      name: 'userProfile',
+      endpoint: endpoints['userProfile']!,
+      methodConnectors: {
+        'getMyProfile': _is.MethodConnector(
+          name: 'getMyProfile',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['userProfile'] as _if34b3nc.UserProfileEndpoint)
+                      .getMyProfile(session),
+        ),
+        'updateMyProfile': _is.MethodConnector(
+          name: 'updateMyProfile',
+          params: {
+            'preferredLanguage': _is.ParameterDescription(
+              name: 'preferredLanguage',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'bio': _is.ParameterDescription(
+              name: 'bio',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['userProfile'] as _if34b3nc.UserProfileEndpoint)
+                      .updateMyProfile(
+                        session,
+                        preferredLanguage: params['preferredLanguage'],
+                        bio: params['bio'],
+                      ),
+        ),
+        'getMyRoles': _is.MethodConnector(
+          name: 'getMyRoles',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['userProfile'] as _if34b3nc.UserProfileEndpoint)
+                      .getMyRoles(session),
         ),
       },
     );

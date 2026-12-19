@@ -16,7 +16,9 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'package:yugmora_client/src/protocol/app_role.dart' as _i1dqz94b;
 import 'api_exception.dart' as _iozummgq;
+import 'app_role.dart' as _iiuiw5y4;
 import 'credibility_label.dart' as _ikmt34nj;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'place.dart' as _isaqapjx;
@@ -24,7 +26,11 @@ import 'place_page.dart' as _im2g8iby;
 import 'story.dart' as _ixuwv6na;
 import 'story_category.dart' as _igjb5au9;
 import 'story_page.dart' as _iwi8z86p;
+import 'user_profile_response.dart' as _id08z5nt;
+import 'user_role.dart' as _ir0y0iu6;
+import 'yugmora_user_profile.dart' as _ifleogx1;
 export 'api_exception.dart';
+export 'app_role.dart';
 export 'credibility_label.dart';
 export 'greetings/greeting.dart';
 export 'place.dart';
@@ -32,6 +38,9 @@ export 'place_page.dart';
 export 'story.dart';
 export 'story_category.dart';
 export 'story_page.dart';
+export 'user_profile_response.dart';
+export 'user_role.dart';
+export 'yugmora_user_profile.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -48,6 +57,7 @@ class Protocol extends _isc.SerializationManager
         this,
         types: const [
           _isc.getType<_iozummgq.ApiException>,
+          _isc.getType<_iiuiw5y4.AppRole>,
           _isc.getType<_ikmt34nj.CredibilityLabel>,
           _isc.getType<_izw8z7ou.Greeting>,
           _isc.getType<_isaqapjx.Place>,
@@ -55,7 +65,11 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ixuwv6na.Story>,
           _isc.getType<_igjb5au9.StoryCategory>,
           _isc.getType<_iwi8z86p.StoryPage>,
+          _isc.getType<_id08z5nt.UserProfileResponse>,
+          _isc.getType<_ir0y0iu6.UserRole>,
+          _isc.getType<_ifleogx1.YugmoraUserProfile>,
           _isc.getType<_iozummgq.ApiException?>,
+          _isc.getType<_iiuiw5y4.AppRole?>,
           _isc.getType<_ikmt34nj.CredibilityLabel?>,
           _isc.getType<_izw8z7ou.Greeting?>,
           _isc.getType<_isaqapjx.Place?>,
@@ -63,8 +77,13 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ixuwv6na.Story?>,
           _isc.getType<_igjb5au9.StoryCategory?>,
           _isc.getType<_iwi8z86p.StoryPage?>,
+          _isc.getType<_id08z5nt.UserProfileResponse?>,
+          _isc.getType<_ir0y0iu6.UserRole?>,
+          _isc.getType<_ifleogx1.YugmoraUserProfile?>,
           _isc.getType<List<_isaqapjx.Place>>,
           _isc.getType<List<_ixuwv6na.Story>>,
+          _isc.getType<List<_iiuiw5y4.AppRole>>,
+          _isc.getType<List<_i1dqz94b.AppRole>>,
         ],
         modules: const [
           _iaic.Protocol.new,
@@ -72,6 +91,7 @@ class Protocol extends _isc.SerializationManager
         ],
         classNames: const [
           'ApiException',
+          'AppRole',
           'CredibilityLabel',
           'Greeting',
           'Place',
@@ -79,6 +99,9 @@ class Protocol extends _isc.SerializationManager
           'Story',
           'StoryCategory',
           'StoryPage',
+          'UserProfileResponse',
+          'UserRole',
+          'YugmoraUserProfile',
         ],
       );
 
@@ -109,6 +132,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _iozummgq.ApiException) {
       return _iozummgq.ApiException.fromJson(data) as T;
     }
+    if (t == _iiuiw5y4.AppRole) {
+      return _iiuiw5y4.AppRole.fromJson(data) as T;
+    }
     if (t == _ikmt34nj.CredibilityLabel) {
       return _ikmt34nj.CredibilityLabel.fromJson(data) as T;
     }
@@ -130,8 +156,20 @@ class Protocol extends _isc.SerializationManager
     if (t == _iwi8z86p.StoryPage) {
       return _iwi8z86p.StoryPage.fromJson(data) as T;
     }
+    if (t == _id08z5nt.UserProfileResponse) {
+      return _id08z5nt.UserProfileResponse.fromJson(data) as T;
+    }
+    if (t == _ir0y0iu6.UserRole) {
+      return _ir0y0iu6.UserRole.fromJson(data) as T;
+    }
+    if (t == _ifleogx1.YugmoraUserProfile) {
+      return _ifleogx1.YugmoraUserProfile.fromJson(data) as T;
+    }
     if (t == _isc.getType<_iozummgq.ApiException?>()) {
       return (data != null ? _iozummgq.ApiException.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iiuiw5y4.AppRole?>()) {
+      return (data != null ? _iiuiw5y4.AppRole.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_ikmt34nj.CredibilityLabel?>()) {
       return (data != null ? _ikmt34nj.CredibilityLabel.fromJson(data) : null)
@@ -156,12 +194,37 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_iwi8z86p.StoryPage?>()) {
       return (data != null ? _iwi8z86p.StoryPage.fromJson(data) : null) as T;
     }
+    if (t == _isc.getType<_id08z5nt.UserProfileResponse?>()) {
+      return (data != null
+              ? _id08z5nt.UserProfileResponse.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ir0y0iu6.UserRole?>()) {
+      return (data != null ? _ir0y0iu6.UserRole.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ifleogx1.YugmoraUserProfile?>()) {
+      return (data != null ? _ifleogx1.YugmoraUserProfile.fromJson(data) : null)
+          as T;
+    }
     if (t == List<_isaqapjx.Place>) {
       return (data as List).map((e) => deserialize<_isaqapjx.Place>(e)).toList()
           as T;
     }
     if (t == List<_ixuwv6na.Story>) {
       return (data as List).map((e) => deserialize<_ixuwv6na.Story>(e)).toList()
+          as T;
+    }
+    if (t == List<_iiuiw5y4.AppRole>) {
+      return (data as List)
+              .map((e) => deserialize<_iiuiw5y4.AppRole>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i1dqz94b.AppRole>) {
+      return (data as List)
+              .map((e) => deserialize<_i1dqz94b.AppRole>(e))
+              .toList()
           as T;
     }
     final modules = deserializationMetadata.modulesForDeserialization(
@@ -180,6 +243,7 @@ class Protocol extends _isc.SerializationManager
   static String? getClassNameForType(Type type) {
     return switch (type) {
       _iozummgq.ApiException => 'ApiException',
+      _iiuiw5y4.AppRole => 'AppRole',
       _ikmt34nj.CredibilityLabel => 'CredibilityLabel',
       _izw8z7ou.Greeting => 'Greeting',
       _isaqapjx.Place => 'Place',
@@ -187,6 +251,9 @@ class Protocol extends _isc.SerializationManager
       _ixuwv6na.Story => 'Story',
       _igjb5au9.StoryCategory => 'StoryCategory',
       _iwi8z86p.StoryPage => 'StoryPage',
+      _id08z5nt.UserProfileResponse => 'UserProfileResponse',
+      _ir0y0iu6.UserRole => 'UserRole',
+      _ifleogx1.YugmoraUserProfile => 'YugmoraUserProfile',
       _ => null,
     };
   }
@@ -203,6 +270,8 @@ class Protocol extends _isc.SerializationManager
     switch (data) {
       case _iozummgq.ApiException():
         return 'ApiException';
+      case _iiuiw5y4.AppRole():
+        return 'AppRole';
       case _ikmt34nj.CredibilityLabel():
         return 'CredibilityLabel';
       case _izw8z7ou.Greeting():
@@ -217,6 +286,12 @@ class Protocol extends _isc.SerializationManager
         return 'StoryCategory';
       case _iwi8z86p.StoryPage():
         return 'StoryPage';
+      case _id08z5nt.UserProfileResponse():
+        return 'UserProfileResponse';
+      case _ir0y0iu6.UserRole():
+        return 'UserRole';
+      case _ifleogx1.YugmoraUserProfile():
+        return 'YugmoraUserProfile';
     }
     className = _iaic.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -242,6 +317,9 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName == 'ApiException') {
       return deserialize<_iozummgq.ApiException>(data['data']);
     }
+    if (dataClassName == 'AppRole') {
+      return deserialize<_iiuiw5y4.AppRole>(data['data']);
+    }
     if (dataClassName == 'CredibilityLabel') {
       return deserialize<_ikmt34nj.CredibilityLabel>(data['data']);
     }
@@ -262,6 +340,15 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'StoryPage') {
       return deserialize<_iwi8z86p.StoryPage>(data['data']);
+    }
+    if (dataClassName == 'UserProfileResponse') {
+      return deserialize<_id08z5nt.UserProfileResponse>(data['data']);
+    }
+    if (dataClassName == 'UserRole') {
+      return deserialize<_ir0y0iu6.UserRole>(data['data']);
+    }
+    if (dataClassName == 'YugmoraUserProfile') {
+      return deserialize<_ifleogx1.YugmoraUserProfile>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iaic.Protocol().deserializeByClassName({

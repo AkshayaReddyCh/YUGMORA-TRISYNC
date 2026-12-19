@@ -19,6 +19,7 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import 'package:serverpod_test/serverpod_test.dart' as _ist;
+import 'package:yugmora_server/src/generated/app_role.dart' as _ir47k9u1;
 import 'package:yugmora_server/src/generated/greetings/greeting.dart'
     as _i4q88h1o;
 import 'package:yugmora_server/src/generated/place.dart' as _i9bea7tu;
@@ -26,6 +27,8 @@ import 'package:yugmora_server/src/generated/place_page.dart' as _ighkn7oh;
 import 'package:yugmora_server/src/generated/story.dart' as _iia6h4s0;
 import 'package:yugmora_server/src/generated/story_category.dart' as _ipr9vq5v;
 import 'package:yugmora_server/src/generated/story_page.dart' as _is7iwz8n;
+import 'package:yugmora_server/src/generated/user_profile_response.dart'
+    as _iesmgztd;
 import 'package:yugmora_server/src/generated/protocol.dart';
 import 'package:yugmora_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -168,6 +171,8 @@ class TestEndpoints {
   late final _PlaceEndpoint place;
 
   late final _StoryEndpoint story;
+
+  late final _UserProfileEndpoint userProfile;
 }
 
 class _InternalTestEndpoints extends TestEndpoints
@@ -194,6 +199,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     story = _StoryEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    userProfile = _UserProfileEndpoint(
       endpoints,
       serializationManager,
     );
@@ -850,6 +859,112 @@ class _StoryEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_iia6h4s0.Story>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _UserProfileEndpoint {
+  _UserProfileEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_iesmgztd.UserProfileResponse> getMyProfile(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'userProfile',
+            method: 'getMyProfile',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'userProfile',
+          methodName: 'getMyProfile',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iesmgztd.UserProfileResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iesmgztd.UserProfileResponse> updateMyProfile(
+    _ist.TestSessionBuilder sessionBuilder, {
+    String? preferredLanguage,
+    String? bio,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'userProfile',
+            method: 'updateMyProfile',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'userProfile',
+          methodName: 'updateMyProfile',
+          parameters: _ist.testObjectToJson({
+            'preferredLanguage': preferredLanguage,
+            'bio': bio,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iesmgztd.UserProfileResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_ir47k9u1.AppRole>> getMyRoles(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'userProfile',
+            method: 'getMyRoles',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'userProfile',
+          methodName: 'getMyRoles',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ir47k9u1.AppRole>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
