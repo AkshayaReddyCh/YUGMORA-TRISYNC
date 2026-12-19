@@ -35,6 +35,8 @@ import 'package:yugmora_server/src/generated/credibility_label.dart'
     as _ihaxb6j7;
 import 'package:yugmora_server/src/generated/evidence_source_type.dart'
     as _i86udnuu;
+import 'package:yugmora_server/src/generated/external_google_place.dart'
+    as _i2psgau6;
 import 'package:yugmora_server/src/generated/greetings/greeting.dart'
     as _i4q88h1o;
 import 'package:yugmora_server/src/generated/media_asset.dart' as _ijyug04b;
@@ -56,6 +58,10 @@ import 'package:yugmora_server/src/generated/story_detail.dart' as _i9ifwrnw;
 import 'package:yugmora_server/src/generated/story_page.dart' as _is7iwz8n;
 import 'package:yugmora_server/src/generated/user_profile_response.dart'
     as _iesmgztd;
+import 'package:yugmora_server/src/generated/wikimedia_article_summary.dart'
+    as _ijowzuul;
+import 'package:yugmora_server/src/generated/wikimedia_search_hit.dart'
+    as _iu1euj78;
 import 'package:yugmora_server/src/generated/protocol.dart';
 import 'package:yugmora_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -197,6 +203,8 @@ class TestEndpoints {
 
   late final _ContributionEvidenceEndpoint contributionEvidence;
 
+  late final _DiscoveryEndpoint discovery;
+
   late final _GreetingEndpoint greeting;
 
   late final _MediaEndpoint media;
@@ -234,6 +242,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     contributionEvidence = _ContributionEvidenceEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    discovery = _DiscoveryEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1019,6 +1031,237 @@ class _ContributionEvidenceEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _DiscoveryEndpoint {
+  _DiscoveryEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<List<_i2psgau6.ExternalGooglePlace>> searchNearbyGooglePlaces(
+    _ist.TestSessionBuilder sessionBuilder,
+    double latitude,
+    double longitude, {
+    required double radiusMeters,
+    List<String>? includedTypes,
+    required int maxResultCount,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'discovery',
+            method: 'searchNearbyGooglePlaces',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'discovery',
+          methodName: 'searchNearbyGooglePlaces',
+          parameters: _ist.testObjectToJson({
+            'latitude': latitude,
+            'longitude': longitude,
+            'radiusMeters': radiusMeters,
+            'includedTypes': includedTypes,
+            'maxResultCount': maxResultCount,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_i2psgau6.ExternalGooglePlace>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_i2psgau6.ExternalGooglePlace>> searchGooglePlacesByText(
+    _ist.TestSessionBuilder sessionBuilder,
+    String query, {
+    double? latitude,
+    double? longitude,
+    double? radiusMeters,
+    required int maxResultCount,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'discovery',
+            method: 'searchGooglePlacesByText',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'discovery',
+          methodName: 'searchGooglePlacesByText',
+          parameters: _ist.testObjectToJson({
+            'query': query,
+            'latitude': latitude,
+            'longitude': longitude,
+            'radiusMeters': radiusMeters,
+            'maxResultCount': maxResultCount,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_i2psgau6.ExternalGooglePlace>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i2psgau6.ExternalGooglePlace> getGooglePlaceDetails(
+    _ist.TestSessionBuilder sessionBuilder,
+    String googlePlaceId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'discovery',
+            method: 'getGooglePlaceDetails',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'discovery',
+          methodName: 'getGooglePlaceDetails',
+          parameters: _ist.testObjectToJson({'googlePlaceId': googlePlaceId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i2psgau6.ExternalGooglePlace>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_iu1euj78.WikimediaSearchHit>> searchWikimediaArticles(
+    _ist.TestSessionBuilder sessionBuilder,
+    String query, {
+    required String languageCode,
+    required int limit,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'discovery',
+            method: 'searchWikimediaArticles',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'discovery',
+          methodName: 'searchWikimediaArticles',
+          parameters: _ist.testObjectToJson({
+            'query': query,
+            'languageCode': languageCode,
+            'limit': limit,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_iu1euj78.WikimediaSearchHit>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ijowzuul.WikimediaArticleSummary> getWikimediaArticleSummary(
+    _ist.TestSessionBuilder sessionBuilder,
+    String title, {
+    required String languageCode,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'discovery',
+            method: 'getWikimediaArticleSummary',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'discovery',
+          methodName: 'getWikimediaArticleSummary',
+          parameters: _ist.testObjectToJson({
+            'title': title,
+            'languageCode': languageCode,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ijowzuul.WikimediaArticleSummary>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i9bea7tu.Place> associateGooglePlaceWithJagathi(
+    _ist.TestSessionBuilder sessionBuilder,
+    int placeId,
+    String googlePlaceId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'discovery',
+            method: 'associateGooglePlaceWithJagathi',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'discovery',
+          methodName: 'associateGooglePlaceWithJagathi',
+          parameters: _ist.testObjectToJson({
+            'placeId': placeId,
+            'googlePlaceId': googlePlaceId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i9bea7tu.Place>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
