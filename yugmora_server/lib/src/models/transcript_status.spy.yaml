@@ -1,7 +1,0 @@
-### Processing status of a speech-to-text transcription record.
-enum: TranscriptStatus
-values:
-  - not_requested
-  - processing
-  - completed
-  - failed

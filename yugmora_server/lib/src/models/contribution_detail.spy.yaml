@@ -1,7 +1,0 @@
-### Full detail view of a contribution with linked evidence, media, and transcripts.
-class: ContributionDetail
-fields:
-  contribution: Contribution
-  evidence: List<ContributionEvidence>
-  media: List<MediaAsset>
-  transcripts: List<ContributionTranscript>
