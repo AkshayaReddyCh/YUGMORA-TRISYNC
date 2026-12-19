@@ -1,0 +1,9 @@
+### Explicit epistemic/credibility label distinguishing facts from memories and legends.
+enum: CredibilityLabel
+values:
+  - documented_history
+  - community_corroborated
+  - personal_memory
+  - local_legend
+  - pending_review
+  - disputed

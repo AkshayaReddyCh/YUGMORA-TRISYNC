@@ -16,8 +16,22 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'api_exception.dart' as _iozummgq;
+import 'credibility_label.dart' as _ikmt34nj;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'place.dart' as _isaqapjx;
+import 'place_page.dart' as _im2g8iby;
+import 'story.dart' as _ixuwv6na;
+import 'story_category.dart' as _igjb5au9;
+import 'story_page.dart' as _iwi8z86p;
+export 'api_exception.dart';
+export 'credibility_label.dart';
 export 'greetings/greeting.dart';
+export 'place.dart';
+export 'place_page.dart';
+export 'story.dart';
+export 'story_category.dart';
+export 'story_page.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -33,14 +47,39 @@ class Protocol extends _isc.SerializationManager
       _isc.ProtocolDeserialization.cached(
         this,
         types: const [
+          _isc.getType<_iozummgq.ApiException>,
+          _isc.getType<_ikmt34nj.CredibilityLabel>,
           _isc.getType<_izw8z7ou.Greeting>,
+          _isc.getType<_isaqapjx.Place>,
+          _isc.getType<_im2g8iby.PlacePage>,
+          _isc.getType<_ixuwv6na.Story>,
+          _isc.getType<_igjb5au9.StoryCategory>,
+          _isc.getType<_iwi8z86p.StoryPage>,
+          _isc.getType<_iozummgq.ApiException?>,
+          _isc.getType<_ikmt34nj.CredibilityLabel?>,
           _isc.getType<_izw8z7ou.Greeting?>,
+          _isc.getType<_isaqapjx.Place?>,
+          _isc.getType<_im2g8iby.PlacePage?>,
+          _isc.getType<_ixuwv6na.Story?>,
+          _isc.getType<_igjb5au9.StoryCategory?>,
+          _isc.getType<_iwi8z86p.StoryPage?>,
+          _isc.getType<List<_isaqapjx.Place>>,
+          _isc.getType<List<_ixuwv6na.Story>>,
         ],
         modules: const [
           _iaic.Protocol.new,
           _iacc.Protocol.new,
         ],
-        classNames: const ['Greeting'],
+        classNames: const [
+          'ApiException',
+          'CredibilityLabel',
+          'Greeting',
+          'Place',
+          'PlacePage',
+          'Story',
+          'StoryCategory',
+          'StoryPage',
+        ],
       );
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -67,11 +106,63 @@ class Protocol extends _isc.SerializationManager
       }
     }
 
+    if (t == _iozummgq.ApiException) {
+      return _iozummgq.ApiException.fromJson(data) as T;
+    }
+    if (t == _ikmt34nj.CredibilityLabel) {
+      return _ikmt34nj.CredibilityLabel.fromJson(data) as T;
+    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _isaqapjx.Place) {
+      return _isaqapjx.Place.fromJson(data) as T;
+    }
+    if (t == _im2g8iby.PlacePage) {
+      return _im2g8iby.PlacePage.fromJson(data) as T;
+    }
+    if (t == _ixuwv6na.Story) {
+      return _ixuwv6na.Story.fromJson(data) as T;
+    }
+    if (t == _igjb5au9.StoryCategory) {
+      return _igjb5au9.StoryCategory.fromJson(data) as T;
+    }
+    if (t == _iwi8z86p.StoryPage) {
+      return _iwi8z86p.StoryPage.fromJson(data) as T;
+    }
+    if (t == _isc.getType<_iozummgq.ApiException?>()) {
+      return (data != null ? _iozummgq.ApiException.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ikmt34nj.CredibilityLabel?>()) {
+      return (data != null ? _ikmt34nj.CredibilityLabel.fromJson(data) : null)
+          as T;
+    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_isaqapjx.Place?>()) {
+      return (data != null ? _isaqapjx.Place.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_im2g8iby.PlacePage?>()) {
+      return (data != null ? _im2g8iby.PlacePage.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ixuwv6na.Story?>()) {
+      return (data != null ? _ixuwv6na.Story.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_igjb5au9.StoryCategory?>()) {
+      return (data != null ? _igjb5au9.StoryCategory.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iwi8z86p.StoryPage?>()) {
+      return (data != null ? _iwi8z86p.StoryPage.fromJson(data) : null) as T;
+    }
+    if (t == List<_isaqapjx.Place>) {
+      return (data as List).map((e) => deserialize<_isaqapjx.Place>(e)).toList()
+          as T;
+    }
+    if (t == List<_ixuwv6na.Story>) {
+      return (data as List).map((e) => deserialize<_ixuwv6na.Story>(e)).toList()
+          as T;
     }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,
@@ -88,7 +179,14 @@ class Protocol extends _isc.SerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _iozummgq.ApiException => 'ApiException',
+      _ikmt34nj.CredibilityLabel => 'CredibilityLabel',
       _izw8z7ou.Greeting => 'Greeting',
+      _isaqapjx.Place => 'Place',
+      _im2g8iby.PlacePage => 'PlacePage',
+      _ixuwv6na.Story => 'Story',
+      _igjb5au9.StoryCategory => 'StoryCategory',
+      _iwi8z86p.StoryPage => 'StoryPage',
       _ => null,
     };
   }
@@ -103,8 +201,22 @@ class Protocol extends _isc.SerializationManager
     }
 
     switch (data) {
+      case _iozummgq.ApiException():
+        return 'ApiException';
+      case _ikmt34nj.CredibilityLabel():
+        return 'CredibilityLabel';
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _isaqapjx.Place():
+        return 'Place';
+      case _im2g8iby.PlacePage():
+        return 'PlacePage';
+      case _ixuwv6na.Story():
+        return 'Story';
+      case _igjb5au9.StoryCategory():
+        return 'StoryCategory';
+      case _iwi8z86p.StoryPage():
+        return 'StoryPage';
     }
     className = _iaic.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -127,8 +239,29 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
     }
+    if (dataClassName == 'ApiException') {
+      return deserialize<_iozummgq.ApiException>(data['data']);
+    }
+    if (dataClassName == 'CredibilityLabel') {
+      return deserialize<_ikmt34nj.CredibilityLabel>(data['data']);
+    }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'Place') {
+      return deserialize<_isaqapjx.Place>(data['data']);
+    }
+    if (dataClassName == 'PlacePage') {
+      return deserialize<_im2g8iby.PlacePage>(data['data']);
+    }
+    if (dataClassName == 'Story') {
+      return deserialize<_ixuwv6na.Story>(data['data']);
+    }
+    if (dataClassName == 'StoryCategory') {
+      return deserialize<_igjb5au9.StoryCategory>(data['data']);
+    }
+    if (dataClassName == 'StoryPage') {
+      return deserialize<_iwi8z86p.StoryPage>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iaic.Protocol().deserializeByClassName({

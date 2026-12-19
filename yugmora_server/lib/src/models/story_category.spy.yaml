@@ -1,0 +1,8 @@
+### Categories for stories linked to a place in Yugmora.
+enum: StoryCategory
+values:
+  - history
+  - personal_memory
+  - community_story
+  - local_legend
+  - living_culture

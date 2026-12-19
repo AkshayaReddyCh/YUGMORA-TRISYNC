@@ -1,0 +1,19 @@
+### A story, memory, legend, or living-culture entry linked to a Place.
+class: Story
+table: stories
+fields:
+  placeId: int, relation(parent=places, onDelete=Cascade)
+  title: String
+  content: String
+  category: StoryCategory
+  language: String
+  credibilityLabel: CredibilityLabel
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  stories_place_id_idx:
+    fields: placeId
+  stories_place_category_idx:
+    fields: placeId, category
+  stories_credibility_idx:
+    fields: credibilityLabel
