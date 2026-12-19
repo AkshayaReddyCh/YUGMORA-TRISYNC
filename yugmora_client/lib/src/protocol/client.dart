@@ -17,6 +17,7 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'package:yugmora_client/src/protocol/app_role.dart' as _i1dqz94b;
 import 'package:yugmora_client/src/protocol/greetings/greeting.dart'
     as _isqusrkk;
 import 'package:yugmora_client/src/protocol/place.dart' as _i2ayk276;
@@ -24,6 +25,8 @@ import 'package:yugmora_client/src/protocol/place_page.dart' as _iqrt3elo;
 import 'package:yugmora_client/src/protocol/story.dart' as _isebvsze;
 import 'package:yugmora_client/src/protocol/story_category.dart' as _i82gfm1l;
 import 'package:yugmora_client/src/protocol/story_page.dart' as _iai85r44;
+import 'package:yugmora_client/src/protocol/user_profile_response.dart'
+    as _iivb31wm;
 import 'protocol.dart' as _il2as5qe;
 
 /// By extending [EmailOtpIdpBaseEndpoint], the email identity provider
@@ -458,6 +461,50 @@ class EndpointStory extends _isc.EndpointRef {
       );
 }
 
+/// Authenticated endpoint for managing the caller's own Yugmora app profile
+/// and inspecting assigned application roles.
+///
+/// Role assignment is intentionally NOT exposed here; roles are granted or
+/// revoked strictly via authorized server-side administrative processes.
+/// {@category Endpoint}
+class EndpointUserProfile extends _isc.EndpointRef {
+  EndpointUserProfile(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'userProfile';
+
+  /// Retrieves the authenticated user's Yugmora profile (creating one if it
+  /// does not yet exist) together with their assigned application roles.
+  _ida.Future<_iivb31wm.UserProfileResponse> getMyProfile() =>
+      caller.callServerEndpoint<_iivb31wm.UserProfileResponse>(
+        'userProfile',
+        'getMyProfile',
+        {},
+      );
+
+  /// Updates only [preferredLanguage] and [bio] on the authenticated user's
+  /// own profile. Ownership is always derived from the session.
+  _ida.Future<_iivb31wm.UserProfileResponse> updateMyProfile({
+    String? preferredLanguage,
+    String? bio,
+  }) => caller.callServerEndpoint<_iivb31wm.UserProfileResponse>(
+    'userProfile',
+    'updateMyProfile',
+    {
+      'preferredLanguage': preferredLanguage,
+      'bio': bio,
+    },
+  );
+
+  /// Returns the application roles currently assigned to the authenticated user.
+  _ida.Future<List<_i1dqz94b.AppRole>> getMyRoles() =>
+      caller.callServerEndpoint<List<_i1dqz94b.AppRole>>(
+        'userProfile',
+        'getMyRoles',
+        {},
+      );
+}
+
 class Modules {
   Modules(Client client) : _client = client;
 
@@ -506,6 +553,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointStory story = EndpointStory(this);
 
+  late final EndpointUserProfile userProfile = EndpointUserProfile(this);
+
   late final Modules modules = Modules(this);
 
   @override
@@ -515,6 +564,7 @@ class Client extends _isc.ServerpodClientShared {
     'greeting': greeting,
     'place': place,
     'story': story,
+    'userProfile': userProfile,
   };
 
   @override

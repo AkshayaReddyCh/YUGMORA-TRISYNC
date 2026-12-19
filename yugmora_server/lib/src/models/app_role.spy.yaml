@@ -1,0 +1,6 @@
+### Application-level roles granted on top of the default Explorer experience.
+enum: AppRole
+values:
+  - producer
+  - moderator
+  - admin

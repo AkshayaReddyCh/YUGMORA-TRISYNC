@@ -1,0 +1,15 @@
+### Multi-role assignment granting elevated Yugmora capabilities to an Auth user.
+class: UserRole
+table: user_roles
+fields:
+  userId: UuidValue, relation(parent=serverpod_auth_core_user, onDelete=Cascade)
+  role: AppRole
+  createdAt: DateTime
+indexes:
+  user_roles_user_id_idx:
+    fields: userId
+  user_roles_user_role_unique_idx:
+    fields: userId, role
+    unique: true
+  user_roles_role_idx:
+    fields: role

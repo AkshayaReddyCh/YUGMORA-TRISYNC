@@ -1,0 +1,5 @@
+### Combined application profile and assigned roles returned to the authenticated user.
+class: UserProfileResponse
+fields:
+  profile: YugmoraUserProfile
+  roles: List<AppRole>
