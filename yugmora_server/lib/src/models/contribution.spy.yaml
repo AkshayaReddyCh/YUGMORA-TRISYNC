@@ -1,0 +1,27 @@
+### A user-submitted draft or submission tied to an existing or proposed place.
+class: Contribution
+table: contributions
+fields:
+  contributorUserId: UuidValue, relation(parent=serverpod_auth_core_user, onDelete=Cascade)
+  placeId: int?, relation(parent=places, onDelete=SetNull)
+  proposedPlaceName: String?
+  proposedLatitude: double?
+  proposedLongitude: double?
+  proposedAddress: String?
+  title: String
+  originalContent: String
+  originalLanguage: String
+  proposedCategory: StoryCategory
+  status: ContributionStatus
+  publishedStoryId: int?, relation(parent=stories, onDelete=SetNull)
+  version: int
+  submittedAt: DateTime?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  contributions_contributor_status_idx:
+    fields: contributorUserId, status
+  contributions_place_id_idx:
+    fields: placeId
+  contributions_status_submitted_idx:
+    fields: status, submittedAt
