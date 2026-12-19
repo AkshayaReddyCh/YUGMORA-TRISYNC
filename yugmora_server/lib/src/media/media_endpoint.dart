@@ -198,9 +198,12 @@ class MediaEndpoint extends Endpoint {
     return true;
   }
 
-  /// Returns a short-lived download URL for a private media asset.
+  /// Returns a download URL for a media asset.
   ///
-  /// Accessible only to the owner or a user holding `moderator`/`admin` role.
+  /// - Published story media (`storageId == 'public'` and `storyId != null`)
+  ///   returns a public download URL for any authenticated reader.
+  /// - Private/unapproved media returns a short-lived temporary URL only for
+  ///   the owner or a user holding `moderator`/`admin` role.
   Future<String> getDownloadUrl(Session session, int mediaAssetId) async {
     final userId = requireAuthUserId(session);
     if (mediaAssetId <= 0) {
@@ -218,6 +221,21 @@ class MediaEndpoint extends Endpoint {
       );
     }
 
+    if (media.uploadStatus != UploadStatus.uploaded) {
+      throw ApiException(
+        code: 'INVALID_STATE',
+        message: 'Media asset is not available for download.',
+      );
+    }
+
+    if (media.storageId == 'public' && media.storyId != null) {
+      final uri = await session.storage.publicDownloadUrl(
+        storageId: 'public',
+        path: media.storagePath,
+      );
+      return uri.toString();
+    }
+
     if (media.ownerUserId != userId) {
       final isModerator = await userHasRole(session, userId, AppRole.moderator);
       final isAdmin = await userHasRole(session, userId, AppRole.admin);
@@ -227,13 +245,6 @@ class MediaEndpoint extends Endpoint {
           message: 'You do not have permission to access this media asset.',
         );
       }
-    }
-
-    if (media.uploadStatus != UploadStatus.uploaded) {
-      throw ApiException(
-        code: 'INVALID_STATE',
-        message: 'Media asset is not available for download.',
-      );
     }
 
     final uri = await session.storage.temporaryDownloadUrl(

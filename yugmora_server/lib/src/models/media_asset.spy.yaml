@@ -4,6 +4,7 @@ table: media_assets
 fields:
   ownerUserId: UuidValue, relation(parent=serverpod_auth_core_user, onDelete=Cascade)
   contributionId: int?, relation(parent=contributions, onDelete=SetNull)
+  storyId: int?, relation(parent=stories, onDelete=SetNull)
   storageId: String
   storagePath: String
   mediaType: MediaType
@@ -21,5 +22,7 @@ indexes:
     unique: true
   media_assets_contribution_id_idx:
     fields: contributionId
+  media_assets_story_id_idx:
+    fields: storyId
   media_assets_owner_status_idx:
     fields: ownerUserId, uploadStatus

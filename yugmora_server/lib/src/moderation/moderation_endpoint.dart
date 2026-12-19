@@ -136,91 +136,224 @@ class ModerationEndpoint extends Endpoint {
       expectedVersion: expectedVersion,
     );
 
-    if (credibilityLabel == CredibilityLabel.documented_history) {
-      final evidenceCount = await ContributionEvidence.db.count(
-        session,
-        where: (t) => t.contributionId.equals(contributionId),
+    final evidenceList = await ContributionEvidence.db.find(
+      session,
+      where: (t) => t.contributionId.equals(contributionId),
+      orderBy: (t) => t.id,
+    );
+
+    if (credibilityLabel == CredibilityLabel.documented_history &&
+        evidenceList.isEmpty) {
+      throw ApiException(
+        code: 'INVALID_INPUT',
+        message:
+            'Cannot classify as documented_history without at least one attached evidence record.',
       );
-      if (evidenceCount == 0) {
-        throw ApiException(
-          code: 'INVALID_INPUT',
-          message:
-              'Cannot classify as documented_history without at least one attached evidence record.',
-        );
-      }
     }
+
+    final uploadedMedia = await MediaAsset.db.find(
+      session,
+      where: (t) =>
+          t.contributionId.equals(contributionId) &
+          t.uploadStatus.equals(UploadStatus.uploaded),
+      orderBy: (t) => t.id,
+    );
 
     final storyContent = await _resolvePublishedContent(session, existing);
     final now = DateTime.now().toUtc();
 
-    return session.db.transaction((transaction) async {
-      final targetPlaceId = await _resolveOrCreatePlaceId(
-        session,
-        existing,
-        now: now,
-        transaction: transaction,
-      );
+    // Copy private uploaded media objects into `public` storage before the DB
+    // transaction. If the DB transaction fails, newly written public objects
+    // are cleaned up and private originals remain intact.
+    final promotedMedia = <_PromotedMedia>[];
+    try {
+      for (final media in uploadedMedia) {
+        if (media.storageId == 'public') {
+          promotedMedia.add(
+            _PromotedMedia(
+              asset: media,
+              oldPrivatePath: null,
+              publicPath: media.storagePath,
+            ),
+          );
+          continue;
+        }
 
-      final publishedStory = await Story.db.insertRow(
-        session,
-        Story(
-          placeId: targetPlaceId,
-          title: existing.title,
-          content: storyContent,
-          category: existing.proposedCategory,
-          language: existing.originalLanguage,
-          credibilityLabel: credibilityLabel,
-          createdAt: now,
-          updatedAt: now,
-        ),
-        transaction: transaction,
-      );
-
-      final updatedRows = await Contribution.db.updateWhere(
-        session,
-        columnValues: (t) => [
-          t.status(ContributionStatus.approved),
-          t.publishedStoryId(publishedStory.id),
-          t.version(existing.version + 1),
-          t.updatedAt(now),
-        ],
-        where: (t) =>
-            t.id.equals(contributionId) &
-            t.status.equals(ContributionStatus.submitted) &
-            t.version.equals(expectedVersion),
-        transaction: transaction,
-      );
-
-      if (updatedRows.isEmpty) {
-        throw ApiException(
-          code: 'CONFLICT',
-          message:
-              'Contribution was modified concurrently. Please reload and retry.',
+        final ext = _extensionFromPath(media.storagePath);
+        final publicPath =
+            'stories/contrib_$contributionId/${media.id}_${const Uuid().v4()}$ext';
+        final byteData = await session.storage.retrieveFile(
+          storageId: media.storageId,
+          path: media.storagePath,
+        );
+        await session.storage.storeFile(
+          storageId: 'public',
+          path: publicPath,
+          byteData: byteData,
+          options: StoreFileOptions(
+            metadata: FileMetadata(contentType: media.mimeType),
+          ),
+        );
+        promotedMedia.add(
+          _PromotedMedia(
+            asset: media,
+            oldPrivatePath: media.storagePath,
+            publicPath: publicPath,
+          ),
         );
       }
 
-      final record = await ModerationRecord.db.insertRow(
-        session,
-        ModerationRecord(
-          contributionId: contributionId,
-          moderatorUserId: moderatorId,
-          action: ModerationAction.approve,
-          previousStatus: existing.status,
-          newStatus: ContributionStatus.approved,
-          assignedCredibilityLabel: credibilityLabel,
-          publishedStoryId: publishedStory.id,
-          reason: normalizedReason,
-          createdAt: now,
-        ),
-        transaction: transaction,
-      );
+      final result = await session.db.transaction((transaction) async {
+        final targetPlaceId = await _resolveOrCreatePlaceId(
+          session,
+          existing,
+          now: now,
+          transaction: transaction,
+        );
 
-      return ModerationDecisionResult(
-        contribution: updatedRows.first,
-        moderationRecord: record,
-        publishedStory: publishedStory,
-      );
-    });
+        final publishedStory = await Story.db.insertRow(
+          session,
+          Story(
+            placeId: targetPlaceId,
+            title: existing.title,
+            content: storyContent,
+            category: existing.proposedCategory,
+            language: existing.originalLanguage,
+            credibilityLabel: credibilityLabel,
+            createdAt: now,
+            updatedAt: now,
+          ),
+          transaction: transaction,
+        );
+
+        final updatedRows = await Contribution.db.updateWhere(
+          session,
+          columnValues: (t) => [
+            t.status(ContributionStatus.approved),
+            t.publishedStoryId(publishedStory.id),
+            t.version(existing.version + 1),
+            t.updatedAt(now),
+          ],
+          where: (t) =>
+              t.id.equals(contributionId) &
+              t.status.equals(ContributionStatus.submitted) &
+              t.version.equals(expectedVersion),
+          transaction: transaction,
+        );
+
+        if (updatedRows.isEmpty) {
+          throw ApiException(
+            code: 'CONFLICT',
+            message:
+                'Contribution was modified concurrently. Please reload and retry.',
+          );
+        }
+
+        for (final item in promotedMedia) {
+          await MediaAsset.db.updateWhere(
+            session,
+            columnValues: (t) => [
+              t.storyId(publishedStory.id),
+              t.storageId('public'),
+              t.storagePath(item.publicPath),
+              t.updatedAt(now),
+            ],
+            where: (t) => t.id.equals(item.asset.id!),
+            transaction: transaction,
+          );
+        }
+
+        for (final ev in evidenceList) {
+          final existingSource = await StorySource.db.findFirstRow(
+            session,
+            where: (t) =>
+                t.storyId.equals(publishedStory.id!) &
+                t.contributionEvidenceId.equals(ev.id!),
+            transaction: transaction,
+          );
+          if (existingSource == null) {
+            await StorySource.db.insertRow(
+              session,
+              StorySource(
+                storyId: publishedStory.id!,
+                contributionEvidenceId: ev.id,
+                sourceType: ev.sourceType,
+                title: ev.title,
+                url: ev.url,
+                authorOrPublisher: ev.authorOrPublisher,
+                excerpt: ev.excerpt,
+                licenseNote: ev.licenseNote,
+                mediaAssetId: ev.mediaAssetId,
+                createdAt: now,
+              ),
+              transaction: transaction,
+            );
+          }
+        }
+
+        final record = await ModerationRecord.db.insertRow(
+          session,
+          ModerationRecord(
+            contributionId: contributionId,
+            moderatorUserId: moderatorId,
+            action: ModerationAction.approve,
+            previousStatus: existing.status,
+            newStatus: ContributionStatus.approved,
+            assignedCredibilityLabel: credibilityLabel,
+            publishedStoryId: publishedStory.id,
+            reason: normalizedReason,
+            createdAt: now,
+          ),
+          transaction: transaction,
+        );
+
+        return ModerationDecisionResult(
+          contribution: updatedRows.first,
+          moderationRecord: record,
+          publishedStory: publishedStory,
+        );
+      });
+
+      // Best-effort cleanup of old private copies after transaction commit.
+      for (final item in promotedMedia) {
+        final oldPath = item.oldPrivatePath;
+        if (oldPath == null) continue;
+        try {
+          if (await session.storage.fileExists(
+            storageId: 'private',
+            path: oldPath,
+          )) {
+            await session.storage.deleteFile(
+              storageId: 'private',
+              path: oldPath,
+            );
+          }
+        } on Exception catch (e) {
+          session.log(
+            'Non-fatal cleanup failure for private path $oldPath: $e',
+            level: LogLevel.warning,
+          );
+        }
+      }
+
+      return result;
+    } catch (_) {
+      for (final item in promotedMedia) {
+        if (item.oldPrivatePath == null) continue;
+        try {
+          if (await session.storage.fileExists(
+            storageId: 'public',
+            path: item.publicPath,
+          )) {
+            await session.storage.deleteFile(
+              storageId: 'public',
+              path: item.publicPath,
+            );
+          }
+        } on Exception catch (_) {}
+      }
+      rethrow;
+    }
   }
 
   /// Rejects a `submitted` contribution with a mandatory [reason].
@@ -510,4 +643,22 @@ class ModerationEndpoint extends Endpoint {
     final trimmed = value.trim();
     return trimmed.isEmpty ? null : trimmed;
   }
+
+  String _extensionFromPath(String path) {
+    final lastDot = path.lastIndexOf('.');
+    if (lastDot == -1 || lastDot == path.length - 1) return '';
+    return path.substring(lastDot);
+  }
+}
+
+class _PromotedMedia {
+  const _PromotedMedia({
+    required this.asset,
+    required this.oldPrivatePath,
+    required this.publicPath,
+  });
+
+  final MediaAsset asset;
+  final String? oldPrivatePath;
+  final String publicPath;
 }

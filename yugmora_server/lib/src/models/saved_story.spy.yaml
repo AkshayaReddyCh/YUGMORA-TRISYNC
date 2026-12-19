@@ -1,0 +1,13 @@
+### Bookmark linking an authenticated user to a published Story.
+class: SavedStory
+table: saved_stories
+fields:
+  userId: UuidValue, relation(parent=serverpod_auth_core_user, onDelete=Cascade)
+  storyId: int, relation(parent=stories, onDelete=Cascade)
+  createdAt: DateTime
+indexes:
+  saved_stories_user_story_unique_idx:
+    fields: userId, storyId
+    unique: true
+  saved_stories_user_created_idx:
+    fields: userId, createdAt

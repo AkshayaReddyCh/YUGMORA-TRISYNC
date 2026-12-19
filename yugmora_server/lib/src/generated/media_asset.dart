@@ -22,6 +22,7 @@ abstract class MediaAsset
     this.id,
     required this.ownerUserId,
     this.contributionId,
+    this.storyId,
     required this.storageId,
     required this.storagePath,
     required this.mediaType,
@@ -39,6 +40,7 @@ abstract class MediaAsset
     int? id,
     required _is.UuidValue ownerUserId,
     int? contributionId,
+    int? storyId,
     required String storageId,
     required String storagePath,
     required _irb89da8.MediaType mediaType,
@@ -59,6 +61,7 @@ abstract class MediaAsset
         jsonSerialization['ownerUserId'],
       ),
       contributionId: jsonSerialization['contributionId'] as int?,
+      storyId: jsonSerialization['storyId'] as int?,
       storageId: jsonSerialization['storageId'] as String,
       storagePath: jsonSerialization['storagePath'] as String,
       mediaType: _irb89da8.MediaType.fromJson(
@@ -92,6 +95,8 @@ abstract class MediaAsset
 
   int? contributionId;
 
+  int? storyId;
+
   String storageId;
 
   String storagePath;
@@ -124,6 +129,7 @@ abstract class MediaAsset
     int? id,
     _is.UuidValue? ownerUserId,
     int? contributionId,
+    int? storyId,
     String? storageId,
     String? storagePath,
     _irb89da8.MediaType? mediaType,
@@ -143,6 +149,7 @@ abstract class MediaAsset
       if (id != null) 'id': id,
       'ownerUserId': ownerUserId.toJson(),
       if (contributionId != null) 'contributionId': contributionId,
+      if (storyId != null) 'storyId': storyId,
       'storageId': storageId,
       'storagePath': storagePath,
       'mediaType': mediaType.toJson(),
@@ -164,6 +171,7 @@ abstract class MediaAsset
       if (id != null) 'id': id,
       'ownerUserId': ownerUserId.toJson(),
       if (contributionId != null) 'contributionId': contributionId,
+      if (storyId != null) 'storyId': storyId,
       'storageId': storageId,
       'storagePath': storagePath,
       'mediaType': mediaType.toJson(),
@@ -213,6 +221,7 @@ class _MediaAssetImpl extends MediaAsset {
     int? id,
     required _is.UuidValue ownerUserId,
     int? contributionId,
+    int? storyId,
     required String storageId,
     required String storagePath,
     required _irb89da8.MediaType mediaType,
@@ -228,6 +237,7 @@ class _MediaAssetImpl extends MediaAsset {
          id: id,
          ownerUserId: ownerUserId,
          contributionId: contributionId,
+         storyId: storyId,
          storageId: storageId,
          storagePath: storagePath,
          mediaType: mediaType,
@@ -249,6 +259,7 @@ class _MediaAssetImpl extends MediaAsset {
     Object? id = _Undefined,
     _is.UuidValue? ownerUserId,
     Object? contributionId = _Undefined,
+    Object? storyId = _Undefined,
     String? storageId,
     String? storagePath,
     _irb89da8.MediaType? mediaType,
@@ -267,6 +278,7 @@ class _MediaAssetImpl extends MediaAsset {
       contributionId: contributionId is int?
           ? contributionId
           : this.contributionId,
+      storyId: storyId is int? ? storyId : this.storyId,
       storageId: storageId ?? this.storageId,
       storagePath: storagePath ?? this.storagePath,
       mediaType: mediaType ?? this.mediaType,
@@ -296,6 +308,11 @@ class MediaAssetUpdateTable extends _is.UpdateTable<MediaAssetTable> {
 
   _is.ColumnValue<int, int> contributionId(int? value) => _is.ColumnValue(
     table.contributionId,
+    value,
+  );
+
+  _is.ColumnValue<int, int> storyId(int? value) => _is.ColumnValue(
+    table.storyId,
     value,
   );
 
@@ -373,6 +390,10 @@ class MediaAssetTable extends _is.Table<int?> {
       'contributionId',
       this,
     );
+    storyId = _is.ColumnInt(
+      'storyId',
+      this,
+    );
     storageId = _is.ColumnString(
       'storageId',
       this,
@@ -427,6 +448,8 @@ class MediaAssetTable extends _is.Table<int?> {
 
   late final _is.ColumnInt contributionId;
 
+  late final _is.ColumnInt storyId;
+
   late final _is.ColumnString storageId;
 
   late final _is.ColumnString storagePath;
@@ -454,6 +477,7 @@ class MediaAssetTable extends _is.Table<int?> {
     id,
     ownerUserId,
     contributionId,
+    storyId,
     storageId,
     storagePath,
     mediaType,

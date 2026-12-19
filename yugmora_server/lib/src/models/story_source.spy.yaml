@@ -1,0 +1,20 @@
+### Published provenance record linking a Story to its supporting ContributionEvidence.
+class: StorySource
+table: story_sources
+fields:
+  storyId: int, relation(parent=stories, onDelete=Cascade)
+  contributionEvidenceId: int?, relation(parent=contribution_evidence, onDelete=SetNull)
+  sourceType: EvidenceSourceType
+  title: String
+  url: String?
+  authorOrPublisher: String?
+  excerpt: String?
+  licenseNote: String?
+  mediaAssetId: int?, relation(parent=media_assets, onDelete=SetNull)
+  createdAt: DateTime
+indexes:
+  story_sources_story_id_idx:
+    fields: storyId
+  story_sources_story_evidence_unique_idx:
+    fields: storyId, contributionEvidenceId
+    unique: true
