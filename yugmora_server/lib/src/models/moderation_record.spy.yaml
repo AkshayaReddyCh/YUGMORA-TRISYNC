@@ -1,0 +1,18 @@
+### Immutable audit record for every moderation decision on a contribution.
+class: ModerationRecord
+table: moderation_records
+fields:
+  contributionId: int, relation(parent=contributions, onDelete=Cascade)
+  moderatorUserId: UuidValue, relation(parent=serverpod_auth_core_user, onDelete=Cascade)
+  action: ModerationAction
+  previousStatus: ContributionStatus
+  newStatus: ContributionStatus
+  assignedCredibilityLabel: CredibilityLabel?
+  publishedStoryId: int?, relation(parent=stories, onDelete=SetNull)
+  reason: String?
+  createdAt: DateTime
+indexes:
+  moderation_records_contribution_created_idx:
+    fields: contributionId, createdAt
+  moderation_records_moderator_idx:
+    fields: moderatorUserId

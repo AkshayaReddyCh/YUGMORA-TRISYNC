@@ -29,6 +29,8 @@ import 'package:yugmora_client/src/protocol/contribution_status.dart'
     as _ialjgjmj;
 import 'package:yugmora_client/src/protocol/contribution_transcript.dart'
     as _iluooqoh;
+import 'package:yugmora_client/src/protocol/credibility_label.dart'
+    as _istnpgud;
 import 'package:yugmora_client/src/protocol/evidence_source_type.dart'
     as _igfw42cv;
 import 'package:yugmora_client/src/protocol/greetings/greeting.dart'
@@ -37,6 +39,10 @@ import 'package:yugmora_client/src/protocol/media_asset.dart' as _ien99dhv;
 import 'package:yugmora_client/src/protocol/media_type.dart' as _ixuc7b7w;
 import 'package:yugmora_client/src/protocol/media_upload_ticket.dart'
     as _isu2cnck;
+import 'package:yugmora_client/src/protocol/moderation_decision_result.dart'
+    as _i9orklio;
+import 'package:yugmora_client/src/protocol/moderation_record.dart'
+    as _ijqkn9dq;
 import 'package:yugmora_client/src/protocol/place.dart' as _i2ayk276;
 import 'package:yugmora_client/src/protocol/place_page.dart' as _iqrt3elo;
 import 'package:yugmora_client/src/protocol/story.dart' as _isebvsze;
@@ -615,6 +621,107 @@ class EndpointMedia extends _isc.EndpointRef {
       );
 }
 
+/// Authenticated endpoint for moderating and verifying community contributions.
+///
+/// All queue, review, and decision operations require `AppRole.moderator` or
+/// `AppRole.admin` verified directly against PostgreSQL `user_roles`.
+/// Contributors are blocked from moderating their own submissions.
+/// {@category Endpoint}
+class EndpointModeration extends _isc.EndpointRef {
+  EndpointModeration(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'moderation';
+
+  /// Lists contributions awaiting moderation (`status == submitted`), ordered
+  /// oldest-first for FIFO review.
+  _ida.Future<_ie20oh2c.ContributionPage> listPendingContributions({
+    required int limit,
+    required int offset,
+  }) => caller.callServerEndpoint<_ie20oh2c.ContributionPage>(
+    'moderation',
+    'listPendingContributions',
+    {
+      'limit': limit,
+      'offset': offset,
+    },
+  );
+
+  /// Retrieves a contribution along with its evidence, media, and transcripts
+  /// for moderator review.
+  _ida.Future<_i7nhk10l.ContributionDetail> getContributionForReview(
+    int contributionId,
+  ) => caller.callServerEndpoint<_i7nhk10l.ContributionDetail>(
+    'moderation',
+    'getContributionForReview',
+    {'contributionId': contributionId},
+  );
+
+  /// Approves a `submitted` contribution, assigns an explicit
+  /// [credibilityLabel], publishes a [Story] (preserving the original
+  /// contribution untouched), and records an immutable [ModerationRecord].
+  ///
+  /// Assigning [CredibilityLabel.documented_history] requires at least one
+  /// attached [ContributionEvidence] record.
+  _ida.Future<_i9orklio.ModerationDecisionResult> approveContribution(
+    int contributionId, {
+    required int expectedVersion,
+    required _istnpgud.CredibilityLabel credibilityLabel,
+    String? reason,
+  }) => caller.callServerEndpoint<_i9orklio.ModerationDecisionResult>(
+    'moderation',
+    'approveContribution',
+    {
+      'contributionId': contributionId,
+      'expectedVersion': expectedVersion,
+      'credibilityLabel': credibilityLabel,
+      'reason': reason,
+    },
+  );
+
+  /// Rejects a `submitted` contribution with a mandatory [reason].
+  _ida.Future<_i9orklio.ModerationDecisionResult> rejectContribution(
+    int contributionId, {
+    required int expectedVersion,
+    required String reason,
+  }) => caller.callServerEndpoint<_i9orklio.ModerationDecisionResult>(
+    'moderation',
+    'rejectContribution',
+    {
+      'contributionId': contributionId,
+      'expectedVersion': expectedVersion,
+      'reason': reason,
+    },
+  );
+
+  /// Requests changes on a `submitted` contribution with a mandatory [reason],
+  /// allowing the contributor to edit and resubmit.
+  _ida.Future<_i9orklio.ModerationDecisionResult> requestChanges(
+    int contributionId, {
+    required int expectedVersion,
+    required String reason,
+  }) => caller.callServerEndpoint<_i9orklio.ModerationDecisionResult>(
+    'moderation',
+    'requestChanges',
+    {
+      'contributionId': contributionId,
+      'expectedVersion': expectedVersion,
+      'reason': reason,
+    },
+  );
+
+  /// Returns the immutable moderation audit history for [contributionId].
+  ///
+  /// Accessible to moderators/admins or the contribution's owner (read-only).
+  _ida.Future<List<_ijqkn9dq.ModerationRecord>> getModerationHistory(
+    int contributionId,
+  ) => caller.callServerEndpoint<List<_ijqkn9dq.ModerationRecord>>(
+    'moderation',
+    'getModerationHistory',
+    {'contributionId': contributionId},
+  );
+}
+
 /// Endpoints for discovering and inspecting places in Yugmora.
 /// {@category Endpoint}
 class EndpointPlace extends _isc.EndpointRef {
@@ -846,6 +953,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointMedia media = EndpointMedia(this);
 
+  late final EndpointModeration moderation = EndpointModeration(this);
+
   late final EndpointPlace place = EndpointPlace(this);
 
   late final EndpointSpeech speech = EndpointSpeech(this);
@@ -864,6 +973,7 @@ class Client extends _isc.ServerpodClientShared {
     'contributionEvidence': contributionEvidence,
     'greeting': greeting,
     'media': media,
+    'moderation': moderation,
     'place': place,
     'speech': speech,
     'story': story,

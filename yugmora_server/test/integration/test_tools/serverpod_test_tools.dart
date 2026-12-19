@@ -31,6 +31,8 @@ import 'package:yugmora_server/src/generated/contribution_status.dart'
     as _icur2dfi;
 import 'package:yugmora_server/src/generated/contribution_transcript.dart'
     as _i6d2d251;
+import 'package:yugmora_server/src/generated/credibility_label.dart'
+    as _ihaxb6j7;
 import 'package:yugmora_server/src/generated/evidence_source_type.dart'
     as _i86udnuu;
 import 'package:yugmora_server/src/generated/greetings/greeting.dart'
@@ -39,6 +41,10 @@ import 'package:yugmora_server/src/generated/media_asset.dart' as _ijyug04b;
 import 'package:yugmora_server/src/generated/media_type.dart' as _i6bo2ctd;
 import 'package:yugmora_server/src/generated/media_upload_ticket.dart'
     as _inj8rw2w;
+import 'package:yugmora_server/src/generated/moderation_decision_result.dart'
+    as _ihjdrcs0;
+import 'package:yugmora_server/src/generated/moderation_record.dart'
+    as _i2olv5gs;
 import 'package:yugmora_server/src/generated/place.dart' as _i9bea7tu;
 import 'package:yugmora_server/src/generated/place_page.dart' as _ighkn7oh;
 import 'package:yugmora_server/src/generated/story.dart' as _iia6h4s0;
@@ -191,6 +197,8 @@ class TestEndpoints {
 
   late final _MediaEndpoint media;
 
+  late final _ModerationEndpoint moderation;
+
   late final _PlaceEndpoint place;
 
   late final _SpeechEndpoint speech;
@@ -228,6 +236,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     media = _MediaEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    moderation = _ModerationEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1188,6 +1200,227 @@ class _MediaEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _ModerationEndpoint {
+  _ModerationEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_imthiye4.ContributionPage> listPendingContributions(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int limit,
+    required int offset,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'moderation',
+            method: 'listPendingContributions',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'moderation',
+          methodName: 'listPendingContributions',
+          parameters: _ist.testObjectToJson({
+            'limit': limit,
+            'offset': offset,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_imthiye4.ContributionPage>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iwnsxpn6.ContributionDetail> getContributionForReview(
+    _ist.TestSessionBuilder sessionBuilder,
+    int contributionId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'moderation',
+            method: 'getContributionForReview',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'moderation',
+          methodName: 'getContributionForReview',
+          parameters: _ist.testObjectToJson({'contributionId': contributionId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iwnsxpn6.ContributionDetail>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ihjdrcs0.ModerationDecisionResult> approveContribution(
+    _ist.TestSessionBuilder sessionBuilder,
+    int contributionId, {
+    required int expectedVersion,
+    required _ihaxb6j7.CredibilityLabel credibilityLabel,
+    String? reason,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'moderation',
+            method: 'approveContribution',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'moderation',
+          methodName: 'approveContribution',
+          parameters: _ist.testObjectToJson({
+            'contributionId': contributionId,
+            'expectedVersion': expectedVersion,
+            'credibilityLabel': credibilityLabel,
+            'reason': reason,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ihjdrcs0.ModerationDecisionResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ihjdrcs0.ModerationDecisionResult> rejectContribution(
+    _ist.TestSessionBuilder sessionBuilder,
+    int contributionId, {
+    required int expectedVersion,
+    required String reason,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'moderation',
+            method: 'rejectContribution',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'moderation',
+          methodName: 'rejectContribution',
+          parameters: _ist.testObjectToJson({
+            'contributionId': contributionId,
+            'expectedVersion': expectedVersion,
+            'reason': reason,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ihjdrcs0.ModerationDecisionResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ihjdrcs0.ModerationDecisionResult> requestChanges(
+    _ist.TestSessionBuilder sessionBuilder,
+    int contributionId, {
+    required int expectedVersion,
+    required String reason,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'moderation',
+            method: 'requestChanges',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'moderation',
+          methodName: 'requestChanges',
+          parameters: _ist.testObjectToJson({
+            'contributionId': contributionId,
+            'expectedVersion': expectedVersion,
+            'reason': reason,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ihjdrcs0.ModerationDecisionResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_i2olv5gs.ModerationRecord>> getModerationHistory(
+    _ist.TestSessionBuilder sessionBuilder,
+    int contributionId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'moderation',
+            method: 'getModerationHistory',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'moderation',
+          methodName: 'getModerationHistory',
+          parameters: _ist.testObjectToJson({'contributionId': contributionId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_i2olv5gs.ModerationRecord>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

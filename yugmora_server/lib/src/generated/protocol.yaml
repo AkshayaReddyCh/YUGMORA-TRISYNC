@@ -29,6 +29,13 @@ media:
   - finalizeUpload:
   - removeMedia:
   - getDownloadUrl:
+moderation:
+  - listPendingContributions:
+  - getContributionForReview:
+  - approveContribution:
+  - rejectContribution:
+  - requestChanges:
+  - getModerationHistory:
 place:
   - discoverPlaces:
   - getPlaceDetails:

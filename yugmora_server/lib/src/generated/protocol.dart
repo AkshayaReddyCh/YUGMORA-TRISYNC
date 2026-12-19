@@ -18,6 +18,8 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import 'package:yugmora_server/src/generated/app_role.dart' as _ir47k9u1;
+import 'package:yugmora_server/src/generated/moderation_record.dart'
+    as _i2olv5gs;
 import 'api_exception.dart' as _iozummgq;
 import 'app_role.dart' as _iiuiw5y4;
 import 'contribution.dart' as _i8kiw42q;
@@ -32,6 +34,9 @@ import 'greetings/greeting.dart' as _izw8z7ou;
 import 'media_asset.dart' as _ivzdqkik;
 import 'media_type.dart' as _irb89da8;
 import 'media_upload_ticket.dart' as _iu821fma;
+import 'moderation_action.dart' as _isprad2t;
+import 'moderation_decision_result.dart' as _i6cxm7hv;
+import 'moderation_record.dart' as _ihchegt6;
 import 'place.dart' as _isaqapjx;
 import 'place_page.dart' as _im2g8iby;
 import 'story.dart' as _ixuwv6na;
@@ -56,6 +61,9 @@ export 'greetings/greeting.dart';
 export 'media_asset.dart';
 export 'media_type.dart';
 export 'media_upload_ticket.dart';
+export 'moderation_action.dart';
+export 'moderation_decision_result.dart';
+export 'moderation_record.dart';
 export 'place.dart';
 export 'place_page.dart';
 export 'story.dart';
@@ -94,6 +102,9 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ivzdqkik.MediaAsset>,
           _is.getType<_irb89da8.MediaType>,
           _is.getType<_iu821fma.MediaUploadTicket>,
+          _is.getType<_isprad2t.ModerationAction>,
+          _is.getType<_i6cxm7hv.ModerationDecisionResult>,
+          _is.getType<_ihchegt6.ModerationRecord>,
           _is.getType<_isaqapjx.Place>,
           _is.getType<_im2g8iby.PlacePage>,
           _is.getType<_ixuwv6na.Story>,
@@ -118,6 +129,9 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ivzdqkik.MediaAsset?>,
           _is.getType<_irb89da8.MediaType?>,
           _is.getType<_iu821fma.MediaUploadTicket?>,
+          _is.getType<_isprad2t.ModerationAction?>,
+          _is.getType<_i6cxm7hv.ModerationDecisionResult?>,
+          _is.getType<_ihchegt6.ModerationRecord?>,
           _is.getType<_isaqapjx.Place?>,
           _is.getType<_im2g8iby.PlacePage?>,
           _is.getType<_ixuwv6na.Story?>,
@@ -135,6 +149,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<List<_isaqapjx.Place>>,
           _is.getType<List<_ixuwv6na.Story>>,
           _is.getType<List<_iiuiw5y4.AppRole>>,
+          _is.getType<List<_i2olv5gs.ModerationRecord>>,
           _is.getType<List<_ir47k9u1.AppRole>>,
         ],
         modules: const [
@@ -157,6 +172,9 @@ class Protocol extends _is.DatabaseSerializationManager
           'MediaAsset',
           'MediaType',
           'MediaUploadTicket',
+          'ModerationAction',
+          'ModerationDecisionResult',
+          'ModerationRecord',
           'Place',
           'PlacePage',
           'Story',
@@ -801,6 +819,140 @@ class Protocol extends _is.DatabaseSerializationManager
       managed: true,
     ),
     _isp.TableDefinition(
+      name: 'moderation_records',
+      dartName: 'ModerationRecord',
+      schema: 'public',
+      module: 'yugmora',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'contributionId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'moderatorUserId',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'action',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:ModerationAction',
+        ),
+        _isp.ColumnDefinition(
+          name: 'previousStatus',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:ContributionStatus',
+        ),
+        _isp.ColumnDefinition(
+          name: 'newStatus',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:ContributionStatus',
+        ),
+        _isp.ColumnDefinition(
+          name: 'assignedCredibilityLabel',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'protocol:CredibilityLabel?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'publishedStoryId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'reason',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'moderation_records_fk_0',
+          columns: ['contributionId'],
+          referenceTable: 'contributions',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'moderation_records_fk_1',
+          columns: ['moderatorUserId'],
+          referenceTable: 'serverpod_auth_core_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'moderation_records_fk_2',
+          columns: ['publishedStoryId'],
+          referenceTable: 'stories',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.setNull,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'moderation_records_contribution_created_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'contributionId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'createdAt',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'moderation_records_moderator_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'moderatorUserId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
       name: 'places',
       dartName: 'Place',
       schema: 'public',
@@ -1263,6 +1415,15 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _iu821fma.MediaUploadTicket) {
       return _iu821fma.MediaUploadTicket.fromJson(data) as T;
     }
+    if (t == _isprad2t.ModerationAction) {
+      return _isprad2t.ModerationAction.fromJson(data) as T;
+    }
+    if (t == _i6cxm7hv.ModerationDecisionResult) {
+      return _i6cxm7hv.ModerationDecisionResult.fromJson(data) as T;
+    }
+    if (t == _ihchegt6.ModerationRecord) {
+      return _ihchegt6.ModerationRecord.fromJson(data) as T;
+    }
     if (t == _isaqapjx.Place) {
       return _isaqapjx.Place.fromJson(data) as T;
     }
@@ -1347,6 +1508,20 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data != null ? _iu821fma.MediaUploadTicket.fromJson(data) : null)
           as T;
     }
+    if (t == _is.getType<_isprad2t.ModerationAction?>()) {
+      return (data != null ? _isprad2t.ModerationAction.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i6cxm7hv.ModerationDecisionResult?>()) {
+      return (data != null
+              ? _i6cxm7hv.ModerationDecisionResult.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_ihchegt6.ModerationRecord?>()) {
+      return (data != null ? _ihchegt6.ModerationRecord.fromJson(data) : null)
+          as T;
+    }
     if (t == _is.getType<_isaqapjx.Place?>()) {
       return (data != null ? _isaqapjx.Place.fromJson(data) : null) as T;
     }
@@ -1421,6 +1596,12 @@ class Protocol extends _is.DatabaseSerializationManager
               .toList()
           as T;
     }
+    if (t == List<_i2olv5gs.ModerationRecord>) {
+      return (data as List)
+              .map((e) => deserialize<_i2olv5gs.ModerationRecord>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_ir47k9u1.AppRole>) {
       return (data as List)
               .map((e) => deserialize<_ir47k9u1.AppRole>(e))
@@ -1456,6 +1637,9 @@ class Protocol extends _is.DatabaseSerializationManager
       _ivzdqkik.MediaAsset => 'MediaAsset',
       _irb89da8.MediaType => 'MediaType',
       _iu821fma.MediaUploadTicket => 'MediaUploadTicket',
+      _isprad2t.ModerationAction => 'ModerationAction',
+      _i6cxm7hv.ModerationDecisionResult => 'ModerationDecisionResult',
+      _ihchegt6.ModerationRecord => 'ModerationRecord',
       _isaqapjx.Place => 'Place',
       _im2g8iby.PlacePage => 'PlacePage',
       _ixuwv6na.Story => 'Story',
@@ -1508,6 +1692,12 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'MediaType';
       case _iu821fma.MediaUploadTicket():
         return 'MediaUploadTicket';
+      case _isprad2t.ModerationAction():
+        return 'ModerationAction';
+      case _i6cxm7hv.ModerationDecisionResult():
+        return 'ModerationDecisionResult';
+      case _ihchegt6.ModerationRecord():
+        return 'ModerationRecord';
       case _isaqapjx.Place():
         return 'Place';
       case _im2g8iby.PlacePage():
@@ -1596,6 +1786,15 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'MediaUploadTicket') {
       return deserialize<_iu821fma.MediaUploadTicket>(data['data']);
     }
+    if (dataClassName == 'ModerationAction') {
+      return deserialize<_isprad2t.ModerationAction>(data['data']);
+    }
+    if (dataClassName == 'ModerationDecisionResult') {
+      return deserialize<_i6cxm7hv.ModerationDecisionResult>(data['data']);
+    }
+    if (dataClassName == 'ModerationRecord') {
+      return deserialize<_ihchegt6.ModerationRecord>(data['data']);
+    }
     if (dataClassName == 'Place') {
       return deserialize<_isaqapjx.Place>(data['data']);
     }
@@ -1681,6 +1880,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return _ihbt09s3.ContributionTranscript.t;
       case _ivzdqkik.MediaAsset:
         return _ivzdqkik.MediaAsset.t;
+      case _ihchegt6.ModerationRecord:
+        return _ihchegt6.ModerationRecord.t;
       case _isaqapjx.Place:
         return _isaqapjx.Place.t;
       case _ixuwv6na.Story:

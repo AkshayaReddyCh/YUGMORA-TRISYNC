@@ -17,6 +17,8 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import 'package:yugmora_server/src/generated/contribution_status.dart'
     as _icur2dfi;
+import 'package:yugmora_server/src/generated/credibility_label.dart'
+    as _ihaxb6j7;
 import 'package:yugmora_server/src/generated/evidence_source_type.dart'
     as _i86udnuu;
 import 'package:yugmora_server/src/generated/media_type.dart' as _i6bo2ctd;
@@ -27,6 +29,7 @@ import '../contributions/contribution_endpoint.dart' as _inewxmul;
 import '../contributions/contribution_evidence_endpoint.dart' as _iu6zs8lj;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 import '../media/media_endpoint.dart' as _i9ppd1x8;
+import '../moderation/moderation_endpoint.dart' as _icwcy5wq;
 import '../places/place_endpoint.dart' as _iyw3o9dp;
 import '../speech/speech_endpoint.dart' as _inogyoe8;
 import '../stories/story_endpoint.dart' as _inz1i3sj;
@@ -79,6 +82,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'media',
+          null,
+        ),
+      'moderation': _icwcy5wq.ModerationEndpoint()
+        ..initialize(
+          server,
+          'moderation',
           null,
         ),
       'place': _iyw3o9dp.PlaceEndpoint()
@@ -862,6 +871,180 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['mediaAssetId'],
                   ),
+        ),
+      },
+    );
+    connectors['moderation'] = _is.EndpointConnector(
+      name: 'moderation',
+      endpoint: endpoints['moderation']!,
+      methodConnectors: {
+        'listPendingContributions': _is.MethodConnector(
+          name: 'listPendingContributions',
+          params: {
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'offset': _is.ParameterDescription(
+              name: 'offset',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['moderation'] as _icwcy5wq.ModerationEndpoint)
+                      .listPendingContributions(
+                        session,
+                        limit: params['limit'],
+                        offset: params['offset'],
+                      ),
+        ),
+        'getContributionForReview': _is.MethodConnector(
+          name: 'getContributionForReview',
+          params: {
+            'contributionId': _is.ParameterDescription(
+              name: 'contributionId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['moderation'] as _icwcy5wq.ModerationEndpoint)
+                      .getContributionForReview(
+                        session,
+                        params['contributionId'],
+                      ),
+        ),
+        'approveContribution': _is.MethodConnector(
+          name: 'approveContribution',
+          params: {
+            'contributionId': _is.ParameterDescription(
+              name: 'contributionId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'expectedVersion': _is.ParameterDescription(
+              name: 'expectedVersion',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'credibilityLabel': _is.ParameterDescription(
+              name: 'credibilityLabel',
+              type: _is.getType<_ihaxb6j7.CredibilityLabel>(),
+              nullable: false,
+            ),
+            'reason': _is.ParameterDescription(
+              name: 'reason',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['moderation'] as _icwcy5wq.ModerationEndpoint)
+                      .approveContribution(
+                        session,
+                        params['contributionId'],
+                        expectedVersion: params['expectedVersion'],
+                        credibilityLabel: params['credibilityLabel'],
+                        reason: params['reason'],
+                      ),
+        ),
+        'rejectContribution': _is.MethodConnector(
+          name: 'rejectContribution',
+          params: {
+            'contributionId': _is.ParameterDescription(
+              name: 'contributionId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'expectedVersion': _is.ParameterDescription(
+              name: 'expectedVersion',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'reason': _is.ParameterDescription(
+              name: 'reason',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['moderation'] as _icwcy5wq.ModerationEndpoint)
+                      .rejectContribution(
+                        session,
+                        params['contributionId'],
+                        expectedVersion: params['expectedVersion'],
+                        reason: params['reason'],
+                      ),
+        ),
+        'requestChanges': _is.MethodConnector(
+          name: 'requestChanges',
+          params: {
+            'contributionId': _is.ParameterDescription(
+              name: 'contributionId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'expectedVersion': _is.ParameterDescription(
+              name: 'expectedVersion',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'reason': _is.ParameterDescription(
+              name: 'reason',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['moderation'] as _icwcy5wq.ModerationEndpoint)
+                      .requestChanges(
+                        session,
+                        params['contributionId'],
+                        expectedVersion: params['expectedVersion'],
+                        reason: params['reason'],
+                      ),
+        ),
+        'getModerationHistory': _is.MethodConnector(
+          name: 'getModerationHistory',
+          params: {
+            'contributionId': _is.ParameterDescription(
+              name: 'contributionId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['moderation'] as _icwcy5wq.ModerationEndpoint)
+                      .getModerationHistory(
+                        session,
+                        params['contributionId'],
+                      ),
         ),
       },
     );
