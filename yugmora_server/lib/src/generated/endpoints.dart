@@ -23,6 +23,7 @@ import 'package:yugmora_server/src/generated/evidence_source_type.dart'
     as _i86udnuu;
 import 'package:yugmora_server/src/generated/media_type.dart' as _i6bo2ctd;
 import 'package:yugmora_server/src/generated/story_category.dart' as _ipr9vq5v;
+import 'package:yugmora_server/src/generated/stt_output_mode.dart' as _i29r1p6s;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../contributions/contribution_endpoint.dart' as _inewxmul;
@@ -1350,6 +1351,21 @@ class Endpoints extends _is.EndpointDispatch {
               type: _is.getType<String?>(),
               nullable: true,
             ),
+            'outputMode': _is.ParameterDescription(
+              name: 'outputMode',
+              type: _is.getType<_i29r1p6s.SttOutputMode?>(),
+              nullable: true,
+            ),
+            'autoDetectLanguage': _is.ParameterDescription(
+              name: 'autoDetectLanguage',
+              type: _is.getType<bool?>(),
+              nullable: true,
+            ),
+            'keyTerms': _is.ParameterDescription(
+              name: 'keyTerms',
+              type: _is.getType<List<String>?>(),
+              nullable: true,
+            ),
           },
           call:
               (
@@ -1361,6 +1377,9 @@ class Endpoints extends _is.EndpointDispatch {
                     params['contributionId'],
                     params['audioMediaAssetId'],
                     languageCode: params['languageCode'],
+                    outputMode: params['outputMode'],
+                    autoDetectLanguage: params['autoDetectLanguage'],
+                    keyTerms: params['keyTerms'],
                   ),
         ),
         'saveTranscriptReview': _is.MethodConnector(
@@ -1386,6 +1405,37 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['transcriptId'],
                     params['reviewedTranscript'],
+                  ),
+        ),
+        'narrateApprovedStory': _is.MethodConnector(
+          name: 'narrateApprovedStory',
+          params: {
+            'storyId': _is.ParameterDescription(
+              name: 'storyId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'languageCode': _is.ParameterDescription(
+              name: 'languageCode',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'voice': _is.ParameterDescription(
+              name: 'voice',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['speech'] as _inogyoe8.SpeechEndpoint)
+                  .narrateApprovedStory(
+                    session,
+                    params['storyId'],
+                    languageCode: params['languageCode'],
+                    voice: params['voice'],
                   ),
         ),
       },

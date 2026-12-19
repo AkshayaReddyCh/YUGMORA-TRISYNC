@@ -5,21 +5,20 @@ import 'package:serverpod/serverpod.dart';
 import '../contributions/contribution_constants.dart';
 import '../generated/protocol.dart';
 import 'speech_to_text_provider.dart';
+import 'text_to_speech_provider.dart';
 
-/// Authenticated endpoint for audio transcription via Gnani AI Prisma and
-/// separate contributor transcript review.
-///
-/// Raw STT output is stored in `ContributionTranscript.rawTranscript` and is
-/// never overwritten by contributor edits (`reviewedTranscript`) or by
-/// `Contribution.originalContent`.
+/// Authenticated endpoint for Gnani AI Prisma speech-to-text, separate
+/// contributor transcript review, and Timbre TTS narration for approved stories.
 class SpeechEndpoint extends Endpoint {
   static const int _maxReviewedTranscriptLength = 20000;
+  static const int _maxNarrationTextLength = 2500;
 
-  /// Optional test hook for injecting a fake [SpeechToTextProvider] in
-  /// integration tests without making live external API calls.
   static SpeechToTextProvider? providerOverride;
+  static TextToSpeechProvider? ttsProviderOverride;
 
   static const SpeechToTextProvider _defaultProvider = GnaniPrismaSttProvider();
+  static const TextToSpeechProvider _defaultTtsProvider =
+      GnaniTimbreTtsProvider();
 
   @override
   bool get requireLogin => true;
@@ -31,6 +30,9 @@ class SpeechEndpoint extends Endpoint {
     int contributionId,
     int audioMediaAssetId, {
     String? languageCode,
+    SttOutputMode? outputMode,
+    bool? autoDetectLanguage,
+    List<String>? keyTerms,
   }) async {
     final userId = requireAuthUserId(session);
     final contribution = await _requireOwnedEditableContribution(
@@ -43,6 +45,14 @@ class SpeechEndpoint extends Endpoint {
       throw ApiException(
         code: 'INVALID_INPUT',
         message: 'audioMediaAssetId must be a positive integer.',
+      );
+    }
+    if (keyTerms != null &&
+        keyTerms.length > GnaniPrismaSttProvider.maxKeyTerms) {
+      throw ApiException(
+        code: 'INVALID_INPUT',
+        message:
+            'keyTerms must contain at most ${GnaniPrismaSttProvider.maxKeyTerms} entries.',
       );
     }
 
@@ -115,6 +125,9 @@ class SpeechEndpoint extends Endpoint {
         filename: media.originalFilename,
         mimeType: media.mimeType,
         languageCode: effectiveLanguage,
+        outputMode: outputMode ?? SttOutputMode.transcribe,
+        autoDetectLanguage: autoDetectLanguage ?? false,
+        keyTerms: keyTerms,
       );
 
       return await ContributionTranscript.db.updateRow(
@@ -217,6 +230,97 @@ class SpeechEndpoint extends Endpoint {
         updatedAt: now,
       ),
     );
+  }
+
+  /// Generates audio narration via Gnani Timbre TTS for an approved,
+  /// published [Story] without altering the story's meaning or persisting
+  /// temporary audio publicly.
+  Future<StoryNarrationResponse> narrateApprovedStory(
+    Session session,
+    int storyId, {
+    String? languageCode,
+    String? voice,
+  }) async {
+    requireAuthUserId(session);
+    if (storyId <= 0) {
+      throw ApiException(
+        code: 'INVALID_INPUT',
+        message: 'storyId must be a positive integer.',
+      );
+    }
+
+    final story = await Story.db.findById(session, storyId);
+    if (story == null) {
+      throw ApiException(
+        code: 'NOT_FOUND',
+        message: 'Story with id $storyId was not found.',
+      );
+    }
+
+    // Ensure any linked contribution is actually approved.
+    final linkedContribution = await Contribution.db.findFirstRow(
+      session,
+      where: (t) => t.publishedStoryId.equals(storyId),
+    );
+    if (linkedContribution != null &&
+        linkedContribution.status != ContributionStatus.approved) {
+      throw ApiException(
+        code: 'FORBIDDEN',
+        message: 'Only approved, published stories can be narrated.',
+      );
+    }
+
+    final targetLanguage = normalizeAndValidateLanguage(
+      languageCode ?? story.language,
+    );
+    final selectedVoice = _validateVoice(voice);
+    final narrationText = '${story.title}. ${story.content}'.trim();
+    if (narrationText.isEmpty) {
+      throw ApiException(
+        code: 'INVALID_STATE',
+        message: 'Story has no text content to narrate.',
+      );
+    }
+    if (narrationText.length > _maxNarrationTextLength) {
+      throw ApiException(
+        code: 'INVALID_INPUT',
+        message:
+            'Story text exceeds maximum synchronous narration length ($_maxNarrationTextLength characters).',
+      );
+    }
+
+    final tts = ttsProviderOverride ?? _defaultTtsProvider;
+    final result = await tts.synthesize(
+      session: session,
+      text: narrationText,
+      languageCode: targetLanguage,
+      voice: selectedVoice,
+    );
+
+    return StoryNarrationResponse(
+      storyId: storyId,
+      languageCode: targetLanguage,
+      voice: result.voice,
+      mimeType: result.mimeType,
+      audioBytes: ByteData.sublistView(result.audioBytes),
+      byteLength: result.audioBytes.length,
+    );
+  }
+
+  String _validateVoice(String? voice) {
+    if (voice == null) {
+      return GnaniTimbreTtsProvider.defaultVoice;
+    }
+    final trimmed = voice.trim();
+    if (trimmed.isEmpty ||
+        trimmed.length > 64 ||
+        !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(trimmed)) {
+      throw ApiException(
+        code: 'INVALID_INPUT',
+        message: 'voice contains invalid characters.',
+      );
+    }
+    return trimmed;
   }
 
   Future<Contribution> _requireOwnedEditableContribution(

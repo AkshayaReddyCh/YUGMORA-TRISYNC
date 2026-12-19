@@ -1,0 +1,7 @@
+### Output formatting modes supported by Gnani Prisma v3.0.
+enum: SttOutputMode
+values:
+  - verbatim
+  - transcribe
+  - codemix
+  - transliterate

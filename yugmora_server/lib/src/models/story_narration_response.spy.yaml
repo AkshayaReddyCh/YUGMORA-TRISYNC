@@ -1,0 +1,9 @@
+### Synthesized audio narration returned for an approved, published story.
+class: StoryNarrationResponse
+fields:
+  storyId: int
+  languageCode: String
+  voice: String
+  mimeType: String
+  audioBytes: ByteData
+  byteLength: int

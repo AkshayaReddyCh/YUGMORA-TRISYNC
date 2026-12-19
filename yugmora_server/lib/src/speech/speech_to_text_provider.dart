@@ -30,6 +30,9 @@ abstract class SpeechToTextProvider {
     required String filename,
     required String mimeType,
     required String languageCode,
+    SttOutputMode outputMode = SttOutputMode.transcribe,
+    bool autoDetectLanguage = false,
+    List<String>? keyTerms,
   });
 }
 
@@ -37,20 +40,23 @@ abstract class SpeechToTextProvider {
 ///
 /// Uses the documented Vachana REST endpoint (`POST https://api.vachana.ai/stt/v3`)
 /// with header `X-API-Key-ID`, form fields `audio_file`, `model=prisma-v3.0`,
-/// and `language_code` (BCP-47, e.g. `te-IN`).
+/// `language_code` (BCP-47 or `indic-auto`), `format` (`verbatim`, `transcribe`,
+/// `codemix`, `transliterate`), and optional `key_terms` (up to 200 terms).
 ///
 /// Credentials are read exclusively from `session.passwords['gnaniApiKey']`
-/// (configured under `shared.gnaniApiKey` in `config/passwords.yaml` locally
-/// or Serverpod Cloud secrets in production). Never logs or exposes the key.
+/// (`shared.gnaniApiKey` in `config/passwords.yaml` locally or Serverpod Cloud
+/// secrets in production). Never logs audio contents or secrets.
 ///
-/// Note: The synchronous REST `/stt/v3` endpoint supports clips up to 30s;
-/// longer recordings require the asynchronous `/stt/v3/batch/jobs` API.
+/// Limitation: The synchronous REST `/stt/v3` endpoint supports clips up to 30s;
+/// longer recordings require the asynchronous `POST /stt/v3/batch/jobs` API.
 class GnaniPrismaSttProvider implements SpeechToTextProvider {
   const GnaniPrismaSttProvider({
     this.baseUrl = 'https://api.vachana.ai',
     this.model = 'prisma-v3.0',
     this.timeout = const Duration(seconds: 45),
   });
+
+  static const int maxKeyTerms = 200;
 
   final String baseUrl;
   final String model;
@@ -66,6 +72,9 @@ class GnaniPrismaSttProvider implements SpeechToTextProvider {
     required String filename,
     required String mimeType,
     required String languageCode,
+    SttOutputMode outputMode = SttOutputMode.transcribe,
+    bool autoDetectLanguage = false,
+    List<String>? keyTerms,
   }) async {
     final apiKey = session.passwords['gnaniApiKey']?.trim();
     if (apiKey == null || apiKey.isEmpty) {
@@ -75,9 +84,23 @@ class GnaniPrismaSttProvider implements SpeechToTextProvider {
       );
     }
 
-    final gnaniLang = gnaniLanguageCodes[languageCode] ?? 'indic-auto';
+    if (keyTerms != null && keyTerms.length > maxKeyTerms) {
+      throw ApiException(
+        code: 'INVALID_INPUT',
+        message: 'keyTerms must contain at most $maxKeyTerms entries.',
+      );
+    }
+
+    final gnaniLang = autoDetectLanguage
+        ? 'indic-auto'
+        : (gnaniLanguageCodes[languageCode] ?? 'indic-auto');
     final uri = Uri.parse('$baseUrl/stt/v3');
     final boundary = '----YugmoraStt${DateTime.now().microsecondsSinceEpoch}';
+
+    final sanitizedTerms = keyTerms
+        ?.map((t) => t.trim())
+        .where((t) => t.isNotEmpty)
+        .toList(growable: false);
 
     final bodyBytes = _buildMultipartBody(
       boundary: boundary,
@@ -86,6 +109,8 @@ class GnaniPrismaSttProvider implements SpeechToTextProvider {
       mimeType: mimeType,
       model: model,
       languageCode: gnaniLang,
+      format: outputMode.name,
+      keyTerms: sanitizedTerms,
     );
 
     final client = HttpClient()..connectionTimeout = timeout;
@@ -105,6 +130,18 @@ class GnaniPrismaSttProvider implements SpeechToTextProvider {
           .join()
           .timeout(timeout);
 
+      if (response.statusCode == 401 || response.statusCode == 403) {
+        throw ApiException(
+          code: 'EXTERNAL_AUTH_ERROR',
+          message: 'Speech-to-text provider authentication failed.',
+        );
+      }
+      if (response.statusCode == 429) {
+        throw ApiException(
+          code: 'RATE_LIMITED',
+          message: 'Speech-to-text rate limit exceeded.',
+        );
+      }
       if (response.statusCode < 200 || response.statusCode >= 300) {
         session.log(
           'Gnani Prisma STT returned HTTP ${response.statusCode}.',
@@ -151,6 +188,11 @@ class GnaniPrismaSttProvider implements SpeechToTextProvider {
       );
     } on ApiException {
       rethrow;
+    } on FormatException {
+      throw ApiException(
+        code: 'EXTERNAL_SERVICE_ERROR',
+        message: 'Speech-to-text service returned malformed JSON.',
+      );
     } on Exception catch (e) {
       session.log(
         'Gnani Prisma STT request failed: ${e.runtimeType}.',
@@ -172,6 +214,8 @@ class GnaniPrismaSttProvider implements SpeechToTextProvider {
     required String mimeType,
     required String model,
     required String languageCode,
+    required String format,
+    List<String>? keyTerms,
   }) {
     final builder = BytesBuilder(copy: false);
     final safeFilename = filename.replaceAll('"', '_');
@@ -188,6 +232,10 @@ class GnaniPrismaSttProvider implements SpeechToTextProvider {
 
     addField('model', model);
     addField('language_code', languageCode);
+    addField('format', format);
+    if (keyTerms != null && keyTerms.isNotEmpty) {
+      addField('key_terms', keyTerms.join(', '));
+    }
 
     builder.add(
       utf8.encode(

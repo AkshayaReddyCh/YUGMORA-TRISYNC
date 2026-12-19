@@ -26,6 +26,9 @@ class _FakeSttProvider implements SpeechToTextProvider {
     required String filename,
     required String mimeType,
     required String languageCode,
+    SttOutputMode outputMode = SttOutputMode.transcribe,
+    bool autoDetectLanguage = false,
+    List<String>? keyTerms,
   }) async {
     if (error != null) throw error!;
     return result!;

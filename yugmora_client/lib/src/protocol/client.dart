@@ -52,7 +52,10 @@ import 'package:yugmora_client/src/protocol/saved_story_page.dart' as _ih5zgtd7;
 import 'package:yugmora_client/src/protocol/story.dart' as _isebvsze;
 import 'package:yugmora_client/src/protocol/story_category.dart' as _i82gfm1l;
 import 'package:yugmora_client/src/protocol/story_detail.dart' as _izlgtu84;
+import 'package:yugmora_client/src/protocol/story_narration_response.dart'
+    as _i7lobmc5;
 import 'package:yugmora_client/src/protocol/story_page.dart' as _iai85r44;
+import 'package:yugmora_client/src/protocol/stt_output_mode.dart' as _iydmw8s5;
 import 'package:yugmora_client/src/protocol/user_profile_response.dart'
     as _iivb31wm;
 import 'package:yugmora_client/src/protocol/wikimedia_article_summary.dart'
@@ -881,12 +884,8 @@ class EndpointPlace extends _isc.EndpointRef {
       );
 }
 
-/// Authenticated endpoint for audio transcription via Gnani AI Prisma and
-/// separate contributor transcript review.
-///
-/// Raw STT output is stored in `ContributionTranscript.rawTranscript` and is
-/// never overwritten by contributor edits (`reviewedTranscript`) or by
-/// `Contribution.originalContent`.
+/// Authenticated endpoint for Gnani AI Prisma speech-to-text, separate
+/// contributor transcript review, and Timbre TTS narration for approved stories.
 /// {@category Endpoint}
 class EndpointSpeech extends _isc.EndpointRef {
   EndpointSpeech(_isc.EndpointCaller caller) : super(caller);
@@ -900,6 +899,9 @@ class EndpointSpeech extends _isc.EndpointRef {
     int contributionId,
     int audioMediaAssetId, {
     String? languageCode,
+    _iydmw8s5.SttOutputMode? outputMode,
+    bool? autoDetectLanguage,
+    List<String>? keyTerms,
   }) => caller.callServerEndpoint<_iluooqoh.ContributionTranscript>(
     'speech',
     'transcribeContributionAudio',
@@ -907,6 +909,9 @@ class EndpointSpeech extends _isc.EndpointRef {
       'contributionId': contributionId,
       'audioMediaAssetId': audioMediaAssetId,
       'languageCode': languageCode,
+      'outputMode': outputMode,
+      'autoDetectLanguage': autoDetectLanguage,
+      'keyTerms': keyTerms,
     },
   );
 
@@ -921,6 +926,23 @@ class EndpointSpeech extends _isc.EndpointRef {
     {
       'transcriptId': transcriptId,
       'reviewedTranscript': reviewedTranscript,
+    },
+  );
+
+  /// Generates audio narration via Gnani Timbre TTS for an approved,
+  /// published [Story] without altering the story's meaning or persisting
+  /// temporary audio publicly.
+  _ida.Future<_i7lobmc5.StoryNarrationResponse> narrateApprovedStory(
+    int storyId, {
+    String? languageCode,
+    String? voice,
+  }) => caller.callServerEndpoint<_i7lobmc5.StoryNarrationResponse>(
+    'speech',
+    'narrateApprovedStory',
+    {
+      'storyId': storyId,
+      'languageCode': languageCode,
+      'voice': voice,
     },
   );
 }
