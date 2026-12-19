@@ -15,11 +15,20 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
+import 'package:yugmora_server/src/generated/contribution_status.dart'
+    as _icur2dfi;
+import 'package:yugmora_server/src/generated/evidence_source_type.dart'
+    as _i86udnuu;
+import 'package:yugmora_server/src/generated/media_type.dart' as _i6bo2ctd;
 import 'package:yugmora_server/src/generated/story_category.dart' as _ipr9vq5v;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
+import '../contributions/contribution_endpoint.dart' as _inewxmul;
+import '../contributions/contribution_evidence_endpoint.dart' as _iu6zs8lj;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
+import '../media/media_endpoint.dart' as _i9ppd1x8;
 import '../places/place_endpoint.dart' as _iyw3o9dp;
+import '../speech/speech_endpoint.dart' as _inogyoe8;
 import '../stories/story_endpoint.dart' as _inz1i3sj;
 import '../users/user_profile_endpoint.dart' as _if34b3nc;
 
@@ -48,16 +57,40 @@ class Endpoints extends _is.EndpointDispatch {
           'jwtRefresh',
           null,
         ),
+      'contribution': _inewxmul.ContributionEndpoint()
+        ..initialize(
+          server,
+          'contribution',
+          null,
+        ),
+      'contributionEvidence': _iu6zs8lj.ContributionEvidenceEndpoint()
+        ..initialize(
+          server,
+          'contributionEvidence',
+          null,
+        ),
       'greeting': _il624ik7.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
           null,
         ),
+      'media': _i9ppd1x8.MediaEndpoint()
+        ..initialize(
+          server,
+          'media',
+          null,
+        ),
       'place': _iyw3o9dp.PlaceEndpoint()
         ..initialize(
           server,
           'place',
+          null,
+        ),
+      'speech': _inogyoe8.SpeechEndpoint()
+        ..initialize(
+          server,
+          'speech',
           null,
         ),
       'story': _inz1i3sj.StoryEndpoint()
@@ -367,6 +400,328 @@ class Endpoints extends _is.EndpointDispatch {
         ),
       },
     );
+    connectors['contribution'] = _is.EndpointConnector(
+      name: 'contribution',
+      endpoint: endpoints['contribution']!,
+      methodConnectors: {
+        'createDraft': _is.MethodConnector(
+          name: 'createDraft',
+          params: {
+            'placeId': _is.ParameterDescription(
+              name: 'placeId',
+              type: _is.getType<int?>(),
+              nullable: true,
+            ),
+            'proposedPlaceName': _is.ParameterDescription(
+              name: 'proposedPlaceName',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'proposedLatitude': _is.ParameterDescription(
+              name: 'proposedLatitude',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+            'proposedLongitude': _is.ParameterDescription(
+              name: 'proposedLongitude',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+            'proposedAddress': _is.ParameterDescription(
+              name: 'proposedAddress',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'title': _is.ParameterDescription(
+              name: 'title',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'originalContent': _is.ParameterDescription(
+              name: 'originalContent',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'originalLanguage': _is.ParameterDescription(
+              name: 'originalLanguage',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'proposedCategory': _is.ParameterDescription(
+              name: 'proposedCategory',
+              type: _is.getType<_ipr9vq5v.StoryCategory>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['contribution'] as _inewxmul.ContributionEndpoint)
+                      .createDraft(
+                        session,
+                        placeId: params['placeId'],
+                        proposedPlaceName: params['proposedPlaceName'],
+                        proposedLatitude: params['proposedLatitude'],
+                        proposedLongitude: params['proposedLongitude'],
+                        proposedAddress: params['proposedAddress'],
+                        title: params['title'],
+                        originalContent: params['originalContent'],
+                        originalLanguage: params['originalLanguage'],
+                        proposedCategory: params['proposedCategory'],
+                      ),
+        ),
+        'updateDraft': _is.MethodConnector(
+          name: 'updateDraft',
+          params: {
+            'contributionId': _is.ParameterDescription(
+              name: 'contributionId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'expectedVersion': _is.ParameterDescription(
+              name: 'expectedVersion',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'placeId': _is.ParameterDescription(
+              name: 'placeId',
+              type: _is.getType<int?>(),
+              nullable: true,
+            ),
+            'proposedPlaceName': _is.ParameterDescription(
+              name: 'proposedPlaceName',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'proposedLatitude': _is.ParameterDescription(
+              name: 'proposedLatitude',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+            'proposedLongitude': _is.ParameterDescription(
+              name: 'proposedLongitude',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+            'proposedAddress': _is.ParameterDescription(
+              name: 'proposedAddress',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'title': _is.ParameterDescription(
+              name: 'title',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'originalContent': _is.ParameterDescription(
+              name: 'originalContent',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'originalLanguage': _is.ParameterDescription(
+              name: 'originalLanguage',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'proposedCategory': _is.ParameterDescription(
+              name: 'proposedCategory',
+              type: _is.getType<_ipr9vq5v.StoryCategory?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['contribution'] as _inewxmul.ContributionEndpoint)
+                      .updateDraft(
+                        session,
+                        params['contributionId'],
+                        expectedVersion: params['expectedVersion'],
+                        placeId: params['placeId'],
+                        proposedPlaceName: params['proposedPlaceName'],
+                        proposedLatitude: params['proposedLatitude'],
+                        proposedLongitude: params['proposedLongitude'],
+                        proposedAddress: params['proposedAddress'],
+                        title: params['title'],
+                        originalContent: params['originalContent'],
+                        originalLanguage: params['originalLanguage'],
+                        proposedCategory: params['proposedCategory'],
+                      ),
+        ),
+        'submitContribution': _is.MethodConnector(
+          name: 'submitContribution',
+          params: {
+            'contributionId': _is.ParameterDescription(
+              name: 'contributionId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'expectedVersion': _is.ParameterDescription(
+              name: 'expectedVersion',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['contribution'] as _inewxmul.ContributionEndpoint)
+                      .submitContribution(
+                        session,
+                        params['contributionId'],
+                        expectedVersion: params['expectedVersion'],
+                      ),
+        ),
+        'getMyContributions': _is.MethodConnector(
+          name: 'getMyContributions',
+          params: {
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'offset': _is.ParameterDescription(
+              name: 'offset',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'status': _is.ParameterDescription(
+              name: 'status',
+              type: _is.getType<_icur2dfi.ContributionStatus?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['contribution'] as _inewxmul.ContributionEndpoint)
+                      .getMyContributions(
+                        session,
+                        limit: params['limit'],
+                        offset: params['offset'],
+                        status: params['status'],
+                      ),
+        ),
+        'getContributionDetail': _is.MethodConnector(
+          name: 'getContributionDetail',
+          params: {
+            'contributionId': _is.ParameterDescription(
+              name: 'contributionId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['contribution'] as _inewxmul.ContributionEndpoint)
+                      .getContributionDetail(
+                        session,
+                        params['contributionId'],
+                      ),
+        ),
+      },
+    );
+    connectors['contributionEvidence'] = _is.EndpointConnector(
+      name: 'contributionEvidence',
+      endpoint: endpoints['contributionEvidence']!,
+      methodConnectors: {
+        'addEvidence': _is.MethodConnector(
+          name: 'addEvidence',
+          params: {
+            'contributionId': _is.ParameterDescription(
+              name: 'contributionId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'sourceType': _is.ParameterDescription(
+              name: 'sourceType',
+              type: _is.getType<_i86udnuu.EvidenceSourceType>(),
+              nullable: false,
+            ),
+            'title': _is.ParameterDescription(
+              name: 'title',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'url': _is.ParameterDescription(
+              name: 'url',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'authorOrPublisher': _is.ParameterDescription(
+              name: 'authorOrPublisher',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'excerpt': _is.ParameterDescription(
+              name: 'excerpt',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'licenseNote': _is.ParameterDescription(
+              name: 'licenseNote',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'mediaAssetId': _is.ParameterDescription(
+              name: 'mediaAssetId',
+              type: _is.getType<int?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['contributionEvidence']
+                          as _iu6zs8lj.ContributionEvidenceEndpoint)
+                      .addEvidence(
+                        session,
+                        params['contributionId'],
+                        sourceType: params['sourceType'],
+                        title: params['title'],
+                        url: params['url'],
+                        authorOrPublisher: params['authorOrPublisher'],
+                        excerpt: params['excerpt'],
+                        licenseNote: params['licenseNote'],
+                        mediaAssetId: params['mediaAssetId'],
+                      ),
+        ),
+        'removeEvidence': _is.MethodConnector(
+          name: 'removeEvidence',
+          params: {
+            'evidenceId': _is.ParameterDescription(
+              name: 'evidenceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['contributionEvidence']
+                          as _iu6zs8lj.ContributionEvidenceEndpoint)
+                      .removeEvidence(
+                        session,
+                        params['evidenceId'],
+                      ),
+        ),
+      },
+    );
     connectors['greeting'] = _is.EndpointConnector(
       name: 'greeting',
       endpoint: endpoints['greeting']!,
@@ -388,6 +743,124 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['greeting'] as _il624ik7.GreetingEndpoint).hello(
                     session,
                     params['name'],
+                  ),
+        ),
+      },
+    );
+    connectors['media'] = _is.EndpointConnector(
+      name: 'media',
+      endpoint: endpoints['media']!,
+      methodConnectors: {
+        'requestUpload': _is.MethodConnector(
+          name: 'requestUpload',
+          params: {
+            'contributionId': _is.ParameterDescription(
+              name: 'contributionId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'mediaType': _is.ParameterDescription(
+              name: 'mediaType',
+              type: _is.getType<_i6bo2ctd.MediaType>(),
+              nullable: false,
+            ),
+            'originalFilename': _is.ParameterDescription(
+              name: 'originalFilename',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'mimeType': _is.ParameterDescription(
+              name: 'mimeType',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'byteSize': _is.ParameterDescription(
+              name: 'byteSize',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'durationSeconds': _is.ParameterDescription(
+              name: 'durationSeconds',
+              type: _is.getType<int?>(),
+              nullable: true,
+            ),
+            'caption': _is.ParameterDescription(
+              name: 'caption',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['media'] as _i9ppd1x8.MediaEndpoint).requestUpload(
+                    session,
+                    params['contributionId'],
+                    mediaType: params['mediaType'],
+                    originalFilename: params['originalFilename'],
+                    mimeType: params['mimeType'],
+                    byteSize: params['byteSize'],
+                    durationSeconds: params['durationSeconds'],
+                    caption: params['caption'],
+                  ),
+        ),
+        'finalizeUpload': _is.MethodConnector(
+          name: 'finalizeUpload',
+          params: {
+            'mediaAssetId': _is.ParameterDescription(
+              name: 'mediaAssetId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['media'] as _i9ppd1x8.MediaEndpoint)
+                  .finalizeUpload(
+                    session,
+                    params['mediaAssetId'],
+                  ),
+        ),
+        'removeMedia': _is.MethodConnector(
+          name: 'removeMedia',
+          params: {
+            'mediaAssetId': _is.ParameterDescription(
+              name: 'mediaAssetId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['media'] as _i9ppd1x8.MediaEndpoint).removeMedia(
+                    session,
+                    params['mediaAssetId'],
+                  ),
+        ),
+        'getDownloadUrl': _is.MethodConnector(
+          name: 'getDownloadUrl',
+          params: {
+            'mediaAssetId': _is.ParameterDescription(
+              name: 'mediaAssetId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['media'] as _i9ppd1x8.MediaEndpoint)
+                  .getDownloadUrl(
+                    session,
+                    params['mediaAssetId'],
                   ),
         ),
       },
@@ -462,6 +935,68 @@ class Endpoints extends _is.EndpointDispatch {
                   .getPlaceDetails(
                     session,
                     params['placeId'],
+                  ),
+        ),
+      },
+    );
+    connectors['speech'] = _is.EndpointConnector(
+      name: 'speech',
+      endpoint: endpoints['speech']!,
+      methodConnectors: {
+        'transcribeContributionAudio': _is.MethodConnector(
+          name: 'transcribeContributionAudio',
+          params: {
+            'contributionId': _is.ParameterDescription(
+              name: 'contributionId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'audioMediaAssetId': _is.ParameterDescription(
+              name: 'audioMediaAssetId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'languageCode': _is.ParameterDescription(
+              name: 'languageCode',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['speech'] as _inogyoe8.SpeechEndpoint)
+                  .transcribeContributionAudio(
+                    session,
+                    params['contributionId'],
+                    params['audioMediaAssetId'],
+                    languageCode: params['languageCode'],
+                  ),
+        ),
+        'saveTranscriptReview': _is.MethodConnector(
+          name: 'saveTranscriptReview',
+          params: {
+            'transcriptId': _is.ParameterDescription(
+              name: 'transcriptId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'reviewedTranscript': _is.ParameterDescription(
+              name: 'reviewedTranscript',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['speech'] as _inogyoe8.SpeechEndpoint)
+                  .saveTranscriptReview(
+                    session,
+                    params['transcriptId'],
+                    params['reviewedTranscript'],
                   ),
         ),
       },

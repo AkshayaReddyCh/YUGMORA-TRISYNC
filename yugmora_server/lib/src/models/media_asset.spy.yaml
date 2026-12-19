@@ -1,0 +1,25 @@
+### Metadata for private or published media stored in Serverpod Cloud Storage.
+class: MediaAsset
+table: media_assets
+fields:
+  ownerUserId: UuidValue, relation(parent=serverpod_auth_core_user, onDelete=Cascade)
+  contributionId: int?, relation(parent=contributions, onDelete=SetNull)
+  storageId: String
+  storagePath: String
+  mediaType: MediaType
+  originalFilename: String
+  mimeType: String
+  byteSize: int
+  durationSeconds: int?
+  uploadStatus: UploadStatus
+  caption: String?
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  media_assets_storage_path_unique_idx:
+    fields: storagePath
+    unique: true
+  media_assets_contribution_id_idx:
+    fields: contributionId
+  media_assets_owner_status_idx:
+    fields: ownerUserId, uploadStatus

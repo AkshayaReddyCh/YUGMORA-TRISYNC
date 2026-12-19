@@ -1,0 +1,22 @@
+### Raw STT output and separate contributor-reviewed transcript for an audio asset.
+class: ContributionTranscript
+table: contribution_transcripts
+fields:
+  contributionId: int, relation(parent=contributions, onDelete=Cascade)
+  audioMediaAssetId: int, relation(parent=media_assets, onDelete=Cascade)
+  languageCode: String
+  provider: String
+  status: TranscriptStatus
+  rawTranscript: String?
+  reviewedTranscript: String?
+  detectedLanguageCode: String?
+  providerRequestId: String?
+  errorMessage: String?
+  createdAt: DateTime
+  updatedAt: DateTime
+  reviewedAt: DateTime?
+indexes:
+  contribution_transcripts_pair_idx:
+    fields: contributionId, audioMediaAssetId
+  contribution_transcripts_status_idx:
+    fields: status
