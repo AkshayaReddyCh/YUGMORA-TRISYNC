@@ -55,7 +55,10 @@ import 'package:yugmora_server/src/generated/saved_story_page.dart'
 import 'package:yugmora_server/src/generated/story.dart' as _iia6h4s0;
 import 'package:yugmora_server/src/generated/story_category.dart' as _ipr9vq5v;
 import 'package:yugmora_server/src/generated/story_detail.dart' as _i9ifwrnw;
+import 'package:yugmora_server/src/generated/story_narration_response.dart'
+    as _ih6ntu7i;
 import 'package:yugmora_server/src/generated/story_page.dart' as _is7iwz8n;
+import 'package:yugmora_server/src/generated/stt_output_mode.dart' as _i29r1p6s;
 import 'package:yugmora_server/src/generated/user_profile_response.dart'
     as _iesmgztd;
 import 'package:yugmora_server/src/generated/wikimedia_article_summary.dart'
@@ -1782,6 +1785,9 @@ class _SpeechEndpoint {
     int contributionId,
     int audioMediaAssetId, {
     String? languageCode,
+    _i29r1p6s.SttOutputMode? outputMode,
+    bool? autoDetectLanguage,
+    List<String>? keyTerms,
   }) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -1798,6 +1804,9 @@ class _SpeechEndpoint {
             'contributionId': contributionId,
             'audioMediaAssetId': audioMediaAssetId,
             'languageCode': languageCode,
+            'outputMode': outputMode,
+            'autoDetectLanguage': autoDetectLanguage,
+            'keyTerms': keyTerms,
           }),
           serializationManager: _serializationManager,
         );
@@ -1842,6 +1851,43 @@ class _SpeechEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i6d2d251.ContributionTranscript>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ih6ntu7i.StoryNarrationResponse> narrateApprovedStory(
+    _ist.TestSessionBuilder sessionBuilder,
+    int storyId, {
+    String? languageCode,
+    String? voice,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'speech',
+            method: 'narrateApprovedStory',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'speech',
+          methodName: 'narrateApprovedStory',
+          parameters: _ist.testObjectToJson({
+            'storyId': storyId,
+            'languageCode': languageCode,
+            'voice': voice,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ih6ntu7i.StoryNarrationResponse>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

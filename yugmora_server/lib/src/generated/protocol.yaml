@@ -49,6 +49,7 @@ place:
 speech:
   - transcribeContributionAudio:
   - saveTranscriptReview:
+  - narrateApprovedStory:
 savedStory:
   - saveStory:
   - unsaveStory:
