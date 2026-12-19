@@ -1,0 +1,7 @@
+### Paginated response wrapper for stories belonging to a place.
+class: StoryPage
+fields:
+  items: List<Story>
+  totalCount: int
+  limit: int
+  offset: int

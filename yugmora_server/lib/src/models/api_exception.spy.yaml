@@ -1,0 +1,5 @@
+### Typed error returned by Yugmora endpoints for predictable client handling.
+exception: ApiException
+fields:
+  code: String
+  message: String

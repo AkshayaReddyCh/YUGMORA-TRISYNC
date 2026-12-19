@@ -15,9 +15,12 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
+import 'package:yugmora_server/src/generated/story_category.dart' as _ipr9vq5v;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
+import '../places/place_endpoint.dart' as _iyw3o9dp;
+import '../stories/story_endpoint.dart' as _inz1i3sj;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -48,6 +51,18 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'greeting',
+          null,
+        ),
+      'place': _iyw3o9dp.PlaceEndpoint()
+        ..initialize(
+          server,
+          'place',
+          null,
+        ),
+      'story': _inz1i3sj.StoryEndpoint()
+        ..initialize(
+          server,
+          'story',
           null,
         ),
     };
@@ -366,6 +381,142 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['greeting'] as _il624ik7.GreetingEndpoint).hello(
                     session,
                     params['name'],
+                  ),
+        ),
+      },
+    );
+    connectors['place'] = _is.EndpointConnector(
+      name: 'place',
+      endpoint: endpoints['place']!,
+      methodConnectors: {
+        'discoverPlaces': _is.MethodConnector(
+          name: 'discoverPlaces',
+          params: {
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'offset': _is.ParameterDescription(
+              name: 'offset',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'search': _is.ParameterDescription(
+              name: 'search',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'latitude': _is.ParameterDescription(
+              name: 'latitude',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+            'longitude': _is.ParameterDescription(
+              name: 'longitude',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+            'radiusKm': _is.ParameterDescription(
+              name: 'radiusKm',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['place'] as _iyw3o9dp.PlaceEndpoint)
+                  .discoverPlaces(
+                    session,
+                    limit: params['limit'],
+                    offset: params['offset'],
+                    search: params['search'],
+                    latitude: params['latitude'],
+                    longitude: params['longitude'],
+                    radiusKm: params['radiusKm'],
+                  ),
+        ),
+        'getPlaceDetails': _is.MethodConnector(
+          name: 'getPlaceDetails',
+          params: {
+            'placeId': _is.ParameterDescription(
+              name: 'placeId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['place'] as _iyw3o9dp.PlaceEndpoint)
+                  .getPlaceDetails(
+                    session,
+                    params['placeId'],
+                  ),
+        ),
+      },
+    );
+    connectors['story'] = _is.EndpointConnector(
+      name: 'story',
+      endpoint: endpoints['story']!,
+      methodConnectors: {
+        'getStoriesForPlace': _is.MethodConnector(
+          name: 'getStoriesForPlace',
+          params: {
+            'placeId': _is.ParameterDescription(
+              name: 'placeId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'offset': _is.ParameterDescription(
+              name: 'offset',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'category': _is.ParameterDescription(
+              name: 'category',
+              type: _is.getType<_ipr9vq5v.StoryCategory?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['story'] as _inz1i3sj.StoryEndpoint)
+                  .getStoriesForPlace(
+                    session,
+                    params['placeId'],
+                    limit: params['limit'],
+                    offset: params['offset'],
+                    category: params['category'],
+                  ),
+        ),
+        'getStoryDetails': _is.MethodConnector(
+          name: 'getStoryDetails',
+          params: {
+            'storyId': _is.ParameterDescription(
+              name: 'storyId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['story'] as _inz1i3sj.StoryEndpoint)
+                  .getStoryDetails(
+                    session,
+                    params['storyId'],
                   ),
         ),
       },

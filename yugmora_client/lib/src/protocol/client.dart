@@ -19,6 +19,11 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'package:yugmora_client/src/protocol/greetings/greeting.dart'
     as _isqusrkk;
+import 'package:yugmora_client/src/protocol/place.dart' as _i2ayk276;
+import 'package:yugmora_client/src/protocol/place_page.dart' as _iqrt3elo;
+import 'package:yugmora_client/src/protocol/story.dart' as _isebvsze;
+import 'package:yugmora_client/src/protocol/story_category.dart' as _i82gfm1l;
+import 'package:yugmora_client/src/protocol/story_page.dart' as _iai85r44;
 import 'protocol.dart' as _il2as5qe;
 
 /// By extending [EmailOtpIdpBaseEndpoint], the email identity provider
@@ -370,6 +375,89 @@ class EndpointGreeting extends _isc.EndpointRef {
       );
 }
 
+/// Endpoints for discovering and inspecting places in Yugmora.
+/// {@category Endpoint}
+class EndpointPlace extends _isc.EndpointRef {
+  EndpointPlace(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'place';
+
+  /// Discovers places with pagination, optional text search, and optional
+  /// geographic radius filtering.
+  ///
+  /// When any of [latitude], [longitude], or [radiusKm] is supplied, all three
+  /// must be provided together.
+  _ida.Future<_iqrt3elo.PlacePage> discoverPlaces({
+    required int limit,
+    required int offset,
+    String? search,
+    double? latitude,
+    double? longitude,
+    double? radiusKm,
+  }) => caller.callServerEndpoint<_iqrt3elo.PlacePage>(
+    'place',
+    'discoverPlaces',
+    {
+      'limit': limit,
+      'offset': offset,
+      'search': search,
+      'latitude': latitude,
+      'longitude': longitude,
+      'radiusKm': radiusKm,
+    },
+  );
+
+  /// Retrieves a single place by its [placeId].
+  ///
+  /// Throws [ApiException] with `INVALID_INPUT` for non-positive IDs and
+  /// `NOT_FOUND` when no matching place exists.
+  _ida.Future<_i2ayk276.Place> getPlaceDetails(int placeId) =>
+      caller.callServerEndpoint<_i2ayk276.Place>(
+        'place',
+        'getPlaceDetails',
+        {'placeId': placeId},
+      );
+}
+
+/// Endpoints for retrieving stories associated with places in Yugmora.
+/// {@category Endpoint}
+class EndpointStory extends _isc.EndpointRef {
+  EndpointStory(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'story';
+
+  /// Retrieves stories for a given [placeId] with pagination and optional
+  /// [category] filtering.
+  _ida.Future<_iai85r44.StoryPage> getStoriesForPlace(
+    int placeId, {
+    required int limit,
+    required int offset,
+    _i82gfm1l.StoryCategory? category,
+  }) => caller.callServerEndpoint<_iai85r44.StoryPage>(
+    'story',
+    'getStoriesForPlace',
+    {
+      'placeId': placeId,
+      'limit': limit,
+      'offset': offset,
+      'category': category,
+    },
+  );
+
+  /// Retrieves a single story by its [storyId].
+  ///
+  /// Throws [ApiException] with `INVALID_INPUT` for non-positive IDs and
+  /// `NOT_FOUND` when no matching story exists.
+  _ida.Future<_isebvsze.Story> getStoryDetails(int storyId) =>
+      caller.callServerEndpoint<_isebvsze.Story>(
+        'story',
+        'getStoryDetails',
+        {'storyId': storyId},
+      );
+}
+
 class Modules {
   Modules(Client client) : _client = client;
 
@@ -414,6 +502,10 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
+  late final EndpointPlace place = EndpointPlace(this);
+
+  late final EndpointStory story = EndpointStory(this);
+
   late final Modules modules = Modules(this);
 
   @override
@@ -421,6 +513,8 @@ class Client extends _isc.ServerpodClientShared {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'greeting': greeting,
+    'place': place,
+    'story': story,
   };
 
   @override

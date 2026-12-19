@@ -1,0 +1,19 @@
+### A physical location discovered through Yugmora.
+class: Place
+table: places
+fields:
+  name: String
+  description: String
+  latitude: double
+  longitude: double
+  address: String
+  category: String
+  createdAt: DateTime
+  updatedAt: DateTime
+indexes:
+  places_lat_lng_idx:
+    fields: latitude, longitude
+  places_category_idx:
+    fields: category
+  places_name_idx:
+    fields: name

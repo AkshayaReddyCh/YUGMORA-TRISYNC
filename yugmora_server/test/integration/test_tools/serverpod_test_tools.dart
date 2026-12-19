@@ -21,6 +21,11 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
 import 'package:serverpod_test/serverpod_test.dart' as _ist;
 import 'package:yugmora_server/src/generated/greetings/greeting.dart'
     as _i4q88h1o;
+import 'package:yugmora_server/src/generated/place.dart' as _i9bea7tu;
+import 'package:yugmora_server/src/generated/place_page.dart' as _ighkn7oh;
+import 'package:yugmora_server/src/generated/story.dart' as _iia6h4s0;
+import 'package:yugmora_server/src/generated/story_category.dart' as _ipr9vq5v;
+import 'package:yugmora_server/src/generated/story_page.dart' as _is7iwz8n;
 import 'package:yugmora_server/src/generated/protocol.dart';
 import 'package:yugmora_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -159,6 +164,10 @@ class TestEndpoints {
   late final _JwtRefreshEndpoint jwtRefresh;
 
   late final _GreetingEndpoint greeting;
+
+  late final _PlaceEndpoint place;
+
+  late final _StoryEndpoint story;
 }
 
 class _InternalTestEndpoints extends TestEndpoints
@@ -177,6 +186,14 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     greeting = _GreetingEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    place = _PlaceEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    story = _StoryEndpoint(
       endpoints,
       serializationManager,
     );
@@ -667,6 +684,172 @@ class _GreetingEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i4q88h1o.Greeting>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _PlaceEndpoint {
+  _PlaceEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_ighkn7oh.PlacePage> discoverPlaces(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int limit,
+    required int offset,
+    String? search,
+    double? latitude,
+    double? longitude,
+    double? radiusKm,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'place',
+            method: 'discoverPlaces',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'place',
+          methodName: 'discoverPlaces',
+          parameters: _ist.testObjectToJson({
+            'limit': limit,
+            'offset': offset,
+            'search': search,
+            'latitude': latitude,
+            'longitude': longitude,
+            'radiusKm': radiusKm,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ighkn7oh.PlacePage>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i9bea7tu.Place> getPlaceDetails(
+    _ist.TestSessionBuilder sessionBuilder,
+    int placeId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'place',
+            method: 'getPlaceDetails',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'place',
+          methodName: 'getPlaceDetails',
+          parameters: _ist.testObjectToJson({'placeId': placeId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i9bea7tu.Place>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _StoryEndpoint {
+  _StoryEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_is7iwz8n.StoryPage> getStoriesForPlace(
+    _ist.TestSessionBuilder sessionBuilder,
+    int placeId, {
+    required int limit,
+    required int offset,
+    _ipr9vq5v.StoryCategory? category,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'story',
+            method: 'getStoriesForPlace',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'story',
+          methodName: 'getStoriesForPlace',
+          parameters: _ist.testObjectToJson({
+            'placeId': placeId,
+            'limit': limit,
+            'offset': offset,
+            'category': category,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_is7iwz8n.StoryPage>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iia6h4s0.Story> getStoryDetails(
+    _ist.TestSessionBuilder sessionBuilder,
+    int storyId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'story',
+            method: 'getStoryDetails',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'story',
+          methodName: 'getStoryDetails',
+          parameters: _ist.testObjectToJson({'storyId': storyId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iia6h4s0.Story>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

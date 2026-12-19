@@ -1,0 +1,7 @@
+### Paginated response wrapper for place discovery queries.
+class: PlacePage
+fields:
+  items: List<Place>
+  totalCount: int
+  limit: int
+  offset: int
