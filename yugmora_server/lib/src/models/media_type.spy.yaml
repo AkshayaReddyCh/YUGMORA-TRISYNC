@@ -1,6 +1,0 @@
-### Supported media asset categories for contributions.
-enum: MediaType
-values:
-  - audio
-  - image
-  - document

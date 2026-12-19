@@ -1,7 +1,0 @@
-### Server-verified upload state of a media asset.
-enum: UploadStatus
-values:
-  - pending_upload
-  - uploaded
-  - failed
-  - deleted

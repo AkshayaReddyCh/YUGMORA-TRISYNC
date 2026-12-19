@@ -1,8 +1,0 @@
-### Lifecycle status of a community contribution.
-enum: ContributionStatus
-values:
-  - draft
-  - submitted
-  - changes_requested
-  - approved
-  - rejected

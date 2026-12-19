@@ -20,49 +20,25 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
 import 'package:yugmora_server/src/generated/app_role.dart' as _ir47k9u1;
 import 'api_exception.dart' as _iozummgq;
 import 'app_role.dart' as _iiuiw5y4;
-import 'contribution.dart' as _i8kiw42q;
-import 'contribution_detail.dart' as _is1gq3fi;
-import 'contribution_evidence.dart' as _ist7m0j5;
-import 'contribution_page.dart' as _ij2z7vil;
-import 'contribution_status.dart' as _isk14qc9;
-import 'contribution_transcript.dart' as _ihbt09s3;
 import 'credibility_label.dart' as _ikmt34nj;
-import 'evidence_source_type.dart' as _ih7exmaf;
 import 'greetings/greeting.dart' as _izw8z7ou;
-import 'media_asset.dart' as _ivzdqkik;
-import 'media_type.dart' as _irb89da8;
-import 'media_upload_ticket.dart' as _iu821fma;
 import 'place.dart' as _isaqapjx;
 import 'place_page.dart' as _im2g8iby;
 import 'story.dart' as _ixuwv6na;
 import 'story_category.dart' as _igjb5au9;
 import 'story_page.dart' as _iwi8z86p;
-import 'transcript_status.dart' as _iymakspx;
-import 'upload_status.dart' as _i39bxglh;
 import 'user_profile_response.dart' as _id08z5nt;
 import 'user_role.dart' as _ir0y0iu6;
 import 'yugmora_user_profile.dart' as _ifleogx1;
 export 'api_exception.dart';
 export 'app_role.dart';
-export 'contribution.dart';
-export 'contribution_detail.dart';
-export 'contribution_evidence.dart';
-export 'contribution_page.dart';
-export 'contribution_status.dart';
-export 'contribution_transcript.dart';
 export 'credibility_label.dart';
-export 'evidence_source_type.dart';
 export 'greetings/greeting.dart';
-export 'media_asset.dart';
-export 'media_type.dart';
-export 'media_upload_ticket.dart';
 export 'place.dart';
 export 'place_page.dart';
 export 'story.dart';
 export 'story_category.dart';
 export 'story_page.dart';
-export 'transcript_status.dart';
-export 'upload_status.dart';
 export 'user_profile_response.dart';
 export 'user_role.dart';
 export 'yugmora_user_profile.dart';
@@ -82,56 +58,28 @@ class Protocol extends _is.DatabaseSerializationManager
         types: const [
           _is.getType<_iozummgq.ApiException>,
           _is.getType<_iiuiw5y4.AppRole>,
-          _is.getType<_i8kiw42q.Contribution>,
-          _is.getType<_is1gq3fi.ContributionDetail>,
-          _is.getType<_ist7m0j5.ContributionEvidence>,
-          _is.getType<_ij2z7vil.ContributionPage>,
-          _is.getType<_isk14qc9.ContributionStatus>,
-          _is.getType<_ihbt09s3.ContributionTranscript>,
           _is.getType<_ikmt34nj.CredibilityLabel>,
-          _is.getType<_ih7exmaf.EvidenceSourceType>,
           _is.getType<_izw8z7ou.Greeting>,
-          _is.getType<_ivzdqkik.MediaAsset>,
-          _is.getType<_irb89da8.MediaType>,
-          _is.getType<_iu821fma.MediaUploadTicket>,
           _is.getType<_isaqapjx.Place>,
           _is.getType<_im2g8iby.PlacePage>,
           _is.getType<_ixuwv6na.Story>,
           _is.getType<_igjb5au9.StoryCategory>,
           _is.getType<_iwi8z86p.StoryPage>,
-          _is.getType<_iymakspx.TranscriptStatus>,
-          _is.getType<_i39bxglh.UploadStatus>,
           _is.getType<_id08z5nt.UserProfileResponse>,
           _is.getType<_ir0y0iu6.UserRole>,
           _is.getType<_ifleogx1.YugmoraUserProfile>,
           _is.getType<_iozummgq.ApiException?>,
           _is.getType<_iiuiw5y4.AppRole?>,
-          _is.getType<_i8kiw42q.Contribution?>,
-          _is.getType<_is1gq3fi.ContributionDetail?>,
-          _is.getType<_ist7m0j5.ContributionEvidence?>,
-          _is.getType<_ij2z7vil.ContributionPage?>,
-          _is.getType<_isk14qc9.ContributionStatus?>,
-          _is.getType<_ihbt09s3.ContributionTranscript?>,
           _is.getType<_ikmt34nj.CredibilityLabel?>,
-          _is.getType<_ih7exmaf.EvidenceSourceType?>,
           _is.getType<_izw8z7ou.Greeting?>,
-          _is.getType<_ivzdqkik.MediaAsset?>,
-          _is.getType<_irb89da8.MediaType?>,
-          _is.getType<_iu821fma.MediaUploadTicket?>,
           _is.getType<_isaqapjx.Place?>,
           _is.getType<_im2g8iby.PlacePage?>,
           _is.getType<_ixuwv6na.Story?>,
           _is.getType<_igjb5au9.StoryCategory?>,
           _is.getType<_iwi8z86p.StoryPage?>,
-          _is.getType<_iymakspx.TranscriptStatus?>,
-          _is.getType<_i39bxglh.UploadStatus?>,
           _is.getType<_id08z5nt.UserProfileResponse?>,
           _is.getType<_ir0y0iu6.UserRole?>,
           _is.getType<_ifleogx1.YugmoraUserProfile?>,
-          _is.getType<List<_ist7m0j5.ContributionEvidence>>,
-          _is.getType<List<_ivzdqkik.MediaAsset>>,
-          _is.getType<List<_ihbt09s3.ContributionTranscript>>,
-          _is.getType<List<_i8kiw42q.Contribution>>,
           _is.getType<List<_isaqapjx.Place>>,
           _is.getType<List<_ixuwv6na.Story>>,
           _is.getType<List<_iiuiw5y4.AppRole>>,
@@ -145,25 +93,13 @@ class Protocol extends _is.DatabaseSerializationManager
         classNames: const [
           'ApiException',
           'AppRole',
-          'Contribution',
-          'ContributionDetail',
-          'ContributionEvidence',
-          'ContributionPage',
-          'ContributionStatus',
-          'ContributionTranscript',
           'CredibilityLabel',
-          'EvidenceSourceType',
           'Greeting',
-          'MediaAsset',
-          'MediaType',
-          'MediaUploadTicket',
           'Place',
           'PlacePage',
           'Story',
           'StoryCategory',
           'StoryPage',
-          'TranscriptStatus',
-          'UploadStatus',
           'UserProfileResponse',
           'UserRole',
           'YugmoraUserProfile',
@@ -178,628 +114,6 @@ class Protocol extends _is.DatabaseSerializationManager
   ];
 
   static List<_isp.TableDefinition> get _ownTableDefinitions => [
-    _isp.TableDefinition(
-      name: 'contribution_evidence',
-      dartName: 'ContributionEvidence',
-      schema: 'public',
-      module: 'yugmora',
-      columns: [
-        _isp.ColumnDefinition(
-          name: 'id',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int?',
-          columnDefault: 'serial',
-        ),
-        _isp.ColumnDefinition(
-          name: 'contributionId',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int',
-        ),
-        _isp.ColumnDefinition(
-          name: 'sourceType',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'protocol:EvidenceSourceType',
-        ),
-        _isp.ColumnDefinition(
-          name: 'title',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _isp.ColumnDefinition(
-          name: 'url',
-          columnType: _isp.ColumnType.text,
-          isNullable: true,
-          dartType: 'String?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'authorOrPublisher',
-          columnType: _isp.ColumnType.text,
-          isNullable: true,
-          dartType: 'String?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'excerpt',
-          columnType: _isp.ColumnType.text,
-          isNullable: true,
-          dartType: 'String?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'licenseNote',
-          columnType: _isp.ColumnType.text,
-          isNullable: true,
-          dartType: 'String?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'mediaAssetId',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: true,
-          dartType: 'int?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'createdAt',
-          columnType: _isp.ColumnType.timestampWithoutTimeZone,
-          isNullable: false,
-          dartType: 'DateTime',
-        ),
-      ],
-      foreignKeys: [
-        _isp.ForeignKeyDefinition(
-          constraintName: 'contribution_evidence_fk_0',
-          columns: ['contributionId'],
-          referenceTable: 'contributions',
-          referenceTableSchema: 'public',
-          referenceColumns: ['id'],
-          onUpdate: _isp.ForeignKeyAction.noAction,
-          onDelete: _isp.ForeignKeyAction.cascade,
-          matchType: null,
-        ),
-        _isp.ForeignKeyDefinition(
-          constraintName: 'contribution_evidence_fk_1',
-          columns: ['mediaAssetId'],
-          referenceTable: 'media_assets',
-          referenceTableSchema: 'public',
-          referenceColumns: ['id'],
-          onUpdate: _isp.ForeignKeyAction.noAction,
-          onDelete: _isp.ForeignKeyAction.setNull,
-          matchType: null,
-        ),
-      ],
-      indexes: [
-        _isp.IndexDefinition(
-          indexName: 'contribution_evidence_contribution_id_idx',
-          tableSpace: null,
-          elements: [
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'contributionId',
-            ),
-          ],
-          type: 'btree',
-          isUnique: false,
-          isPrimary: false,
-        ),
-        _isp.IndexDefinition(
-          indexName: 'contribution_evidence_media_asset_id_idx',
-          tableSpace: null,
-          elements: [
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'mediaAssetId',
-            ),
-          ],
-          type: 'btree',
-          isUnique: false,
-          isPrimary: false,
-        ),
-      ],
-      managed: true,
-    ),
-    _isp.TableDefinition(
-      name: 'contribution_transcripts',
-      dartName: 'ContributionTranscript',
-      schema: 'public',
-      module: 'yugmora',
-      columns: [
-        _isp.ColumnDefinition(
-          name: 'id',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int?',
-          columnDefault: 'serial',
-        ),
-        _isp.ColumnDefinition(
-          name: 'contributionId',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int',
-        ),
-        _isp.ColumnDefinition(
-          name: 'audioMediaAssetId',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int',
-        ),
-        _isp.ColumnDefinition(
-          name: 'languageCode',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _isp.ColumnDefinition(
-          name: 'provider',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _isp.ColumnDefinition(
-          name: 'status',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'protocol:TranscriptStatus',
-        ),
-        _isp.ColumnDefinition(
-          name: 'rawTranscript',
-          columnType: _isp.ColumnType.text,
-          isNullable: true,
-          dartType: 'String?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'reviewedTranscript',
-          columnType: _isp.ColumnType.text,
-          isNullable: true,
-          dartType: 'String?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'detectedLanguageCode',
-          columnType: _isp.ColumnType.text,
-          isNullable: true,
-          dartType: 'String?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'providerRequestId',
-          columnType: _isp.ColumnType.text,
-          isNullable: true,
-          dartType: 'String?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'errorMessage',
-          columnType: _isp.ColumnType.text,
-          isNullable: true,
-          dartType: 'String?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'createdAt',
-          columnType: _isp.ColumnType.timestampWithoutTimeZone,
-          isNullable: false,
-          dartType: 'DateTime',
-        ),
-        _isp.ColumnDefinition(
-          name: 'updatedAt',
-          columnType: _isp.ColumnType.timestampWithoutTimeZone,
-          isNullable: false,
-          dartType: 'DateTime',
-        ),
-        _isp.ColumnDefinition(
-          name: 'reviewedAt',
-          columnType: _isp.ColumnType.timestampWithoutTimeZone,
-          isNullable: true,
-          dartType: 'DateTime?',
-        ),
-      ],
-      foreignKeys: [
-        _isp.ForeignKeyDefinition(
-          constraintName: 'contribution_transcripts_fk_0',
-          columns: ['contributionId'],
-          referenceTable: 'contributions',
-          referenceTableSchema: 'public',
-          referenceColumns: ['id'],
-          onUpdate: _isp.ForeignKeyAction.noAction,
-          onDelete: _isp.ForeignKeyAction.cascade,
-          matchType: null,
-        ),
-        _isp.ForeignKeyDefinition(
-          constraintName: 'contribution_transcripts_fk_1',
-          columns: ['audioMediaAssetId'],
-          referenceTable: 'media_assets',
-          referenceTableSchema: 'public',
-          referenceColumns: ['id'],
-          onUpdate: _isp.ForeignKeyAction.noAction,
-          onDelete: _isp.ForeignKeyAction.cascade,
-          matchType: null,
-        ),
-      ],
-      indexes: [
-        _isp.IndexDefinition(
-          indexName: 'contribution_transcripts_pair_idx',
-          tableSpace: null,
-          elements: [
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'contributionId',
-            ),
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'audioMediaAssetId',
-            ),
-          ],
-          type: 'btree',
-          isUnique: false,
-          isPrimary: false,
-        ),
-        _isp.IndexDefinition(
-          indexName: 'contribution_transcripts_status_idx',
-          tableSpace: null,
-          elements: [
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'status',
-            ),
-          ],
-          type: 'btree',
-          isUnique: false,
-          isPrimary: false,
-        ),
-      ],
-      managed: true,
-    ),
-    _isp.TableDefinition(
-      name: 'contributions',
-      dartName: 'Contribution',
-      schema: 'public',
-      module: 'yugmora',
-      columns: [
-        _isp.ColumnDefinition(
-          name: 'id',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int?',
-          columnDefault: 'serial',
-        ),
-        _isp.ColumnDefinition(
-          name: 'contributorUserId',
-          columnType: _isp.ColumnType.uuid,
-          isNullable: false,
-          dartType: 'UuidValue',
-        ),
-        _isp.ColumnDefinition(
-          name: 'placeId',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: true,
-          dartType: 'int?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'proposedPlaceName',
-          columnType: _isp.ColumnType.text,
-          isNullable: true,
-          dartType: 'String?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'proposedLatitude',
-          columnType: _isp.ColumnType.doublePrecision,
-          isNullable: true,
-          dartType: 'double?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'proposedLongitude',
-          columnType: _isp.ColumnType.doublePrecision,
-          isNullable: true,
-          dartType: 'double?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'proposedAddress',
-          columnType: _isp.ColumnType.text,
-          isNullable: true,
-          dartType: 'String?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'title',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _isp.ColumnDefinition(
-          name: 'originalContent',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _isp.ColumnDefinition(
-          name: 'originalLanguage',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _isp.ColumnDefinition(
-          name: 'proposedCategory',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'protocol:StoryCategory',
-        ),
-        _isp.ColumnDefinition(
-          name: 'status',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'protocol:ContributionStatus',
-        ),
-        _isp.ColumnDefinition(
-          name: 'publishedStoryId',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: true,
-          dartType: 'int?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'version',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int',
-        ),
-        _isp.ColumnDefinition(
-          name: 'submittedAt',
-          columnType: _isp.ColumnType.timestampWithoutTimeZone,
-          isNullable: true,
-          dartType: 'DateTime?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'createdAt',
-          columnType: _isp.ColumnType.timestampWithoutTimeZone,
-          isNullable: false,
-          dartType: 'DateTime',
-        ),
-        _isp.ColumnDefinition(
-          name: 'updatedAt',
-          columnType: _isp.ColumnType.timestampWithoutTimeZone,
-          isNullable: false,
-          dartType: 'DateTime',
-        ),
-      ],
-      foreignKeys: [
-        _isp.ForeignKeyDefinition(
-          constraintName: 'contributions_fk_0',
-          columns: ['contributorUserId'],
-          referenceTable: 'serverpod_auth_core_user',
-          referenceTableSchema: 'public',
-          referenceColumns: ['id'],
-          onUpdate: _isp.ForeignKeyAction.noAction,
-          onDelete: _isp.ForeignKeyAction.cascade,
-          matchType: null,
-        ),
-        _isp.ForeignKeyDefinition(
-          constraintName: 'contributions_fk_1',
-          columns: ['placeId'],
-          referenceTable: 'places',
-          referenceTableSchema: 'public',
-          referenceColumns: ['id'],
-          onUpdate: _isp.ForeignKeyAction.noAction,
-          onDelete: _isp.ForeignKeyAction.setNull,
-          matchType: null,
-        ),
-        _isp.ForeignKeyDefinition(
-          constraintName: 'contributions_fk_2',
-          columns: ['publishedStoryId'],
-          referenceTable: 'stories',
-          referenceTableSchema: 'public',
-          referenceColumns: ['id'],
-          onUpdate: _isp.ForeignKeyAction.noAction,
-          onDelete: _isp.ForeignKeyAction.setNull,
-          matchType: null,
-        ),
-      ],
-      indexes: [
-        _isp.IndexDefinition(
-          indexName: 'contributions_contributor_status_idx',
-          tableSpace: null,
-          elements: [
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'contributorUserId',
-            ),
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'status',
-            ),
-          ],
-          type: 'btree',
-          isUnique: false,
-          isPrimary: false,
-        ),
-        _isp.IndexDefinition(
-          indexName: 'contributions_place_id_idx',
-          tableSpace: null,
-          elements: [
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'placeId',
-            ),
-          ],
-          type: 'btree',
-          isUnique: false,
-          isPrimary: false,
-        ),
-        _isp.IndexDefinition(
-          indexName: 'contributions_status_submitted_idx',
-          tableSpace: null,
-          elements: [
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'status',
-            ),
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'submittedAt',
-            ),
-          ],
-          type: 'btree',
-          isUnique: false,
-          isPrimary: false,
-        ),
-      ],
-      managed: true,
-    ),
-    _isp.TableDefinition(
-      name: 'media_assets',
-      dartName: 'MediaAsset',
-      schema: 'public',
-      module: 'yugmora',
-      columns: [
-        _isp.ColumnDefinition(
-          name: 'id',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int?',
-          columnDefault: 'serial',
-        ),
-        _isp.ColumnDefinition(
-          name: 'ownerUserId',
-          columnType: _isp.ColumnType.uuid,
-          isNullable: false,
-          dartType: 'UuidValue',
-        ),
-        _isp.ColumnDefinition(
-          name: 'contributionId',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: true,
-          dartType: 'int?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'storageId',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _isp.ColumnDefinition(
-          name: 'storagePath',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _isp.ColumnDefinition(
-          name: 'mediaType',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'protocol:MediaType',
-        ),
-        _isp.ColumnDefinition(
-          name: 'originalFilename',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _isp.ColumnDefinition(
-          name: 'mimeType',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'String',
-        ),
-        _isp.ColumnDefinition(
-          name: 'byteSize',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int',
-        ),
-        _isp.ColumnDefinition(
-          name: 'durationSeconds',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: true,
-          dartType: 'int?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'uploadStatus',
-          columnType: _isp.ColumnType.text,
-          isNullable: false,
-          dartType: 'protocol:UploadStatus',
-        ),
-        _isp.ColumnDefinition(
-          name: 'caption',
-          columnType: _isp.ColumnType.text,
-          isNullable: true,
-          dartType: 'String?',
-        ),
-        _isp.ColumnDefinition(
-          name: 'createdAt',
-          columnType: _isp.ColumnType.timestampWithoutTimeZone,
-          isNullable: false,
-          dartType: 'DateTime',
-        ),
-        _isp.ColumnDefinition(
-          name: 'updatedAt',
-          columnType: _isp.ColumnType.timestampWithoutTimeZone,
-          isNullable: false,
-          dartType: 'DateTime',
-        ),
-      ],
-      foreignKeys: [
-        _isp.ForeignKeyDefinition(
-          constraintName: 'media_assets_fk_0',
-          columns: ['ownerUserId'],
-          referenceTable: 'serverpod_auth_core_user',
-          referenceTableSchema: 'public',
-          referenceColumns: ['id'],
-          onUpdate: _isp.ForeignKeyAction.noAction,
-          onDelete: _isp.ForeignKeyAction.cascade,
-          matchType: null,
-        ),
-        _isp.ForeignKeyDefinition(
-          constraintName: 'media_assets_fk_1',
-          columns: ['contributionId'],
-          referenceTable: 'contributions',
-          referenceTableSchema: 'public',
-          referenceColumns: ['id'],
-          onUpdate: _isp.ForeignKeyAction.noAction,
-          onDelete: _isp.ForeignKeyAction.setNull,
-          matchType: null,
-        ),
-      ],
-      indexes: [
-        _isp.IndexDefinition(
-          indexName: 'media_assets_storage_path_unique_idx',
-          tableSpace: null,
-          elements: [
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'storagePath',
-            ),
-          ],
-          type: 'btree',
-          isUnique: true,
-          isPrimary: false,
-        ),
-        _isp.IndexDefinition(
-          indexName: 'media_assets_contribution_id_idx',
-          tableSpace: null,
-          elements: [
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'contributionId',
-            ),
-          ],
-          type: 'btree',
-          isUnique: false,
-          isPrimary: false,
-        ),
-        _isp.IndexDefinition(
-          indexName: 'media_assets_owner_status_idx',
-          tableSpace: null,
-          elements: [
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'ownerUserId',
-            ),
-            _isp.IndexElementDefinition(
-              type: _isp.IndexElementDefinitionType.column,
-              definition: 'uploadStatus',
-            ),
-          ],
-          type: 'btree',
-          isUnique: false,
-          isPrimary: false,
-        ),
-      ],
-      managed: true,
-    ),
     _isp.TableDefinition(
       name: 'places',
       dartName: 'Place',
@@ -1227,41 +541,11 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _iiuiw5y4.AppRole) {
       return _iiuiw5y4.AppRole.fromJson(data) as T;
     }
-    if (t == _i8kiw42q.Contribution) {
-      return _i8kiw42q.Contribution.fromJson(data) as T;
-    }
-    if (t == _is1gq3fi.ContributionDetail) {
-      return _is1gq3fi.ContributionDetail.fromJson(data) as T;
-    }
-    if (t == _ist7m0j5.ContributionEvidence) {
-      return _ist7m0j5.ContributionEvidence.fromJson(data) as T;
-    }
-    if (t == _ij2z7vil.ContributionPage) {
-      return _ij2z7vil.ContributionPage.fromJson(data) as T;
-    }
-    if (t == _isk14qc9.ContributionStatus) {
-      return _isk14qc9.ContributionStatus.fromJson(data) as T;
-    }
-    if (t == _ihbt09s3.ContributionTranscript) {
-      return _ihbt09s3.ContributionTranscript.fromJson(data) as T;
-    }
     if (t == _ikmt34nj.CredibilityLabel) {
       return _ikmt34nj.CredibilityLabel.fromJson(data) as T;
     }
-    if (t == _ih7exmaf.EvidenceSourceType) {
-      return _ih7exmaf.EvidenceSourceType.fromJson(data) as T;
-    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
-    }
-    if (t == _ivzdqkik.MediaAsset) {
-      return _ivzdqkik.MediaAsset.fromJson(data) as T;
-    }
-    if (t == _irb89da8.MediaType) {
-      return _irb89da8.MediaType.fromJson(data) as T;
-    }
-    if (t == _iu821fma.MediaUploadTicket) {
-      return _iu821fma.MediaUploadTicket.fromJson(data) as T;
     }
     if (t == _isaqapjx.Place) {
       return _isaqapjx.Place.fromJson(data) as T;
@@ -1278,12 +562,6 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _iwi8z86p.StoryPage) {
       return _iwi8z86p.StoryPage.fromJson(data) as T;
     }
-    if (t == _iymakspx.TranscriptStatus) {
-      return _iymakspx.TranscriptStatus.fromJson(data) as T;
-    }
-    if (t == _i39bxglh.UploadStatus) {
-      return _i39bxglh.UploadStatus.fromJson(data) as T;
-    }
     if (t == _id08z5nt.UserProfileResponse) {
       return _id08z5nt.UserProfileResponse.fromJson(data) as T;
     }
@@ -1299,53 +577,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _is.getType<_iiuiw5y4.AppRole?>()) {
       return (data != null ? _iiuiw5y4.AppRole.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_i8kiw42q.Contribution?>()) {
-      return (data != null ? _i8kiw42q.Contribution.fromJson(data) : null) as T;
-    }
-    if (t == _is.getType<_is1gq3fi.ContributionDetail?>()) {
-      return (data != null ? _is1gq3fi.ContributionDetail.fromJson(data) : null)
-          as T;
-    }
-    if (t == _is.getType<_ist7m0j5.ContributionEvidence?>()) {
-      return (data != null
-              ? _ist7m0j5.ContributionEvidence.fromJson(data)
-              : null)
-          as T;
-    }
-    if (t == _is.getType<_ij2z7vil.ContributionPage?>()) {
-      return (data != null ? _ij2z7vil.ContributionPage.fromJson(data) : null)
-          as T;
-    }
-    if (t == _is.getType<_isk14qc9.ContributionStatus?>()) {
-      return (data != null ? _isk14qc9.ContributionStatus.fromJson(data) : null)
-          as T;
-    }
-    if (t == _is.getType<_ihbt09s3.ContributionTranscript?>()) {
-      return (data != null
-              ? _ihbt09s3.ContributionTranscript.fromJson(data)
-              : null)
-          as T;
-    }
     if (t == _is.getType<_ikmt34nj.CredibilityLabel?>()) {
       return (data != null ? _ikmt34nj.CredibilityLabel.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_ih7exmaf.EvidenceSourceType?>()) {
-      return (data != null ? _ih7exmaf.EvidenceSourceType.fromJson(data) : null)
-          as T;
-    }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
-    }
-    if (t == _is.getType<_ivzdqkik.MediaAsset?>()) {
-      return (data != null ? _ivzdqkik.MediaAsset.fromJson(data) : null) as T;
-    }
-    if (t == _is.getType<_irb89da8.MediaType?>()) {
-      return (data != null ? _irb89da8.MediaType.fromJson(data) : null) as T;
-    }
-    if (t == _is.getType<_iu821fma.MediaUploadTicket?>()) {
-      return (data != null ? _iu821fma.MediaUploadTicket.fromJson(data) : null)
-          as T;
     }
     if (t == _is.getType<_isaqapjx.Place?>()) {
       return (data != null ? _isaqapjx.Place.fromJson(data) : null) as T;
@@ -1363,13 +600,6 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _is.getType<_iwi8z86p.StoryPage?>()) {
       return (data != null ? _iwi8z86p.StoryPage.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_iymakspx.TranscriptStatus?>()) {
-      return (data != null ? _iymakspx.TranscriptStatus.fromJson(data) : null)
-          as T;
-    }
-    if (t == _is.getType<_i39bxglh.UploadStatus?>()) {
-      return (data != null ? _i39bxglh.UploadStatus.fromJson(data) : null) as T;
-    }
     if (t == _is.getType<_id08z5nt.UserProfileResponse?>()) {
       return (data != null
               ? _id08z5nt.UserProfileResponse.fromJson(data)
@@ -1381,30 +611,6 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_ifleogx1.YugmoraUserProfile?>()) {
       return (data != null ? _ifleogx1.YugmoraUserProfile.fromJson(data) : null)
-          as T;
-    }
-    if (t == List<_ist7m0j5.ContributionEvidence>) {
-      return (data as List)
-              .map((e) => deserialize<_ist7m0j5.ContributionEvidence>(e))
-              .toList()
-          as T;
-    }
-    if (t == List<_ivzdqkik.MediaAsset>) {
-      return (data as List)
-              .map((e) => deserialize<_ivzdqkik.MediaAsset>(e))
-              .toList()
-          as T;
-    }
-    if (t == List<_ihbt09s3.ContributionTranscript>) {
-      return (data as List)
-              .map((e) => deserialize<_ihbt09s3.ContributionTranscript>(e))
-              .toList()
-          as T;
-    }
-    if (t == List<_i8kiw42q.Contribution>) {
-      return (data as List)
-              .map((e) => deserialize<_i8kiw42q.Contribution>(e))
-              .toList()
           as T;
     }
     if (t == List<_isaqapjx.Place>) {
@@ -1444,25 +650,13 @@ class Protocol extends _is.DatabaseSerializationManager
     return switch (type) {
       _iozummgq.ApiException => 'ApiException',
       _iiuiw5y4.AppRole => 'AppRole',
-      _i8kiw42q.Contribution => 'Contribution',
-      _is1gq3fi.ContributionDetail => 'ContributionDetail',
-      _ist7m0j5.ContributionEvidence => 'ContributionEvidence',
-      _ij2z7vil.ContributionPage => 'ContributionPage',
-      _isk14qc9.ContributionStatus => 'ContributionStatus',
-      _ihbt09s3.ContributionTranscript => 'ContributionTranscript',
       _ikmt34nj.CredibilityLabel => 'CredibilityLabel',
-      _ih7exmaf.EvidenceSourceType => 'EvidenceSourceType',
       _izw8z7ou.Greeting => 'Greeting',
-      _ivzdqkik.MediaAsset => 'MediaAsset',
-      _irb89da8.MediaType => 'MediaType',
-      _iu821fma.MediaUploadTicket => 'MediaUploadTicket',
       _isaqapjx.Place => 'Place',
       _im2g8iby.PlacePage => 'PlacePage',
       _ixuwv6na.Story => 'Story',
       _igjb5au9.StoryCategory => 'StoryCategory',
       _iwi8z86p.StoryPage => 'StoryPage',
-      _iymakspx.TranscriptStatus => 'TranscriptStatus',
-      _i39bxglh.UploadStatus => 'UploadStatus',
       _id08z5nt.UserProfileResponse => 'UserProfileResponse',
       _ir0y0iu6.UserRole => 'UserRole',
       _ifleogx1.YugmoraUserProfile => 'YugmoraUserProfile',
@@ -1484,30 +678,10 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'ApiException';
       case _iiuiw5y4.AppRole():
         return 'AppRole';
-      case _i8kiw42q.Contribution():
-        return 'Contribution';
-      case _is1gq3fi.ContributionDetail():
-        return 'ContributionDetail';
-      case _ist7m0j5.ContributionEvidence():
-        return 'ContributionEvidence';
-      case _ij2z7vil.ContributionPage():
-        return 'ContributionPage';
-      case _isk14qc9.ContributionStatus():
-        return 'ContributionStatus';
-      case _ihbt09s3.ContributionTranscript():
-        return 'ContributionTranscript';
       case _ikmt34nj.CredibilityLabel():
         return 'CredibilityLabel';
-      case _ih7exmaf.EvidenceSourceType():
-        return 'EvidenceSourceType';
       case _izw8z7ou.Greeting():
         return 'Greeting';
-      case _ivzdqkik.MediaAsset():
-        return 'MediaAsset';
-      case _irb89da8.MediaType():
-        return 'MediaType';
-      case _iu821fma.MediaUploadTicket():
-        return 'MediaUploadTicket';
       case _isaqapjx.Place():
         return 'Place';
       case _im2g8iby.PlacePage():
@@ -1518,10 +692,6 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'StoryCategory';
       case _iwi8z86p.StoryPage():
         return 'StoryPage';
-      case _iymakspx.TranscriptStatus():
-        return 'TranscriptStatus';
-      case _i39bxglh.UploadStatus():
-        return 'UploadStatus';
       case _id08z5nt.UserProfileResponse():
         return 'UserProfileResponse';
       case _ir0y0iu6.UserRole():
@@ -1560,41 +730,11 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'AppRole') {
       return deserialize<_iiuiw5y4.AppRole>(data['data']);
     }
-    if (dataClassName == 'Contribution') {
-      return deserialize<_i8kiw42q.Contribution>(data['data']);
-    }
-    if (dataClassName == 'ContributionDetail') {
-      return deserialize<_is1gq3fi.ContributionDetail>(data['data']);
-    }
-    if (dataClassName == 'ContributionEvidence') {
-      return deserialize<_ist7m0j5.ContributionEvidence>(data['data']);
-    }
-    if (dataClassName == 'ContributionPage') {
-      return deserialize<_ij2z7vil.ContributionPage>(data['data']);
-    }
-    if (dataClassName == 'ContributionStatus') {
-      return deserialize<_isk14qc9.ContributionStatus>(data['data']);
-    }
-    if (dataClassName == 'ContributionTranscript') {
-      return deserialize<_ihbt09s3.ContributionTranscript>(data['data']);
-    }
     if (dataClassName == 'CredibilityLabel') {
       return deserialize<_ikmt34nj.CredibilityLabel>(data['data']);
     }
-    if (dataClassName == 'EvidenceSourceType') {
-      return deserialize<_ih7exmaf.EvidenceSourceType>(data['data']);
-    }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
-    }
-    if (dataClassName == 'MediaAsset') {
-      return deserialize<_ivzdqkik.MediaAsset>(data['data']);
-    }
-    if (dataClassName == 'MediaType') {
-      return deserialize<_irb89da8.MediaType>(data['data']);
-    }
-    if (dataClassName == 'MediaUploadTicket') {
-      return deserialize<_iu821fma.MediaUploadTicket>(data['data']);
     }
     if (dataClassName == 'Place') {
       return deserialize<_isaqapjx.Place>(data['data']);
@@ -1610,12 +750,6 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'StoryPage') {
       return deserialize<_iwi8z86p.StoryPage>(data['data']);
-    }
-    if (dataClassName == 'TranscriptStatus') {
-      return deserialize<_iymakspx.TranscriptStatus>(data['data']);
-    }
-    if (dataClassName == 'UploadStatus') {
-      return deserialize<_i39bxglh.UploadStatus>(data['data']);
     }
     if (dataClassName == 'UserProfileResponse') {
       return deserialize<_id08z5nt.UserProfileResponse>(data['data']);
@@ -1673,14 +807,6 @@ class Protocol extends _is.DatabaseSerializationManager
       }
     }
     switch (t) {
-      case _i8kiw42q.Contribution:
-        return _i8kiw42q.Contribution.t;
-      case _ist7m0j5.ContributionEvidence:
-        return _ist7m0j5.ContributionEvidence.t;
-      case _ihbt09s3.ContributionTranscript:
-        return _ihbt09s3.ContributionTranscript.t;
-      case _ivzdqkik.MediaAsset:
-        return _ivzdqkik.MediaAsset.t;
       case _isaqapjx.Place:
         return _isaqapjx.Place.t;
       case _ixuwv6na.Story:

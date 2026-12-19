@@ -18,25 +18,8 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'package:yugmora_client/src/protocol/app_role.dart' as _i1dqz94b;
-import 'package:yugmora_client/src/protocol/contribution.dart' as _iy206fzu;
-import 'package:yugmora_client/src/protocol/contribution_detail.dart'
-    as _i7nhk10l;
-import 'package:yugmora_client/src/protocol/contribution_evidence.dart'
-    as _isbbralg;
-import 'package:yugmora_client/src/protocol/contribution_page.dart'
-    as _ie20oh2c;
-import 'package:yugmora_client/src/protocol/contribution_status.dart'
-    as _ialjgjmj;
-import 'package:yugmora_client/src/protocol/contribution_transcript.dart'
-    as _iluooqoh;
-import 'package:yugmora_client/src/protocol/evidence_source_type.dart'
-    as _igfw42cv;
 import 'package:yugmora_client/src/protocol/greetings/greeting.dart'
     as _isqusrkk;
-import 'package:yugmora_client/src/protocol/media_asset.dart' as _ien99dhv;
-import 'package:yugmora_client/src/protocol/media_type.dart' as _ixuc7b7w;
-import 'package:yugmora_client/src/protocol/media_upload_ticket.dart'
-    as _isu2cnck;
 import 'package:yugmora_client/src/protocol/place.dart' as _i2ayk276;
 import 'package:yugmora_client/src/protocol/place_page.dart' as _iqrt3elo;
 import 'package:yugmora_client/src/protocol/story.dart' as _isebvsze;
@@ -377,164 +360,6 @@ class EndpointJwtRefresh extends _iacc.EndpointRefreshJwtTokens {
       );
 }
 
-/// Authenticated endpoint for creating, editing, submitting, and viewing
-/// community contributions.
-///
-/// Any authenticated user may create and manage their own contributions.
-/// {@category Endpoint}
-class EndpointContribution extends _isc.EndpointRef {
-  EndpointContribution(_isc.EndpointCaller caller) : super(caller);
-
-  @override
-  String get name => 'contribution';
-
-  /// Creates a new draft contribution owned by the authenticated caller.
-  _ida.Future<_iy206fzu.Contribution> createDraft({
-    int? placeId,
-    String? proposedPlaceName,
-    double? proposedLatitude,
-    double? proposedLongitude,
-    String? proposedAddress,
-    required String title,
-    required String originalContent,
-    required String originalLanguage,
-    required _i82gfm1l.StoryCategory proposedCategory,
-  }) => caller.callServerEndpoint<_iy206fzu.Contribution>(
-    'contribution',
-    'createDraft',
-    {
-      'placeId': placeId,
-      'proposedPlaceName': proposedPlaceName,
-      'proposedLatitude': proposedLatitude,
-      'proposedLongitude': proposedLongitude,
-      'proposedAddress': proposedAddress,
-      'title': title,
-      'originalContent': originalContent,
-      'originalLanguage': originalLanguage,
-      'proposedCategory': proposedCategory,
-    },
-  );
-
-  /// Partially updates an editable draft using optimistic concurrency control.
-  ///
-  /// Throws `ApiException(code: 'CONFLICT')` when [expectedVersion] does not
-  /// match the stored version.
-  _ida.Future<_iy206fzu.Contribution> updateDraft(
-    int contributionId, {
-    required int expectedVersion,
-    int? placeId,
-    String? proposedPlaceName,
-    double? proposedLatitude,
-    double? proposedLongitude,
-    String? proposedAddress,
-    String? title,
-    String? originalContent,
-    String? originalLanguage,
-    _i82gfm1l.StoryCategory? proposedCategory,
-  }) => caller.callServerEndpoint<_iy206fzu.Contribution>(
-    'contribution',
-    'updateDraft',
-    {
-      'contributionId': contributionId,
-      'expectedVersion': expectedVersion,
-      'placeId': placeId,
-      'proposedPlaceName': proposedPlaceName,
-      'proposedLatitude': proposedLatitude,
-      'proposedLongitude': proposedLongitude,
-      'proposedAddress': proposedAddress,
-      'title': title,
-      'originalContent': originalContent,
-      'originalLanguage': originalLanguage,
-      'proposedCategory': proposedCategory,
-    },
-  );
-
-  /// Submits an editable draft for review using optimistic concurrency.
-  ///
-  /// Requires either non-empty `originalContent` or at least one completed
-  /// transcript linked to this contribution.
-  _ida.Future<_iy206fzu.Contribution> submitContribution(
-    int contributionId, {
-    required int expectedVersion,
-  }) => caller.callServerEndpoint<_iy206fzu.Contribution>(
-    'contribution',
-    'submitContribution',
-    {
-      'contributionId': contributionId,
-      'expectedVersion': expectedVersion,
-    },
-  );
-
-  /// Lists the authenticated user's own contributions with pagination.
-  _ida.Future<_ie20oh2c.ContributionPage> getMyContributions({
-    required int limit,
-    required int offset,
-    _ialjgjmj.ContributionStatus? status,
-  }) => caller.callServerEndpoint<_ie20oh2c.ContributionPage>(
-    'contribution',
-    'getMyContributions',
-    {
-      'limit': limit,
-      'offset': offset,
-      'status': status,
-    },
-  );
-
-  /// Returns a contribution with its evidence, media, and transcripts.
-  ///
-  /// Accessible only to the contributor or a user with `moderator`/`admin` role.
-  _ida.Future<_i7nhk10l.ContributionDetail> getContributionDetail(
-    int contributionId,
-  ) => caller.callServerEndpoint<_i7nhk10l.ContributionDetail>(
-    'contribution',
-    'getContributionDetail',
-    {'contributionId': contributionId},
-  );
-}
-
-/// Authenticated endpoint for attaching and removing supporting evidence
-/// records on editable contributions.
-/// {@category Endpoint}
-class EndpointContributionEvidence extends _isc.EndpointRef {
-  EndpointContributionEvidence(_isc.EndpointCaller caller) : super(caller);
-
-  @override
-  String get name => 'contributionEvidence';
-
-  /// Adds a supporting evidence record to an owned, editable contribution.
-  _ida.Future<_isbbralg.ContributionEvidence> addEvidence(
-    int contributionId, {
-    required _igfw42cv.EvidenceSourceType sourceType,
-    required String title,
-    String? url,
-    String? authorOrPublisher,
-    String? excerpt,
-    String? licenseNote,
-    int? mediaAssetId,
-  }) => caller.callServerEndpoint<_isbbralg.ContributionEvidence>(
-    'contributionEvidence',
-    'addEvidence',
-    {
-      'contributionId': contributionId,
-      'sourceType': sourceType,
-      'title': title,
-      'url': url,
-      'authorOrPublisher': authorOrPublisher,
-      'excerpt': excerpt,
-      'licenseNote': licenseNote,
-      'mediaAssetId': mediaAssetId,
-    },
-  );
-
-  /// Removes an evidence record from an owned, editable contribution.
-  _ida.Future<bool> removeEvidence(int evidenceId) =>
-      caller.callServerEndpoint<bool>(
-        'contributionEvidence',
-        'removeEvidence',
-        {'evidenceId': evidenceId},
-      );
-}
-
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -550,68 +375,6 @@ class EndpointGreeting extends _isc.EndpointRef {
         'greeting',
         'hello',
         {'name': name},
-      );
-}
-
-/// Authenticated endpoint for private direct-upload media management backed by
-/// Serverpod Cloud Storage (`private` storage ID).
-/// {@category Endpoint}
-class EndpointMedia extends _isc.EndpointRef {
-  EndpointMedia(_isc.EndpointCaller caller) : super(caller);
-
-  @override
-  String get name => 'media';
-
-  /// Validates metadata, creates a `pending_upload` [MediaAsset] record with a
-  /// server-generated UUID path, and returns a signed upload description.
-  _ida.Future<_isu2cnck.MediaUploadTicket> requestUpload(
-    int contributionId, {
-    required _ixuc7b7w.MediaType mediaType,
-    required String originalFilename,
-    required String mimeType,
-    required int byteSize,
-    int? durationSeconds,
-    String? caption,
-  }) => caller.callServerEndpoint<_isu2cnck.MediaUploadTicket>(
-    'media',
-    'requestUpload',
-    {
-      'contributionId': contributionId,
-      'mediaType': mediaType,
-      'originalFilename': originalFilename,
-      'mimeType': mimeType,
-      'byteSize': byteSize,
-      'durationSeconds': durationSeconds,
-      'caption': caption,
-    },
-  );
-
-  /// Verifies the uploaded object in Serverpod Cloud Storage before marking
-  /// the [MediaAsset] as `uploaded`.
-  _ida.Future<_ien99dhv.MediaAsset> finalizeUpload(int mediaAssetId) =>
-      caller.callServerEndpoint<_ien99dhv.MediaAsset>(
-        'media',
-        'finalizeUpload',
-        {'mediaAssetId': mediaAssetId},
-      );
-
-  /// Deletes an uploaded or pending media asset attached to an owned, editable
-  /// contribution.
-  _ida.Future<bool> removeMedia(int mediaAssetId) =>
-      caller.callServerEndpoint<bool>(
-        'media',
-        'removeMedia',
-        {'mediaAssetId': mediaAssetId},
-      );
-
-  /// Returns a short-lived download URL for a private media asset.
-  ///
-  /// Accessible only to the owner or a user holding `moderator`/`admin` role.
-  _ida.Future<String> getDownloadUrl(int mediaAssetId) =>
-      caller.callServerEndpoint<String>(
-        'media',
-        'getDownloadUrl',
-        {'mediaAssetId': mediaAssetId},
       );
 }
 
@@ -658,50 +421,6 @@ class EndpointPlace extends _isc.EndpointRef {
         'getPlaceDetails',
         {'placeId': placeId},
       );
-}
-
-/// Authenticated endpoint for audio transcription via Gnani AI Prisma and
-/// separate contributor transcript review.
-///
-/// Raw STT output is stored in `ContributionTranscript.rawTranscript` and is
-/// never overwritten by contributor edits (`reviewedTranscript`) or by
-/// `Contribution.originalContent`.
-/// {@category Endpoint}
-class EndpointSpeech extends _isc.EndpointRef {
-  EndpointSpeech(_isc.EndpointCaller caller) : super(caller);
-
-  @override
-  String get name => 'speech';
-
-  /// Transcribes an uploaded audio asset belonging to an owned, editable
-  /// contribution. Records a separate [ContributionTranscript] row.
-  _ida.Future<_iluooqoh.ContributionTranscript> transcribeContributionAudio(
-    int contributionId,
-    int audioMediaAssetId, {
-    String? languageCode,
-  }) => caller.callServerEndpoint<_iluooqoh.ContributionTranscript>(
-    'speech',
-    'transcribeContributionAudio',
-    {
-      'contributionId': contributionId,
-      'audioMediaAssetId': audioMediaAssetId,
-      'languageCode': languageCode,
-    },
-  );
-
-  /// Saves the contributor's corrected transcript separately from
-  /// `rawTranscript` and `Contribution.originalContent`.
-  _ida.Future<_iluooqoh.ContributionTranscript> saveTranscriptReview(
-    int transcriptId,
-    String reviewedTranscript,
-  ) => caller.callServerEndpoint<_iluooqoh.ContributionTranscript>(
-    'speech',
-    'saveTranscriptReview',
-    {
-      'transcriptId': transcriptId,
-      'reviewedTranscript': reviewedTranscript,
-    },
-  );
 }
 
 /// Endpoints for retrieving stories associated with places in Yugmora.
@@ -763,17 +482,8 @@ class EndpointUserProfile extends _isc.EndpointRef {
         {},
       );
 
-  /// Partially updates [preferredLanguage] and/or [bio] on the authenticated
-  /// user's own profile. Ownership is always derived from the session.
-  ///
-  /// Partial-update semantics:
-  /// - Passing `null` preserves the existing stored value for that field.
-  /// - Passing an empty or whitespace-only string explicitly clears that field
-  ///   to `null`.
-  /// - Non-empty [preferredLanguage] values are trimmed, lowercased, and
-  ///   validated against the supported codes (`en`, `te`, `hi`, `mr`, `kn`).
-  /// - Non-empty [bio] values are trimmed and must be at most 500 characters.
-  /// - `updatedAt` is updated only when at least one field actually changes.
+  /// Updates only [preferredLanguage] and [bio] on the authenticated user's
+  /// own profile. Ownership is always derived from the session.
   _ida.Future<_iivb31wm.UserProfileResponse> updateMyProfile({
     String? preferredLanguage,
     String? bio,
@@ -837,18 +547,9 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointJwtRefresh jwtRefresh = EndpointJwtRefresh(this);
 
-  late final EndpointContribution contribution = EndpointContribution(this);
-
-  late final EndpointContributionEvidence contributionEvidence =
-      EndpointContributionEvidence(this);
-
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
-  late final EndpointMedia media = EndpointMedia(this);
-
   late final EndpointPlace place = EndpointPlace(this);
-
-  late final EndpointSpeech speech = EndpointSpeech(this);
 
   late final EndpointStory story = EndpointStory(this);
 
@@ -860,12 +561,8 @@ class Client extends _isc.ServerpodClientShared {
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
-    'contribution': contribution,
-    'contributionEvidence': contributionEvidence,
     'greeting': greeting,
-    'media': media,
     'place': place,
-    'speech': speech,
     'story': story,
     'userProfile': userProfile,
   };

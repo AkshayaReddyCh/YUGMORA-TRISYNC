@@ -19,49 +19,25 @@ import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'package:yugmora_client/src/protocol/app_role.dart' as _i1dqz94b;
 import 'api_exception.dart' as _iozummgq;
 import 'app_role.dart' as _iiuiw5y4;
-import 'contribution.dart' as _i8kiw42q;
-import 'contribution_detail.dart' as _is1gq3fi;
-import 'contribution_evidence.dart' as _ist7m0j5;
-import 'contribution_page.dart' as _ij2z7vil;
-import 'contribution_status.dart' as _isk14qc9;
-import 'contribution_transcript.dart' as _ihbt09s3;
 import 'credibility_label.dart' as _ikmt34nj;
-import 'evidence_source_type.dart' as _ih7exmaf;
 import 'greetings/greeting.dart' as _izw8z7ou;
-import 'media_asset.dart' as _ivzdqkik;
-import 'media_type.dart' as _irb89da8;
-import 'media_upload_ticket.dart' as _iu821fma;
 import 'place.dart' as _isaqapjx;
 import 'place_page.dart' as _im2g8iby;
 import 'story.dart' as _ixuwv6na;
 import 'story_category.dart' as _igjb5au9;
 import 'story_page.dart' as _iwi8z86p;
-import 'transcript_status.dart' as _iymakspx;
-import 'upload_status.dart' as _i39bxglh;
 import 'user_profile_response.dart' as _id08z5nt;
 import 'user_role.dart' as _ir0y0iu6;
 import 'yugmora_user_profile.dart' as _ifleogx1;
 export 'api_exception.dart';
 export 'app_role.dart';
-export 'contribution.dart';
-export 'contribution_detail.dart';
-export 'contribution_evidence.dart';
-export 'contribution_page.dart';
-export 'contribution_status.dart';
-export 'contribution_transcript.dart';
 export 'credibility_label.dart';
-export 'evidence_source_type.dart';
 export 'greetings/greeting.dart';
-export 'media_asset.dart';
-export 'media_type.dart';
-export 'media_upload_ticket.dart';
 export 'place.dart';
 export 'place_page.dart';
 export 'story.dart';
 export 'story_category.dart';
 export 'story_page.dart';
-export 'transcript_status.dart';
-export 'upload_status.dart';
 export 'user_profile_response.dart';
 export 'user_role.dart';
 export 'yugmora_user_profile.dart';
@@ -82,56 +58,28 @@ class Protocol extends _isc.SerializationManager
         types: const [
           _isc.getType<_iozummgq.ApiException>,
           _isc.getType<_iiuiw5y4.AppRole>,
-          _isc.getType<_i8kiw42q.Contribution>,
-          _isc.getType<_is1gq3fi.ContributionDetail>,
-          _isc.getType<_ist7m0j5.ContributionEvidence>,
-          _isc.getType<_ij2z7vil.ContributionPage>,
-          _isc.getType<_isk14qc9.ContributionStatus>,
-          _isc.getType<_ihbt09s3.ContributionTranscript>,
           _isc.getType<_ikmt34nj.CredibilityLabel>,
-          _isc.getType<_ih7exmaf.EvidenceSourceType>,
           _isc.getType<_izw8z7ou.Greeting>,
-          _isc.getType<_ivzdqkik.MediaAsset>,
-          _isc.getType<_irb89da8.MediaType>,
-          _isc.getType<_iu821fma.MediaUploadTicket>,
           _isc.getType<_isaqapjx.Place>,
           _isc.getType<_im2g8iby.PlacePage>,
           _isc.getType<_ixuwv6na.Story>,
           _isc.getType<_igjb5au9.StoryCategory>,
           _isc.getType<_iwi8z86p.StoryPage>,
-          _isc.getType<_iymakspx.TranscriptStatus>,
-          _isc.getType<_i39bxglh.UploadStatus>,
           _isc.getType<_id08z5nt.UserProfileResponse>,
           _isc.getType<_ir0y0iu6.UserRole>,
           _isc.getType<_ifleogx1.YugmoraUserProfile>,
           _isc.getType<_iozummgq.ApiException?>,
           _isc.getType<_iiuiw5y4.AppRole?>,
-          _isc.getType<_i8kiw42q.Contribution?>,
-          _isc.getType<_is1gq3fi.ContributionDetail?>,
-          _isc.getType<_ist7m0j5.ContributionEvidence?>,
-          _isc.getType<_ij2z7vil.ContributionPage?>,
-          _isc.getType<_isk14qc9.ContributionStatus?>,
-          _isc.getType<_ihbt09s3.ContributionTranscript?>,
           _isc.getType<_ikmt34nj.CredibilityLabel?>,
-          _isc.getType<_ih7exmaf.EvidenceSourceType?>,
           _isc.getType<_izw8z7ou.Greeting?>,
-          _isc.getType<_ivzdqkik.MediaAsset?>,
-          _isc.getType<_irb89da8.MediaType?>,
-          _isc.getType<_iu821fma.MediaUploadTicket?>,
           _isc.getType<_isaqapjx.Place?>,
           _isc.getType<_im2g8iby.PlacePage?>,
           _isc.getType<_ixuwv6na.Story?>,
           _isc.getType<_igjb5au9.StoryCategory?>,
           _isc.getType<_iwi8z86p.StoryPage?>,
-          _isc.getType<_iymakspx.TranscriptStatus?>,
-          _isc.getType<_i39bxglh.UploadStatus?>,
           _isc.getType<_id08z5nt.UserProfileResponse?>,
           _isc.getType<_ir0y0iu6.UserRole?>,
           _isc.getType<_ifleogx1.YugmoraUserProfile?>,
-          _isc.getType<List<_ist7m0j5.ContributionEvidence>>,
-          _isc.getType<List<_ivzdqkik.MediaAsset>>,
-          _isc.getType<List<_ihbt09s3.ContributionTranscript>>,
-          _isc.getType<List<_i8kiw42q.Contribution>>,
           _isc.getType<List<_isaqapjx.Place>>,
           _isc.getType<List<_ixuwv6na.Story>>,
           _isc.getType<List<_iiuiw5y4.AppRole>>,
@@ -144,25 +92,13 @@ class Protocol extends _isc.SerializationManager
         classNames: const [
           'ApiException',
           'AppRole',
-          'Contribution',
-          'ContributionDetail',
-          'ContributionEvidence',
-          'ContributionPage',
-          'ContributionStatus',
-          'ContributionTranscript',
           'CredibilityLabel',
-          'EvidenceSourceType',
           'Greeting',
-          'MediaAsset',
-          'MediaType',
-          'MediaUploadTicket',
           'Place',
           'PlacePage',
           'Story',
           'StoryCategory',
           'StoryPage',
-          'TranscriptStatus',
-          'UploadStatus',
           'UserProfileResponse',
           'UserRole',
           'YugmoraUserProfile',
@@ -199,41 +135,11 @@ class Protocol extends _isc.SerializationManager
     if (t == _iiuiw5y4.AppRole) {
       return _iiuiw5y4.AppRole.fromJson(data) as T;
     }
-    if (t == _i8kiw42q.Contribution) {
-      return _i8kiw42q.Contribution.fromJson(data) as T;
-    }
-    if (t == _is1gq3fi.ContributionDetail) {
-      return _is1gq3fi.ContributionDetail.fromJson(data) as T;
-    }
-    if (t == _ist7m0j5.ContributionEvidence) {
-      return _ist7m0j5.ContributionEvidence.fromJson(data) as T;
-    }
-    if (t == _ij2z7vil.ContributionPage) {
-      return _ij2z7vil.ContributionPage.fromJson(data) as T;
-    }
-    if (t == _isk14qc9.ContributionStatus) {
-      return _isk14qc9.ContributionStatus.fromJson(data) as T;
-    }
-    if (t == _ihbt09s3.ContributionTranscript) {
-      return _ihbt09s3.ContributionTranscript.fromJson(data) as T;
-    }
     if (t == _ikmt34nj.CredibilityLabel) {
       return _ikmt34nj.CredibilityLabel.fromJson(data) as T;
     }
-    if (t == _ih7exmaf.EvidenceSourceType) {
-      return _ih7exmaf.EvidenceSourceType.fromJson(data) as T;
-    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
-    }
-    if (t == _ivzdqkik.MediaAsset) {
-      return _ivzdqkik.MediaAsset.fromJson(data) as T;
-    }
-    if (t == _irb89da8.MediaType) {
-      return _irb89da8.MediaType.fromJson(data) as T;
-    }
-    if (t == _iu821fma.MediaUploadTicket) {
-      return _iu821fma.MediaUploadTicket.fromJson(data) as T;
     }
     if (t == _isaqapjx.Place) {
       return _isaqapjx.Place.fromJson(data) as T;
@@ -250,12 +156,6 @@ class Protocol extends _isc.SerializationManager
     if (t == _iwi8z86p.StoryPage) {
       return _iwi8z86p.StoryPage.fromJson(data) as T;
     }
-    if (t == _iymakspx.TranscriptStatus) {
-      return _iymakspx.TranscriptStatus.fromJson(data) as T;
-    }
-    if (t == _i39bxglh.UploadStatus) {
-      return _i39bxglh.UploadStatus.fromJson(data) as T;
-    }
     if (t == _id08z5nt.UserProfileResponse) {
       return _id08z5nt.UserProfileResponse.fromJson(data) as T;
     }
@@ -271,53 +171,12 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_iiuiw5y4.AppRole?>()) {
       return (data != null ? _iiuiw5y4.AppRole.fromJson(data) : null) as T;
     }
-    if (t == _isc.getType<_i8kiw42q.Contribution?>()) {
-      return (data != null ? _i8kiw42q.Contribution.fromJson(data) : null) as T;
-    }
-    if (t == _isc.getType<_is1gq3fi.ContributionDetail?>()) {
-      return (data != null ? _is1gq3fi.ContributionDetail.fromJson(data) : null)
-          as T;
-    }
-    if (t == _isc.getType<_ist7m0j5.ContributionEvidence?>()) {
-      return (data != null
-              ? _ist7m0j5.ContributionEvidence.fromJson(data)
-              : null)
-          as T;
-    }
-    if (t == _isc.getType<_ij2z7vil.ContributionPage?>()) {
-      return (data != null ? _ij2z7vil.ContributionPage.fromJson(data) : null)
-          as T;
-    }
-    if (t == _isc.getType<_isk14qc9.ContributionStatus?>()) {
-      return (data != null ? _isk14qc9.ContributionStatus.fromJson(data) : null)
-          as T;
-    }
-    if (t == _isc.getType<_ihbt09s3.ContributionTranscript?>()) {
-      return (data != null
-              ? _ihbt09s3.ContributionTranscript.fromJson(data)
-              : null)
-          as T;
-    }
     if (t == _isc.getType<_ikmt34nj.CredibilityLabel?>()) {
       return (data != null ? _ikmt34nj.CredibilityLabel.fromJson(data) : null)
           as T;
     }
-    if (t == _isc.getType<_ih7exmaf.EvidenceSourceType?>()) {
-      return (data != null ? _ih7exmaf.EvidenceSourceType.fromJson(data) : null)
-          as T;
-    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
-    }
-    if (t == _isc.getType<_ivzdqkik.MediaAsset?>()) {
-      return (data != null ? _ivzdqkik.MediaAsset.fromJson(data) : null) as T;
-    }
-    if (t == _isc.getType<_irb89da8.MediaType?>()) {
-      return (data != null ? _irb89da8.MediaType.fromJson(data) : null) as T;
-    }
-    if (t == _isc.getType<_iu821fma.MediaUploadTicket?>()) {
-      return (data != null ? _iu821fma.MediaUploadTicket.fromJson(data) : null)
-          as T;
     }
     if (t == _isc.getType<_isaqapjx.Place?>()) {
       return (data != null ? _isaqapjx.Place.fromJson(data) : null) as T;
@@ -335,13 +194,6 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_iwi8z86p.StoryPage?>()) {
       return (data != null ? _iwi8z86p.StoryPage.fromJson(data) : null) as T;
     }
-    if (t == _isc.getType<_iymakspx.TranscriptStatus?>()) {
-      return (data != null ? _iymakspx.TranscriptStatus.fromJson(data) : null)
-          as T;
-    }
-    if (t == _isc.getType<_i39bxglh.UploadStatus?>()) {
-      return (data != null ? _i39bxglh.UploadStatus.fromJson(data) : null) as T;
-    }
     if (t == _isc.getType<_id08z5nt.UserProfileResponse?>()) {
       return (data != null
               ? _id08z5nt.UserProfileResponse.fromJson(data)
@@ -353,30 +205,6 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_ifleogx1.YugmoraUserProfile?>()) {
       return (data != null ? _ifleogx1.YugmoraUserProfile.fromJson(data) : null)
-          as T;
-    }
-    if (t == List<_ist7m0j5.ContributionEvidence>) {
-      return (data as List)
-              .map((e) => deserialize<_ist7m0j5.ContributionEvidence>(e))
-              .toList()
-          as T;
-    }
-    if (t == List<_ivzdqkik.MediaAsset>) {
-      return (data as List)
-              .map((e) => deserialize<_ivzdqkik.MediaAsset>(e))
-              .toList()
-          as T;
-    }
-    if (t == List<_ihbt09s3.ContributionTranscript>) {
-      return (data as List)
-              .map((e) => deserialize<_ihbt09s3.ContributionTranscript>(e))
-              .toList()
-          as T;
-    }
-    if (t == List<_i8kiw42q.Contribution>) {
-      return (data as List)
-              .map((e) => deserialize<_i8kiw42q.Contribution>(e))
-              .toList()
           as T;
     }
     if (t == List<_isaqapjx.Place>) {
@@ -416,25 +244,13 @@ class Protocol extends _isc.SerializationManager
     return switch (type) {
       _iozummgq.ApiException => 'ApiException',
       _iiuiw5y4.AppRole => 'AppRole',
-      _i8kiw42q.Contribution => 'Contribution',
-      _is1gq3fi.ContributionDetail => 'ContributionDetail',
-      _ist7m0j5.ContributionEvidence => 'ContributionEvidence',
-      _ij2z7vil.ContributionPage => 'ContributionPage',
-      _isk14qc9.ContributionStatus => 'ContributionStatus',
-      _ihbt09s3.ContributionTranscript => 'ContributionTranscript',
       _ikmt34nj.CredibilityLabel => 'CredibilityLabel',
-      _ih7exmaf.EvidenceSourceType => 'EvidenceSourceType',
       _izw8z7ou.Greeting => 'Greeting',
-      _ivzdqkik.MediaAsset => 'MediaAsset',
-      _irb89da8.MediaType => 'MediaType',
-      _iu821fma.MediaUploadTicket => 'MediaUploadTicket',
       _isaqapjx.Place => 'Place',
       _im2g8iby.PlacePage => 'PlacePage',
       _ixuwv6na.Story => 'Story',
       _igjb5au9.StoryCategory => 'StoryCategory',
       _iwi8z86p.StoryPage => 'StoryPage',
-      _iymakspx.TranscriptStatus => 'TranscriptStatus',
-      _i39bxglh.UploadStatus => 'UploadStatus',
       _id08z5nt.UserProfileResponse => 'UserProfileResponse',
       _ir0y0iu6.UserRole => 'UserRole',
       _ifleogx1.YugmoraUserProfile => 'YugmoraUserProfile',
@@ -456,30 +272,10 @@ class Protocol extends _isc.SerializationManager
         return 'ApiException';
       case _iiuiw5y4.AppRole():
         return 'AppRole';
-      case _i8kiw42q.Contribution():
-        return 'Contribution';
-      case _is1gq3fi.ContributionDetail():
-        return 'ContributionDetail';
-      case _ist7m0j5.ContributionEvidence():
-        return 'ContributionEvidence';
-      case _ij2z7vil.ContributionPage():
-        return 'ContributionPage';
-      case _isk14qc9.ContributionStatus():
-        return 'ContributionStatus';
-      case _ihbt09s3.ContributionTranscript():
-        return 'ContributionTranscript';
       case _ikmt34nj.CredibilityLabel():
         return 'CredibilityLabel';
-      case _ih7exmaf.EvidenceSourceType():
-        return 'EvidenceSourceType';
       case _izw8z7ou.Greeting():
         return 'Greeting';
-      case _ivzdqkik.MediaAsset():
-        return 'MediaAsset';
-      case _irb89da8.MediaType():
-        return 'MediaType';
-      case _iu821fma.MediaUploadTicket():
-        return 'MediaUploadTicket';
       case _isaqapjx.Place():
         return 'Place';
       case _im2g8iby.PlacePage():
@@ -490,10 +286,6 @@ class Protocol extends _isc.SerializationManager
         return 'StoryCategory';
       case _iwi8z86p.StoryPage():
         return 'StoryPage';
-      case _iymakspx.TranscriptStatus():
-        return 'TranscriptStatus';
-      case _i39bxglh.UploadStatus():
-        return 'UploadStatus';
       case _id08z5nt.UserProfileResponse():
         return 'UserProfileResponse';
       case _ir0y0iu6.UserRole():
@@ -528,41 +320,11 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName == 'AppRole') {
       return deserialize<_iiuiw5y4.AppRole>(data['data']);
     }
-    if (dataClassName == 'Contribution') {
-      return deserialize<_i8kiw42q.Contribution>(data['data']);
-    }
-    if (dataClassName == 'ContributionDetail') {
-      return deserialize<_is1gq3fi.ContributionDetail>(data['data']);
-    }
-    if (dataClassName == 'ContributionEvidence') {
-      return deserialize<_ist7m0j5.ContributionEvidence>(data['data']);
-    }
-    if (dataClassName == 'ContributionPage') {
-      return deserialize<_ij2z7vil.ContributionPage>(data['data']);
-    }
-    if (dataClassName == 'ContributionStatus') {
-      return deserialize<_isk14qc9.ContributionStatus>(data['data']);
-    }
-    if (dataClassName == 'ContributionTranscript') {
-      return deserialize<_ihbt09s3.ContributionTranscript>(data['data']);
-    }
     if (dataClassName == 'CredibilityLabel') {
       return deserialize<_ikmt34nj.CredibilityLabel>(data['data']);
     }
-    if (dataClassName == 'EvidenceSourceType') {
-      return deserialize<_ih7exmaf.EvidenceSourceType>(data['data']);
-    }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
-    }
-    if (dataClassName == 'MediaAsset') {
-      return deserialize<_ivzdqkik.MediaAsset>(data['data']);
-    }
-    if (dataClassName == 'MediaType') {
-      return deserialize<_irb89da8.MediaType>(data['data']);
-    }
-    if (dataClassName == 'MediaUploadTicket') {
-      return deserialize<_iu821fma.MediaUploadTicket>(data['data']);
     }
     if (dataClassName == 'Place') {
       return deserialize<_isaqapjx.Place>(data['data']);
@@ -578,12 +340,6 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'StoryPage') {
       return deserialize<_iwi8z86p.StoryPage>(data['data']);
-    }
-    if (dataClassName == 'TranscriptStatus') {
-      return deserialize<_iymakspx.TranscriptStatus>(data['data']);
-    }
-    if (dataClassName == 'UploadStatus') {
-      return deserialize<_i39bxglh.UploadStatus>(data['data']);
     }
     if (dataClassName == 'UserProfileResponse') {
       return deserialize<_id08z5nt.UserProfileResponse>(data['data']);
