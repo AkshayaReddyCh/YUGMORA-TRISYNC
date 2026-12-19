@@ -1,0 +1,7 @@
+### Paginated response wrapper for a user's contributions.
+class: ContributionPage
+fields:
+  items: List<Contribution>
+  totalCount: int
+  limit: int
+  offset: int

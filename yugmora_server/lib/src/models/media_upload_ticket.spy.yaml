@@ -1,0 +1,5 @@
+### Signed upload ticket returned before direct upload to Serverpod Cloud Storage.
+class: MediaUploadTicket
+fields:
+  mediaAsset: MediaAsset
+  uploadDescription: String

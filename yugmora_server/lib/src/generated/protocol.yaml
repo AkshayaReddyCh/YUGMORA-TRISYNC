@@ -13,11 +13,28 @@ emailIdp:
   - hasAccount:
 jwtRefresh:
   - refreshAccessToken:
+contribution:
+  - createDraft:
+  - updateDraft:
+  - submitContribution:
+  - getMyContributions:
+  - getContributionDetail:
+contributionEvidence:
+  - addEvidence:
+  - removeEvidence:
 greeting:
   - hello:
+media:
+  - requestUpload:
+  - finalizeUpload:
+  - removeMedia:
+  - getDownloadUrl:
 place:
   - discoverPlaces:
   - getPlaceDetails:
+speech:
+  - transcribeContributionAudio:
+  - saveTranscriptReview:
 story:
   - getStoriesForPlace:
   - getStoryDetails:
