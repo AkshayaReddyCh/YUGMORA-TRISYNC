@@ -1,0 +1,7 @@
+### Detailed view of a published story including provenance sources, public media, and bookmark status.
+class: StoryDetail
+fields:
+  story: Story
+  sources: List<StorySource>
+  media: List<MediaAsset>
+  isSaved: bool

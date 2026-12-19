@@ -1,0 +1,5 @@
+### A saved bookmark entry paired with its Story.
+class: SavedStoryItem
+fields:
+  savedStory: SavedStory
+  story: Story

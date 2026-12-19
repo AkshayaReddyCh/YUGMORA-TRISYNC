@@ -45,8 +45,11 @@ import 'package:yugmora_client/src/protocol/moderation_record.dart'
     as _ijqkn9dq;
 import 'package:yugmora_client/src/protocol/place.dart' as _i2ayk276;
 import 'package:yugmora_client/src/protocol/place_page.dart' as _iqrt3elo;
+import 'package:yugmora_client/src/protocol/saved_story.dart' as _iu34g4h5;
+import 'package:yugmora_client/src/protocol/saved_story_page.dart' as _ih5zgtd7;
 import 'package:yugmora_client/src/protocol/story.dart' as _isebvsze;
 import 'package:yugmora_client/src/protocol/story_category.dart' as _i82gfm1l;
+import 'package:yugmora_client/src/protocol/story_detail.dart' as _izlgtu84;
 import 'package:yugmora_client/src/protocol/story_page.dart' as _iai85r44;
 import 'package:yugmora_client/src/protocol/user_profile_response.dart'
     as _iivb31wm;
@@ -610,9 +613,12 @@ class EndpointMedia extends _isc.EndpointRef {
         {'mediaAssetId': mediaAssetId},
       );
 
-  /// Returns a short-lived download URL for a private media asset.
+  /// Returns a download URL for a media asset.
   ///
-  /// Accessible only to the owner or a user holding `moderator`/`admin` role.
+  /// - Published story media (`storageId == 'public'` and `storyId != null`)
+  ///   returns a public download URL for any authenticated reader.
+  /// - Private/unapproved media returns a short-lived temporary URL only for
+  ///   the owner or a user holding `moderator`/`admin` role.
   _ida.Future<String> getDownloadUrl(int mediaAssetId) =>
       caller.callServerEndpoint<String>(
         'media',
@@ -811,6 +817,48 @@ class EndpointSpeech extends _isc.EndpointRef {
   );
 }
 
+/// Authenticated endpoint for bookmarking and listing a user's saved stories.
+/// {@category Endpoint}
+class EndpointSavedStory extends _isc.EndpointRef {
+  EndpointSavedStory(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'savedStory';
+
+  /// Saves [storyId] for the authenticated user.
+  ///
+  /// Repeated calls for the same story are idempotent and do not create
+  /// duplicate bookmarks.
+  _ida.Future<_iu34g4h5.SavedStory> saveStory(int storyId) =>
+      caller.callServerEndpoint<_iu34g4h5.SavedStory>(
+        'savedStory',
+        'saveStory',
+        {'storyId': storyId},
+      );
+
+  /// Removes [storyId] from the authenticated user's saved stories.
+  ///
+  /// Returns `true` if a bookmark was removed, or `false` if none existed.
+  _ida.Future<bool> unsaveStory(int storyId) => caller.callServerEndpoint<bool>(
+    'savedStory',
+    'unsaveStory',
+    {'storyId': storyId},
+  );
+
+  /// Lists the authenticated user's saved stories ordered newest-first.
+  _ida.Future<_ih5zgtd7.SavedStoryPage> listSavedStories({
+    required int limit,
+    required int offset,
+  }) => caller.callServerEndpoint<_ih5zgtd7.SavedStoryPage>(
+    'savedStory',
+    'listSavedStories',
+    {
+      'limit': limit,
+      'offset': offset,
+    },
+  );
+}
+
 /// Endpoints for retrieving stories associated with places in Yugmora.
 /// {@category Endpoint}
 class EndpointStory extends _isc.EndpointRef {
@@ -846,6 +894,25 @@ class EndpointStory extends _isc.EndpointRef {
         'story',
         'getStoryDetails',
         {'storyId': storyId},
+      );
+
+  /// Retrieves a published story together with its provenance [StorySource]
+  /// records, approved public [MediaAsset]s, and caller bookmark status.
+  _ida.Future<_izlgtu84.StoryDetail> getStoryDetailWithProvenance(
+    int storyId,
+  ) => caller.callServerEndpoint<_izlgtu84.StoryDetail>(
+    'story',
+    'getStoryDetailWithProvenance',
+    {'storyId': storyId},
+  );
+
+  /// Returns a public download URL for an approved, published story media
+  /// asset. Rejects private or unapproved media.
+  _ida.Future<String> getPublicStoryMediaUrl(int mediaAssetId) =>
+      caller.callServerEndpoint<String>(
+        'story',
+        'getPublicStoryMediaUrl',
+        {'mediaAssetId': mediaAssetId},
       );
 }
 
@@ -959,6 +1026,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointSpeech speech = EndpointSpeech(this);
 
+  late final EndpointSavedStory savedStory = EndpointSavedStory(this);
+
   late final EndpointStory story = EndpointStory(this);
 
   late final EndpointUserProfile userProfile = EndpointUserProfile(this);
@@ -976,6 +1045,7 @@ class Client extends _isc.ServerpodClientShared {
     'moderation': moderation,
     'place': place,
     'speech': speech,
+    'savedStory': savedStory,
     'story': story,
     'userProfile': userProfile,
   };

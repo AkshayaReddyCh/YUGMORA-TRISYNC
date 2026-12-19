@@ -38,9 +38,14 @@ import 'moderation_decision_result.dart' as _i6cxm7hv;
 import 'moderation_record.dart' as _ihchegt6;
 import 'place.dart' as _isaqapjx;
 import 'place_page.dart' as _im2g8iby;
+import 'saved_story.dart' as _ikkb4c8s;
+import 'saved_story_item.dart' as _i1uldhjk;
+import 'saved_story_page.dart' as _iz5zk38j;
 import 'story.dart' as _ixuwv6na;
 import 'story_category.dart' as _igjb5au9;
+import 'story_detail.dart' as _iw4wvxhd;
 import 'story_page.dart' as _iwi8z86p;
+import 'story_source.dart' as _iicv6qf0;
 import 'transcript_status.dart' as _iymakspx;
 import 'upload_status.dart' as _i39bxglh;
 import 'user_profile_response.dart' as _id08z5nt;
@@ -65,9 +70,14 @@ export 'moderation_decision_result.dart';
 export 'moderation_record.dart';
 export 'place.dart';
 export 'place_page.dart';
+export 'saved_story.dart';
+export 'saved_story_item.dart';
+export 'saved_story_page.dart';
 export 'story.dart';
 export 'story_category.dart';
+export 'story_detail.dart';
 export 'story_page.dart';
+export 'story_source.dart';
 export 'transcript_status.dart';
 export 'upload_status.dart';
 export 'user_profile_response.dart';
@@ -107,9 +117,14 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ihchegt6.ModerationRecord>,
           _isc.getType<_isaqapjx.Place>,
           _isc.getType<_im2g8iby.PlacePage>,
+          _isc.getType<_ikkb4c8s.SavedStory>,
+          _isc.getType<_i1uldhjk.SavedStoryItem>,
+          _isc.getType<_iz5zk38j.SavedStoryPage>,
           _isc.getType<_ixuwv6na.Story>,
           _isc.getType<_igjb5au9.StoryCategory>,
+          _isc.getType<_iw4wvxhd.StoryDetail>,
           _isc.getType<_iwi8z86p.StoryPage>,
+          _isc.getType<_iicv6qf0.StorySource>,
           _isc.getType<_iymakspx.TranscriptStatus>,
           _isc.getType<_i39bxglh.UploadStatus>,
           _isc.getType<_id08z5nt.UserProfileResponse>,
@@ -134,9 +149,14 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ihchegt6.ModerationRecord?>,
           _isc.getType<_isaqapjx.Place?>,
           _isc.getType<_im2g8iby.PlacePage?>,
+          _isc.getType<_ikkb4c8s.SavedStory?>,
+          _isc.getType<_i1uldhjk.SavedStoryItem?>,
+          _isc.getType<_iz5zk38j.SavedStoryPage?>,
           _isc.getType<_ixuwv6na.Story?>,
           _isc.getType<_igjb5au9.StoryCategory?>,
+          _isc.getType<_iw4wvxhd.StoryDetail?>,
           _isc.getType<_iwi8z86p.StoryPage?>,
+          _isc.getType<_iicv6qf0.StorySource?>,
           _isc.getType<_iymakspx.TranscriptStatus?>,
           _isc.getType<_i39bxglh.UploadStatus?>,
           _isc.getType<_id08z5nt.UserProfileResponse?>,
@@ -147,6 +167,8 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_ihbt09s3.ContributionTranscript>>,
           _isc.getType<List<_i8kiw42q.Contribution>>,
           _isc.getType<List<_isaqapjx.Place>>,
+          _isc.getType<List<_i1uldhjk.SavedStoryItem>>,
+          _isc.getType<List<_iicv6qf0.StorySource>>,
           _isc.getType<List<_ixuwv6na.Story>>,
           _isc.getType<List<_iiuiw5y4.AppRole>>,
           _isc.getType<List<_ijqkn9dq.ModerationRecord>>,
@@ -176,9 +198,14 @@ class Protocol extends _isc.SerializationManager
           'ModerationRecord',
           'Place',
           'PlacePage',
+          'SavedStory',
+          'SavedStoryItem',
+          'SavedStoryPage',
           'Story',
           'StoryCategory',
+          'StoryDetail',
           'StoryPage',
+          'StorySource',
           'TranscriptStatus',
           'UploadStatus',
           'UserProfileResponse',
@@ -268,14 +295,29 @@ class Protocol extends _isc.SerializationManager
     if (t == _im2g8iby.PlacePage) {
       return _im2g8iby.PlacePage.fromJson(data) as T;
     }
+    if (t == _ikkb4c8s.SavedStory) {
+      return _ikkb4c8s.SavedStory.fromJson(data) as T;
+    }
+    if (t == _i1uldhjk.SavedStoryItem) {
+      return _i1uldhjk.SavedStoryItem.fromJson(data) as T;
+    }
+    if (t == _iz5zk38j.SavedStoryPage) {
+      return _iz5zk38j.SavedStoryPage.fromJson(data) as T;
+    }
     if (t == _ixuwv6na.Story) {
       return _ixuwv6na.Story.fromJson(data) as T;
     }
     if (t == _igjb5au9.StoryCategory) {
       return _igjb5au9.StoryCategory.fromJson(data) as T;
     }
+    if (t == _iw4wvxhd.StoryDetail) {
+      return _iw4wvxhd.StoryDetail.fromJson(data) as T;
+    }
     if (t == _iwi8z86p.StoryPage) {
       return _iwi8z86p.StoryPage.fromJson(data) as T;
+    }
+    if (t == _iicv6qf0.StorySource) {
+      return _iicv6qf0.StorySource.fromJson(data) as T;
     }
     if (t == _iymakspx.TranscriptStatus) {
       return _iymakspx.TranscriptStatus.fromJson(data) as T;
@@ -366,6 +408,17 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_im2g8iby.PlacePage?>()) {
       return (data != null ? _im2g8iby.PlacePage.fromJson(data) : null) as T;
     }
+    if (t == _isc.getType<_ikkb4c8s.SavedStory?>()) {
+      return (data != null ? _ikkb4c8s.SavedStory.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i1uldhjk.SavedStoryItem?>()) {
+      return (data != null ? _i1uldhjk.SavedStoryItem.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iz5zk38j.SavedStoryPage?>()) {
+      return (data != null ? _iz5zk38j.SavedStoryPage.fromJson(data) : null)
+          as T;
+    }
     if (t == _isc.getType<_ixuwv6na.Story?>()) {
       return (data != null ? _ixuwv6na.Story.fromJson(data) : null) as T;
     }
@@ -373,8 +426,14 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _igjb5au9.StoryCategory.fromJson(data) : null)
           as T;
     }
+    if (t == _isc.getType<_iw4wvxhd.StoryDetail?>()) {
+      return (data != null ? _iw4wvxhd.StoryDetail.fromJson(data) : null) as T;
+    }
     if (t == _isc.getType<_iwi8z86p.StoryPage?>()) {
       return (data != null ? _iwi8z86p.StoryPage.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iicv6qf0.StorySource?>()) {
+      return (data != null ? _iicv6qf0.StorySource.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_iymakspx.TranscriptStatus?>()) {
       return (data != null ? _iymakspx.TranscriptStatus.fromJson(data) : null)
@@ -422,6 +481,18 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == List<_isaqapjx.Place>) {
       return (data as List).map((e) => deserialize<_isaqapjx.Place>(e)).toList()
+          as T;
+    }
+    if (t == List<_i1uldhjk.SavedStoryItem>) {
+      return (data as List)
+              .map((e) => deserialize<_i1uldhjk.SavedStoryItem>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iicv6qf0.StorySource>) {
+      return (data as List)
+              .map((e) => deserialize<_iicv6qf0.StorySource>(e))
+              .toList()
           as T;
     }
     if (t == List<_ixuwv6na.Story>) {
@@ -480,9 +551,14 @@ class Protocol extends _isc.SerializationManager
       _ihchegt6.ModerationRecord => 'ModerationRecord',
       _isaqapjx.Place => 'Place',
       _im2g8iby.PlacePage => 'PlacePage',
+      _ikkb4c8s.SavedStory => 'SavedStory',
+      _i1uldhjk.SavedStoryItem => 'SavedStoryItem',
+      _iz5zk38j.SavedStoryPage => 'SavedStoryPage',
       _ixuwv6na.Story => 'Story',
       _igjb5au9.StoryCategory => 'StoryCategory',
+      _iw4wvxhd.StoryDetail => 'StoryDetail',
       _iwi8z86p.StoryPage => 'StoryPage',
+      _iicv6qf0.StorySource => 'StorySource',
       _iymakspx.TranscriptStatus => 'TranscriptStatus',
       _i39bxglh.UploadStatus => 'UploadStatus',
       _id08z5nt.UserProfileResponse => 'UserProfileResponse',
@@ -540,12 +616,22 @@ class Protocol extends _isc.SerializationManager
         return 'Place';
       case _im2g8iby.PlacePage():
         return 'PlacePage';
+      case _ikkb4c8s.SavedStory():
+        return 'SavedStory';
+      case _i1uldhjk.SavedStoryItem():
+        return 'SavedStoryItem';
+      case _iz5zk38j.SavedStoryPage():
+        return 'SavedStoryPage';
       case _ixuwv6na.Story():
         return 'Story';
       case _igjb5au9.StoryCategory():
         return 'StoryCategory';
+      case _iw4wvxhd.StoryDetail():
+        return 'StoryDetail';
       case _iwi8z86p.StoryPage():
         return 'StoryPage';
+      case _iicv6qf0.StorySource():
+        return 'StorySource';
       case _iymakspx.TranscriptStatus():
         return 'TranscriptStatus';
       case _i39bxglh.UploadStatus():
@@ -635,14 +721,29 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName == 'PlacePage') {
       return deserialize<_im2g8iby.PlacePage>(data['data']);
     }
+    if (dataClassName == 'SavedStory') {
+      return deserialize<_ikkb4c8s.SavedStory>(data['data']);
+    }
+    if (dataClassName == 'SavedStoryItem') {
+      return deserialize<_i1uldhjk.SavedStoryItem>(data['data']);
+    }
+    if (dataClassName == 'SavedStoryPage') {
+      return deserialize<_iz5zk38j.SavedStoryPage>(data['data']);
+    }
     if (dataClassName == 'Story') {
       return deserialize<_ixuwv6na.Story>(data['data']);
     }
     if (dataClassName == 'StoryCategory') {
       return deserialize<_igjb5au9.StoryCategory>(data['data']);
     }
+    if (dataClassName == 'StoryDetail') {
+      return deserialize<_iw4wvxhd.StoryDetail>(data['data']);
+    }
     if (dataClassName == 'StoryPage') {
       return deserialize<_iwi8z86p.StoryPage>(data['data']);
+    }
+    if (dataClassName == 'StorySource') {
+      return deserialize<_iicv6qf0.StorySource>(data['data']);
     }
     if (dataClassName == 'TranscriptStatus') {
       return deserialize<_iymakspx.TranscriptStatus>(data['data']);

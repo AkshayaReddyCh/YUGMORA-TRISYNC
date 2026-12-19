@@ -32,6 +32,7 @@ import '../media/media_endpoint.dart' as _i9ppd1x8;
 import '../moderation/moderation_endpoint.dart' as _icwcy5wq;
 import '../places/place_endpoint.dart' as _iyw3o9dp;
 import '../speech/speech_endpoint.dart' as _inogyoe8;
+import '../stories/saved_story_endpoint.dart' as _izavvhgc;
 import '../stories/story_endpoint.dart' as _inz1i3sj;
 import '../users/user_profile_endpoint.dart' as _if34b3nc;
 
@@ -100,6 +101,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'speech',
+          null,
+        ),
+      'savedStory': _izavvhgc.SavedStoryEndpoint()
+        ..initialize(
+          server,
+          'savedStory',
           null,
         ),
       'story': _inz1i3sj.StoryEndpoint()
@@ -1184,6 +1191,78 @@ class Endpoints extends _is.EndpointDispatch {
         ),
       },
     );
+    connectors['savedStory'] = _is.EndpointConnector(
+      name: 'savedStory',
+      endpoint: endpoints['savedStory']!,
+      methodConnectors: {
+        'saveStory': _is.MethodConnector(
+          name: 'saveStory',
+          params: {
+            'storyId': _is.ParameterDescription(
+              name: 'storyId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['savedStory'] as _izavvhgc.SavedStoryEndpoint)
+                      .saveStory(
+                        session,
+                        params['storyId'],
+                      ),
+        ),
+        'unsaveStory': _is.MethodConnector(
+          name: 'unsaveStory',
+          params: {
+            'storyId': _is.ParameterDescription(
+              name: 'storyId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['savedStory'] as _izavvhgc.SavedStoryEndpoint)
+                      .unsaveStory(
+                        session,
+                        params['storyId'],
+                      ),
+        ),
+        'listSavedStories': _is.MethodConnector(
+          name: 'listSavedStories',
+          params: {
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'offset': _is.ParameterDescription(
+              name: 'offset',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['savedStory'] as _izavvhgc.SavedStoryEndpoint)
+                      .listSavedStories(
+                        session,
+                        limit: params['limit'],
+                        offset: params['offset'],
+                      ),
+        ),
+      },
+    );
     connectors['story'] = _is.EndpointConnector(
       name: 'story',
       endpoint: endpoints['story']!,
@@ -1242,6 +1321,44 @@ class Endpoints extends _is.EndpointDispatch {
                   .getStoryDetails(
                     session,
                     params['storyId'],
+                  ),
+        ),
+        'getStoryDetailWithProvenance': _is.MethodConnector(
+          name: 'getStoryDetailWithProvenance',
+          params: {
+            'storyId': _is.ParameterDescription(
+              name: 'storyId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['story'] as _inz1i3sj.StoryEndpoint)
+                  .getStoryDetailWithProvenance(
+                    session,
+                    params['storyId'],
+                  ),
+        ),
+        'getPublicStoryMediaUrl': _is.MethodConnector(
+          name: 'getPublicStoryMediaUrl',
+          params: {
+            'mediaAssetId': _is.ParameterDescription(
+              name: 'mediaAssetId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['story'] as _inz1i3sj.StoryEndpoint)
+                  .getPublicStoryMediaUrl(
+                    session,
+                    params['mediaAssetId'],
                   ),
         ),
       },

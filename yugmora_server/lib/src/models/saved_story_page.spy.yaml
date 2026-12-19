@@ -1,0 +1,7 @@
+### Paginated response wrapper for a user's saved stories.
+class: SavedStoryPage
+fields:
+  items: List<SavedStoryItem>
+  totalCount: int
+  limit: int
+  offset: int

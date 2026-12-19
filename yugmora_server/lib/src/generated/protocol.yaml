@@ -42,9 +42,15 @@ place:
 speech:
   - transcribeContributionAudio:
   - saveTranscriptReview:
+savedStory:
+  - saveStory:
+  - unsaveStory:
+  - listSavedStories:
 story:
   - getStoriesForPlace:
   - getStoryDetails:
+  - getStoryDetailWithProvenance:
+  - getPublicStoryMediaUrl:
 userProfile:
   - getMyProfile:
   - updateMyProfile:

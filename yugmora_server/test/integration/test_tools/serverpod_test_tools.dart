@@ -47,8 +47,12 @@ import 'package:yugmora_server/src/generated/moderation_record.dart'
     as _i2olv5gs;
 import 'package:yugmora_server/src/generated/place.dart' as _i9bea7tu;
 import 'package:yugmora_server/src/generated/place_page.dart' as _ighkn7oh;
+import 'package:yugmora_server/src/generated/saved_story.dart' as _ik0cr5qg;
+import 'package:yugmora_server/src/generated/saved_story_page.dart'
+    as _ibgdtnz4;
 import 'package:yugmora_server/src/generated/story.dart' as _iia6h4s0;
 import 'package:yugmora_server/src/generated/story_category.dart' as _ipr9vq5v;
+import 'package:yugmora_server/src/generated/story_detail.dart' as _i9ifwrnw;
 import 'package:yugmora_server/src/generated/story_page.dart' as _is7iwz8n;
 import 'package:yugmora_server/src/generated/user_profile_response.dart'
     as _iesmgztd;
@@ -203,6 +207,8 @@ class TestEndpoints {
 
   late final _SpeechEndpoint speech;
 
+  late final _SavedStoryEndpoint savedStory;
+
   late final _StoryEndpoint story;
 
   late final _UserProfileEndpoint userProfile;
@@ -248,6 +254,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     speech = _SpeechEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    savedStory = _SavedStoryEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1597,6 +1607,114 @@ class _SpeechEndpoint {
   }
 }
 
+class _SavedStoryEndpoint {
+  _SavedStoryEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_ik0cr5qg.SavedStory> saveStory(
+    _ist.TestSessionBuilder sessionBuilder,
+    int storyId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'savedStory',
+            method: 'saveStory',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'savedStory',
+          methodName: 'saveStory',
+          parameters: _ist.testObjectToJson({'storyId': storyId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ik0cr5qg.SavedStory>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<bool> unsaveStory(
+    _ist.TestSessionBuilder sessionBuilder,
+    int storyId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'savedStory',
+            method: 'unsaveStory',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'savedStory',
+          methodName: 'unsaveStory',
+          parameters: _ist.testObjectToJson({'storyId': storyId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ibgdtnz4.SavedStoryPage> listSavedStories(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int limit,
+    required int offset,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'savedStory',
+            method: 'listSavedStories',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'savedStory',
+          methodName: 'listSavedStories',
+          parameters: _ist.testObjectToJson({
+            'limit': limit,
+            'offset': offset,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ibgdtnz4.SavedStoryPage>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _StoryEndpoint {
   _StoryEndpoint(
     this._endpointDispatch,
@@ -1670,6 +1788,68 @@ class _StoryEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_iia6h4s0.Story>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i9ifwrnw.StoryDetail> getStoryDetailWithProvenance(
+    _ist.TestSessionBuilder sessionBuilder,
+    int storyId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'story',
+            method: 'getStoryDetailWithProvenance',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'story',
+          methodName: 'getStoryDetailWithProvenance',
+          parameters: _ist.testObjectToJson({'storyId': storyId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i9ifwrnw.StoryDetail>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<String> getPublicStoryMediaUrl(
+    _ist.TestSessionBuilder sessionBuilder,
+    int mediaAssetId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'story',
+            method: 'getPublicStoryMediaUrl',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'story',
+          methodName: 'getPublicStoryMediaUrl',
+          parameters: _ist.testObjectToJson({'mediaAssetId': mediaAssetId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<String>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

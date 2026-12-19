@@ -21,6 +21,7 @@ abstract class MediaAsset
     this.id,
     required this.ownerUserId,
     this.contributionId,
+    this.storyId,
     required this.storageId,
     required this.storagePath,
     required this.mediaType,
@@ -38,6 +39,7 @@ abstract class MediaAsset
     int? id,
     required _isc.UuidValue ownerUserId,
     int? contributionId,
+    int? storyId,
     required String storageId,
     required String storagePath,
     required _irb89da8.MediaType mediaType,
@@ -58,6 +60,7 @@ abstract class MediaAsset
         jsonSerialization['ownerUserId'],
       ),
       contributionId: jsonSerialization['contributionId'] as int?,
+      storyId: jsonSerialization['storyId'] as int?,
       storageId: jsonSerialization['storageId'] as String,
       storagePath: jsonSerialization['storagePath'] as String,
       mediaType: _irb89da8.MediaType.fromJson(
@@ -89,6 +92,8 @@ abstract class MediaAsset
 
   int? contributionId;
 
+  int? storyId;
+
   String storageId;
 
   String storagePath;
@@ -118,6 +123,7 @@ abstract class MediaAsset
     int? id,
     _isc.UuidValue? ownerUserId,
     int? contributionId,
+    int? storyId,
     String? storageId,
     String? storagePath,
     _irb89da8.MediaType? mediaType,
@@ -137,6 +143,7 @@ abstract class MediaAsset
       if (id != null) 'id': id,
       'ownerUserId': ownerUserId.toJson(),
       if (contributionId != null) 'contributionId': contributionId,
+      if (storyId != null) 'storyId': storyId,
       'storageId': storageId,
       'storagePath': storagePath,
       'mediaType': mediaType.toJson(),
@@ -158,6 +165,7 @@ abstract class MediaAsset
       if (id != null) 'id': id,
       'ownerUserId': ownerUserId.toJson(),
       if (contributionId != null) 'contributionId': contributionId,
+      if (storyId != null) 'storyId': storyId,
       'storageId': storageId,
       'storagePath': storagePath,
       'mediaType': mediaType.toJson(),
@@ -185,6 +193,7 @@ class _MediaAssetImpl extends MediaAsset {
     int? id,
     required _isc.UuidValue ownerUserId,
     int? contributionId,
+    int? storyId,
     required String storageId,
     required String storagePath,
     required _irb89da8.MediaType mediaType,
@@ -200,6 +209,7 @@ class _MediaAssetImpl extends MediaAsset {
          id: id,
          ownerUserId: ownerUserId,
          contributionId: contributionId,
+         storyId: storyId,
          storageId: storageId,
          storagePath: storagePath,
          mediaType: mediaType,
@@ -221,6 +231,7 @@ class _MediaAssetImpl extends MediaAsset {
     Object? id = _Undefined,
     _isc.UuidValue? ownerUserId,
     Object? contributionId = _Undefined,
+    Object? storyId = _Undefined,
     String? storageId,
     String? storagePath,
     _irb89da8.MediaType? mediaType,
@@ -239,6 +250,7 @@ class _MediaAssetImpl extends MediaAsset {
       contributionId: contributionId is int?
           ? contributionId
           : this.contributionId,
+      storyId: storyId is int? ? storyId : this.storyId,
       storageId: storageId ?? this.storageId,
       storagePath: storagePath ?? this.storagePath,
       mediaType: mediaType ?? this.mediaType,
