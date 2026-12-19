@@ -17,6 +17,8 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'package:yugmora_client/src/protocol/app_role.dart' as _i1dqz94b;
+import 'package:yugmora_client/src/protocol/moderation_record.dart'
+    as _ijqkn9dq;
 import 'api_exception.dart' as _iozummgq;
 import 'app_role.dart' as _iiuiw5y4;
 import 'contribution.dart' as _i8kiw42q;
@@ -31,6 +33,9 @@ import 'greetings/greeting.dart' as _izw8z7ou;
 import 'media_asset.dart' as _ivzdqkik;
 import 'media_type.dart' as _irb89da8;
 import 'media_upload_ticket.dart' as _iu821fma;
+import 'moderation_action.dart' as _isprad2t;
+import 'moderation_decision_result.dart' as _i6cxm7hv;
+import 'moderation_record.dart' as _ihchegt6;
 import 'place.dart' as _isaqapjx;
 import 'place_page.dart' as _im2g8iby;
 import 'story.dart' as _ixuwv6na;
@@ -55,6 +60,9 @@ export 'greetings/greeting.dart';
 export 'media_asset.dart';
 export 'media_type.dart';
 export 'media_upload_ticket.dart';
+export 'moderation_action.dart';
+export 'moderation_decision_result.dart';
+export 'moderation_record.dart';
 export 'place.dart';
 export 'place_page.dart';
 export 'story.dart';
@@ -94,6 +102,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ivzdqkik.MediaAsset>,
           _isc.getType<_irb89da8.MediaType>,
           _isc.getType<_iu821fma.MediaUploadTicket>,
+          _isc.getType<_isprad2t.ModerationAction>,
+          _isc.getType<_i6cxm7hv.ModerationDecisionResult>,
+          _isc.getType<_ihchegt6.ModerationRecord>,
           _isc.getType<_isaqapjx.Place>,
           _isc.getType<_im2g8iby.PlacePage>,
           _isc.getType<_ixuwv6na.Story>,
@@ -118,6 +129,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ivzdqkik.MediaAsset?>,
           _isc.getType<_irb89da8.MediaType?>,
           _isc.getType<_iu821fma.MediaUploadTicket?>,
+          _isc.getType<_isprad2t.ModerationAction?>,
+          _isc.getType<_i6cxm7hv.ModerationDecisionResult?>,
+          _isc.getType<_ihchegt6.ModerationRecord?>,
           _isc.getType<_isaqapjx.Place?>,
           _isc.getType<_im2g8iby.PlacePage?>,
           _isc.getType<_ixuwv6na.Story?>,
@@ -135,6 +149,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_isaqapjx.Place>>,
           _isc.getType<List<_ixuwv6na.Story>>,
           _isc.getType<List<_iiuiw5y4.AppRole>>,
+          _isc.getType<List<_ijqkn9dq.ModerationRecord>>,
           _isc.getType<List<_i1dqz94b.AppRole>>,
         ],
         modules: const [
@@ -156,6 +171,9 @@ class Protocol extends _isc.SerializationManager
           'MediaAsset',
           'MediaType',
           'MediaUploadTicket',
+          'ModerationAction',
+          'ModerationDecisionResult',
+          'ModerationRecord',
           'Place',
           'PlacePage',
           'Story',
@@ -234,6 +252,15 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _iu821fma.MediaUploadTicket) {
       return _iu821fma.MediaUploadTicket.fromJson(data) as T;
+    }
+    if (t == _isprad2t.ModerationAction) {
+      return _isprad2t.ModerationAction.fromJson(data) as T;
+    }
+    if (t == _i6cxm7hv.ModerationDecisionResult) {
+      return _i6cxm7hv.ModerationDecisionResult.fromJson(data) as T;
+    }
+    if (t == _ihchegt6.ModerationRecord) {
+      return _ihchegt6.ModerationRecord.fromJson(data) as T;
     }
     if (t == _isaqapjx.Place) {
       return _isaqapjx.Place.fromJson(data) as T;
@@ -319,6 +346,20 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _iu821fma.MediaUploadTicket.fromJson(data) : null)
           as T;
     }
+    if (t == _isc.getType<_isprad2t.ModerationAction?>()) {
+      return (data != null ? _isprad2t.ModerationAction.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i6cxm7hv.ModerationDecisionResult?>()) {
+      return (data != null
+              ? _i6cxm7hv.ModerationDecisionResult.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ihchegt6.ModerationRecord?>()) {
+      return (data != null ? _ihchegt6.ModerationRecord.fromJson(data) : null)
+          as T;
+    }
     if (t == _isc.getType<_isaqapjx.Place?>()) {
       return (data != null ? _isaqapjx.Place.fromJson(data) : null) as T;
     }
@@ -393,6 +434,12 @@ class Protocol extends _isc.SerializationManager
               .toList()
           as T;
     }
+    if (t == List<_ijqkn9dq.ModerationRecord>) {
+      return (data as List)
+              .map((e) => deserialize<_ijqkn9dq.ModerationRecord>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_i1dqz94b.AppRole>) {
       return (data as List)
               .map((e) => deserialize<_i1dqz94b.AppRole>(e))
@@ -428,6 +475,9 @@ class Protocol extends _isc.SerializationManager
       _ivzdqkik.MediaAsset => 'MediaAsset',
       _irb89da8.MediaType => 'MediaType',
       _iu821fma.MediaUploadTicket => 'MediaUploadTicket',
+      _isprad2t.ModerationAction => 'ModerationAction',
+      _i6cxm7hv.ModerationDecisionResult => 'ModerationDecisionResult',
+      _ihchegt6.ModerationRecord => 'ModerationRecord',
       _isaqapjx.Place => 'Place',
       _im2g8iby.PlacePage => 'PlacePage',
       _ixuwv6na.Story => 'Story',
@@ -480,6 +530,12 @@ class Protocol extends _isc.SerializationManager
         return 'MediaType';
       case _iu821fma.MediaUploadTicket():
         return 'MediaUploadTicket';
+      case _isprad2t.ModerationAction():
+        return 'ModerationAction';
+      case _i6cxm7hv.ModerationDecisionResult():
+        return 'ModerationDecisionResult';
+      case _ihchegt6.ModerationRecord():
+        return 'ModerationRecord';
       case _isaqapjx.Place():
         return 'Place';
       case _im2g8iby.PlacePage():
@@ -563,6 +619,15 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'MediaUploadTicket') {
       return deserialize<_iu821fma.MediaUploadTicket>(data['data']);
+    }
+    if (dataClassName == 'ModerationAction') {
+      return deserialize<_isprad2t.ModerationAction>(data['data']);
+    }
+    if (dataClassName == 'ModerationDecisionResult') {
+      return deserialize<_i6cxm7hv.ModerationDecisionResult>(data['data']);
+    }
+    if (dataClassName == 'ModerationRecord') {
+      return deserialize<_ihchegt6.ModerationRecord>(data['data']);
     }
     if (dataClassName == 'Place') {
       return deserialize<_isaqapjx.Place>(data['data']);

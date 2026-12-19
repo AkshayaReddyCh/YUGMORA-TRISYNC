@@ -1,0 +1,6 @@
+### Moderation action recorded in the immutable audit trail.
+enum: ModerationAction
+values:
+  - approve
+  - reject
+  - request_changes

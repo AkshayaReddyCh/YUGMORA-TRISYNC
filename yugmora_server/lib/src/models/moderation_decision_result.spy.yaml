@@ -1,0 +1,6 @@
+### Result returned after executing a moderation decision.
+class: ModerationDecisionResult
+fields:
+  contribution: Contribution
+  moderationRecord: ModerationRecord
+  publishedStory: Story?
